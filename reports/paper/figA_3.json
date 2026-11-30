@@ -1,0 +1,258 @@
+{
+ "id": "figA_3",
+ "scale": "paper",
+ "ok": true,
+ "source": "Fig. A.3 (L4461), §2.7.1 y Ap. A.5",
+ "commands": [
+  "csia entigraph theory toy --steps 100000 --bfs-graph M0 --out artifacts/reproduce/paper/figA_3/toy_M0.json",
+  "csia entigraph theory toy --steps 100000 --bfs-graph current --out artifacts/reproduce/paper/figA_3/toy_current.json"
+ ],
+ "steps_seconds": 5.7,
+ "date": "2026-11-27 04:28 UTC",
+ "git_commit": "7e85b7031ad7+dirty",
+ "platform": "Windows-10-10.0.26200-SP0",
+ "python": "3.11.16",
+ "cpu": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel (12 logical cores)",
+ "gpu": "none",
+ "packages": "torch 2.14.0, transformers 5.22.2, numpy 2.3.5",
+ "tables": [
+  {
+   "title": "Meseta de Acc(M_t)",
+   "rows": [
+    {
+     "label": "meseta, BFS sobre M0 (último paso: 100,000)",
+     "measured": {
+      "value": 0.8555176767676768,
+      "unit": "",
+      "ci": null,
+      "n": null
+     },
+     "reference": null
+    },
+    {
+     "label": "límite de la meseta (cierre transitivo de M₀), BFS sobre M0",
+     "measured": {
+      "value": 0.8555555555555555,
+      "unit": "",
+      "ci": null,
+      "n": null
+     },
+     "reference": null
+    },
+    {
+     "label": "meseta, BFS sobre current (último paso: 100,000)",
+     "measured": {
+      "value": 0.8555050505050505,
+      "unit": "",
+      "ci": null,
+      "n": null
+     },
+     "reference": null
+    },
+    {
+     "label": "límite de la meseta (cierre transitivo de M₀), BFS sobre current",
+     "measured": {
+      "value": 0.8555555555555555,
+      "unit": "",
+      "ci": null,
+      "n": null
+     },
+     "reference": null
+    }
+   ],
+   "notes": []
+  }
+ ],
+ "panels": [
+  {
+   "title": "Acc(M_t), V = 100, p = 0,03",
+   "xlabel": "t (pasos)",
+   "ylabel": "Acc(M_t)",
+   "series": [
+    {
+     "label": "simulado, BFS sobre M0",
+     "x": [
+      1.0,
+      7.0,
+      22.0,
+      64.0,
+      186.0,
+      532.0,
+      1518.0,
+      4327.0,
+      12327.0,
+      35111.0,
+      100000.0
+     ],
+     "y": [
+      0.029217171717171725,
+      0.030984848484848473,
+      0.0346969696969697,
+      0.04557449494949494,
+      0.07437500000000001,
+      0.14260732323232322,
+      0.27912247474747476,
+      0.4926388888888888,
+      0.7216982323232323,
+      0.8437752525252524,
+      0.8555176767676768
+     ],
+     "reference": false,
+     "source": "",
+     "yerr": null
+    },
+    {
+     "label": "simulado, BFS sobre current",
+     "x": [
+      1.0,
+      7.0,
+      22.0,
+      64.0,
+      186.0,
+      532.0,
+      1518.0,
+      4327.0,
+      12327.0,
+      35111.0,
+      100000.0
+     ],
+     "y": [
+      0.029217171717171725,
+      0.030978535353535345,
+      0.03443181818181818,
+      0.04356060606060606,
+      0.06368686868686868,
+      0.1034659090909091,
+      0.1827083333333333,
+      0.3490088383838384,
+      0.6291729797979799,
+      0.8333333333333334,
+      0.8555050505050505
+     ],
+     "reference": false,
+     "source": "",
+     "yerr": null
+    },
+    {
+     "label": "Fig. A.3",
+     "x": [
+      100.0,
+      500.0,
+      1000.0,
+      2000.0,
+      4000.0,
+      8000.0,
+      12000.0,
+      20000.0,
+      35000.0,
+      50000.0,
+      100000.0
+     ],
+     "y": [
+      0.05,
+      0.105,
+      0.152,
+      0.224,
+      0.347,
+      0.53,
+      0.659,
+      0.799,
+      0.88,
+      0.898,
+      0.903
+     ],
+     "reference": true,
+     "source": "Fig. A.3 (p. 88), digitalizada de la figura vectorial (±0,003; aproximada)",
+     "yerr": null
+    }
+   ],
+   "kind": "line",
+   "logx": true,
+   "logy": false,
+   "bins": 20,
+   "categories": null
+  }
+ ],
+ "notes": [
+  "La meseta depende del grafo M₀ sorteado (semilla 0); la figura publicada no da su semilla.",
+  "Puntos de referencia: Fig. A.3 (p. 88), digitalizada de la figura vectorial (±0,003; aproximada); no son texto de la memoria."
+ ],
+ "data": {
+  "runs": {
+   "M0": {
+    "V": 100,
+    "p": 0.03,
+    "steps": 100000,
+    "bfs_graph": "M0",
+    "plateau": [
+     0.8555555555555555
+    ],
+    "t": [
+     0,
+     1,
+     7,
+     22,
+     64,
+     186,
+     532,
+     1518,
+     4327,
+     12327,
+     35111,
+     100000
+    ],
+    "mean": [
+     0.028989898989898996,
+     0.029217171717171725,
+     0.030984848484848473,
+     0.0346969696969697,
+     0.04557449494949494,
+     0.07437500000000001,
+     0.14260732323232322,
+     0.27912247474747476,
+     0.4926388888888888,
+     0.7216982323232323,
+     0.8437752525252524,
+     0.8555176767676768
+    ]
+   },
+   "current": {
+    "V": 100,
+    "p": 0.03,
+    "steps": 100000,
+    "bfs_graph": "current",
+    "plateau": [
+     0.8555555555555555
+    ],
+    "t": [
+     0,
+     1,
+     7,
+     22,
+     64,
+     186,
+     532,
+     1518,
+     4327,
+     12327,
+     35111,
+     100000
+    ],
+    "mean": [
+     0.028989898989898996,
+     0.029217171717171725,
+     0.030978535353535345,
+     0.03443181818181818,
+     0.04356060606060606,
+     0.06368686868686868,
+     0.1034659090909091,
+     0.1827083333333333,
+     0.3490088383838384,
+     0.6291729797979799,
+     0.8333333333333334,
+     0.8555050505050505
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,598 @@
+{
+ "id": "figB_4",
+ "scale": "smoke",
+ "ok": true,
+ "source": "Fig. B.4 (L5115), Ap. B.1.2",
+ "commands": [
+  "csia sbp eval -c configs/sbp/scale200b_smoke.yaml",
+  "csia sbp eval -c configs/sbp/mixture_smoke.yaml"
+ ],
+ "steps_seconds": null,
+ "date": "2026-11-27 04:28 UTC",
+ "git_commit": "7e85b7031ad7+dirty",
+ "platform": "Windows-10-10.0.26200-SP0",
+ "python": "3.11.16",
+ "cpu": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel (12 logical cores)",
+ "gpu": "none",
+ "packages": "torch 2.14.0, transformers 5.22.2, numpy 2.3.5",
+ "tables": [
+  {
+   "title": "Fig. B.4: valores por cantidad de tokens sintéticos (escala 1T (3B))",
+   "rows": [
+    {
+     "label": "OpenWebText2 ↓, 0B (0 %)",
+     "measured": null,
+     "reference": {
+      "key": "sweep/1t_3b/0b/openwebtext2",
+      "value": 4.51,
+      "source": "Fig. B.4 (L5115; PDF p.103), synthetic 0b",
+      "unit": "",
+      "note": "= Table 3.2 baseline"
+     }
+    },
+    {
+     "label": "OpenWebText2 ↓, 125B (12,5 %)",
+     "measured": null,
+     "reference": {
+      "key": "sweep/1t_3b/125b/openwebtext2",
+      "value": 4.49,
+      "source": "Fig. B.4 (L5115; PDF p.103), synthetic 125b",
+      "unit": "",
+      "note": "= Table 3.2 baseline + SBP delta (the configuration of Table 3.2)"
+     }
+    },
+    {
+     "label": "OpenWebText2 ↓, 250B (25 %)",
+     "measured": null,
+     "reference": {
+      "key": "sweep/1t_3b/250b/openwebtext2",
+      "value": 4.495,
+      "source": "Fig. B.4 (L5115; PDF p.103), synthetic 250b",
+      "unit": "",
+      "note": "approximate, read from the figure"
+     }
+    },
+    {
+     "label": "OpenWebText2 ↓, oráculo",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/1t_3b/openwebtext2",
+      "value": 4.39,
+      "source": "Tabla 3.2 (L2386): línea base + Δ oráculo",
+      "unit": "",
+      "note": ""
+     }
+    },
+    {
+     "label": "LAMBADA ↓, 0B (0 %)",
+     "measured": null,
+     "reference": {
+      "key": "sweep/1t_3b/0b/lambada",
+      "value": 4.33,
+      "source": "Fig. B.4 (L5115; PDF p.103), synthetic 0b",
+      "unit": "",
+      "note": "= Table 3.2 baseline"
+     }
+    },
+    {
+     "label": "LAMBADA ↓, 125B (12,5 %)",
+     "measured": null,
+     "reference": {
+      "key": "sweep/1t_3b/125b/lambada",
+      "value": 4.3,
+      "source": "Fig. B.4 (L5115; PDF p.103), synthetic 125b",
+      "unit": "",
+      "note": "= Table 3.2 baseline + SBP delta (the configuration of Table 3.2)"
+     }
+    },
+    {
+     "label": "LAMBADA ↓, 250B (25 %)",
+     "measured": null,
+     "reference": {
+      "key": "sweep/1t_3b/250b/lambada",
+      "value": 4.29,
+      "source": "Fig. B.4 (L5115; PDF p.103), synthetic 250b",
+      "unit": "",
+      "note": "approximate, read from the figure"
+     }
+    },
+    {
+     "label": "LAMBADA ↓, oráculo",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/1t_3b/lambada",
+      "value": 4.11,
+      "source": "Tabla 3.2 (L2386): línea base + Δ oráculo",
+      "unit": "",
+      "note": ""
+     }
+    },
+    {
+     "label": "Five-shot MMLU ↓, 0B (0 %)",
+     "measured": null,
+     "reference": {
+      "key": "sweep/1t_3b/0b/mmlu_5shot",
+      "value": 3.17,
+      "source": "Fig. B.4 (L5115; PDF p.103), synthetic 0b",
+      "unit": "",
+      "note": "= Table 3.2 baseline"
+     }
+    },
+    {
+     "label": "Five-shot MMLU ↓, 125B (12,5 %)",
+     "measured": null,
+     "reference": {
+      "key": "sweep/1t_3b/125b/mmlu_5shot",
+      "value": 3.11,
+      "source": "Fig. B.4 (L5115; PDF p.103), synthetic 125b",
+      "unit": "",
+      "note": "= Table 3.2 baseline + SBP delta (the configuration of Table 3.2)"
+     }
+    },
+    {
+     "label": "Five-shot MMLU ↓, 250B (25 %)",
+     "measured": null,
+     "reference": {
+      "key": "sweep/1t_3b/250b/mmlu_5shot",
+      "value": 3.155,
+      "source": "Fig. B.4 (L5115; PDF p.103), synthetic 250b",
+      "unit": "",
+      "note": "approximate, read from the figure"
+     }
+    },
+    {
+     "label": "Five-shot MMLU ↓, oráculo",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/1t_3b/mmlu_5shot",
+      "value": 3.12,
+      "source": "Tabla 3.2 (L2386): línea base + Δ oráculo",
+      "unit": "",
+      "note": ""
+     }
+    },
+    {
+     "label": "ARC-Challenge (0-shot) ↑, 0B (0 %)",
+     "measured": null,
+     "reference": {
+      "key": "sweep/1t_3b/0b/arc_challenge",
+      "value": 42.66,
+      "source": "Fig. B.4 (L5115; PDF p.103), synthetic 0b",
+      "unit": "%",
+      "note": "= Table 3.2 baseline"
+     }
+    },
+    {
+     "label": "ARC-Challenge (0-shot) ↑, 125B (12,5 %)",
+     "measured": null,
+     "reference": {
+      "key": "sweep/1t_3b/125b/arc_challenge",
+      "value": 44.28,
+      "source": "Fig. B.4 (L5115; PDF p.103), synthetic 125b",
+      "unit": "%",
+      "note": "= Table 3.2 baseline + SBP delta (the configuration of Table 3.2)"
+     }
+    },
+    {
+     "label": "ARC-Challenge (0-shot) ↑, 250B (25 %)",
+     "measured": null,
+     "reference": {
+      "key": "sweep/1t_3b/250b/arc_challenge",
+      "value": 43.2,
+      "source": "Fig. B.4 (L5115; PDF p.103), synthetic 250b",
+      "unit": "%",
+      "note": "approximate, read from the figure"
+     }
+    },
+    {
+     "label": "ARC-Challenge (0-shot) ↑, oráculo",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/1t_3b/arc_challenge",
+      "value": 46.5,
+      "source": "Tabla 3.2 (L2386): línea base + Δ oráculo",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "ARC-Easy (0-shot) ↑, 0B (0 %)",
+     "measured": null,
+     "reference": {
+      "key": "sweep/1t_3b/0b/arc_easy",
+      "value": 75.63,
+      "source": "Fig. B.4 (L5115; PDF p.103), synthetic 0b",
+      "unit": "%",
+      "note": "= Table 3.2 baseline"
+     }
+    },
+    {
+     "label": "ARC-Easy (0-shot) ↑, 125B (12,5 %)",
+     "measured": null,
+     "reference": {
+      "key": "sweep/1t_3b/125b/arc_easy",
+      "value": 76.05,
+      "source": "Fig. B.4 (L5115; PDF p.103), synthetic 125b",
+      "unit": "%",
+      "note": "= Table 3.2 baseline + SBP delta (the configuration of Table 3.2)"
+     }
+    },
+    {
+     "label": "ARC-Easy (0-shot) ↑, 250B (25 %)",
+     "measured": null,
+     "reference": {
+      "key": "sweep/1t_3b/250b/arc_easy",
+      "value": 75.7,
+      "source": "Fig. B.4 (L5115; PDF p.103), synthetic 250b",
+      "unit": "%",
+      "note": "approximate, read from the figure"
+     }
+    },
+    {
+     "label": "ARC-Easy (0-shot) ↑, oráculo",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/1t_3b/arc_easy",
+      "value": 77.74,
+      "source": "Tabla 3.2 (L2386): línea base + Δ oráculo",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "SciQ (0-shot) ↑, 0B (0 %)",
+     "measured": null,
+     "reference": {
+      "key": "sweep/1t_3b/0b/sciq",
+      "value": 93.2,
+      "source": "Fig. B.4 (L5115; PDF p.103), synthetic 0b",
+      "unit": "%",
+      "note": "= Table 3.2 baseline"
+     }
+    },
+    {
+     "label": "SciQ (0-shot) ↑, 125B (12,5 %)",
+     "measured": null,
+     "reference": {
+      "key": "sweep/1t_3b/125b/sciq",
+      "value": 94.0,
+      "source": "Fig. B.4 (L5115; PDF p.103), synthetic 125b",
+      "unit": "%",
+      "note": "= Table 3.2 baseline + SBP delta (the configuration of Table 3.2)"
+     }
+    },
+    {
+     "label": "SciQ (0-shot) ↑, 250B (25 %)",
+     "measured": null,
+     "reference": {
+      "key": "sweep/1t_3b/250b/sciq",
+      "value": 93.4,
+      "source": "Fig. B.4 (L5115; PDF p.103), synthetic 250b",
+      "unit": "%",
+      "note": "approximate, read from the figure"
+     }
+    },
+    {
+     "label": "SciQ (0-shot) ↑, oráculo",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/1t_3b/sciq",
+      "value": 93.7,
+      "source": "Tabla 3.2 (L2386): línea base + Δ oráculo",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "Winogrande (0-shot) ↑, 0B (0 %)",
+     "measured": null,
+     "reference": {
+      "key": "sweep/1t_3b/0b/winogrande",
+      "value": 65.19,
+      "source": "Fig. B.4 (L5115; PDF p.103), synthetic 0b",
+      "unit": "%",
+      "note": "= Table 3.2 baseline"
+     }
+    },
+    {
+     "label": "Winogrande (0-shot) ↑, 125B (12,5 %)",
+     "measured": null,
+     "reference": {
+      "key": "sweep/1t_3b/125b/winogrande",
+      "value": 66.61,
+      "source": "Fig. B.4 (L5115; PDF p.103), synthetic 125b",
+      "unit": "%",
+      "note": "= Table 3.2 baseline + SBP delta (the configuration of Table 3.2)"
+     }
+    },
+    {
+     "label": "Winogrande (0-shot) ↑, 250B (25 %)",
+     "measured": null,
+     "reference": {
+      "key": "sweep/1t_3b/250b/winogrande",
+      "value": 66.45,
+      "source": "Fig. B.4 (L5115; PDF p.103), synthetic 250b",
+      "unit": "%",
+      "note": "approximate, read from the figure"
+     }
+    },
+    {
+     "label": "Winogrande (0-shot) ↑, oráculo",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/1t_3b/winogrande",
+      "value": 68.11,
+      "source": "Tabla 3.2 (L2386): línea base + Δ oráculo",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "TriviaQA (1-shot) ↑, 0B (0 %)",
+     "measured": null,
+     "reference": {
+      "key": "sweep/1t_3b/0b/triviaqa",
+      "value": 36.07,
+      "source": "Fig. B.4 (L5115; PDF p.103), synthetic 0b",
+      "unit": "%",
+      "note": "= Table 3.2 baseline"
+     }
+    },
+    {
+     "label": "TriviaQA (1-shot) ↑, 125B (12,5 %)",
+     "measured": null,
+     "reference": {
+      "key": "sweep/1t_3b/125b/triviaqa",
+      "value": 36.32,
+      "source": "Fig. B.4 (L5115; PDF p.103), synthetic 125b",
+      "unit": "%",
+      "note": "= Table 3.2 baseline + SBP delta (the configuration of Table 3.2)"
+     }
+    },
+    {
+     "label": "TriviaQA (1-shot) ↑, 250B (25 %)",
+     "measured": null,
+     "reference": {
+      "key": "sweep/1t_3b/250b/triviaqa",
+      "value": 33.8,
+      "source": "Fig. B.4 (L5115; PDF p.103), synthetic 250b",
+      "unit": "%",
+      "note": "approximate, read from the figure"
+     }
+    },
+    {
+     "label": "TriviaQA (1-shot) ↑, oráculo",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/1t_3b/triviaqa",
+      "value": 36.66,
+      "source": "Tabla 3.2 (L2386): línea base + Δ oráculo",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "WebQS (1-shot) ↑, 0B (0 %)",
+     "measured": null,
+     "reference": {
+      "key": "sweep/1t_3b/0b/webqs",
+      "value": 19.34,
+      "source": "Fig. B.4 (L5115; PDF p.103), synthetic 0b",
+      "unit": "%",
+      "note": "= Table 3.2 baseline"
+     }
+    },
+    {
+     "label": "WebQS (1-shot) ↑, 125B (12,5 %)",
+     "measured": null,
+     "reference": {
+      "key": "sweep/1t_3b/125b/webqs",
+      "value": 19.88,
+      "source": "Fig. B.4 (L5115; PDF p.103), synthetic 125b",
+      "unit": "%",
+      "note": "= Table 3.2 baseline + SBP delta (the configuration of Table 3.2)"
+     }
+    },
+    {
+     "label": "WebQS (1-shot) ↑, 250B (25 %)",
+     "measured": null,
+     "reference": {
+      "key": "sweep/1t_3b/250b/webqs",
+      "value": 19.88,
+      "source": "Fig. B.4 (L5115; PDF p.103), synthetic 250b",
+      "unit": "%",
+      "note": "approximate, read from the figure"
+     }
+    },
+    {
+     "label": "WebQS (1-shot) ↑, oráculo",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/1t_3b/webqs",
+      "value": 19.78,
+      "source": "Tabla 3.2 (L2386): línea base + Δ oráculo",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "Fracción sintética con la mejor exactitud QA media",
+     "measured": null,
+     "reference": {
+      "key": "sweep/optimal_synthetic_share/3b",
+      "value": 12.5,
+      "source": "App. B.1.2 discussion (L5007-5008): 'approximately 12.5% for 3B'",
+      "unit": "%",
+      "note": ""
+     }
+    }
+   ],
+   "notes": []
+  }
+ ],
+ "panels": [
+  {
+   "title": "heldout del pool (perplejidad por token) ↓",
+   "xlabel": "Tokens sintéticos (% del presupuesto)",
+   "ylabel": "Perplejidad",
+   "series": [
+    {
+     "label": "SBP",
+     "x": [
+      0.0,
+      12.5,
+      25.0
+     ],
+     "y": [
+      68.17836401084816,
+      63.405622333700535,
+      61.54190500458036
+     ],
+     "reference": false,
+     "source": "",
+     "yerr": null
+    },
+    {
+     "label": "oráculo",
+     "x": [
+      0.0,
+      25.0
+     ],
+     "y": [
+      67.04174146487901,
+      67.04174146487901
+     ],
+     "reference": false,
+     "source": "",
+     "yerr": null
+    }
+   ],
+   "kind": "line",
+   "logx": false,
+   "logy": false,
+   "bins": 20,
+   "categories": null
+  },
+  {
+   "title": "MMLU sintético 5-shot (perplejidad) ↓",
+   "xlabel": "Tokens sintéticos (% del presupuesto)",
+   "ylabel": "Perplejidad",
+   "series": [
+    {
+     "label": "SBP",
+     "x": [
+      0.0,
+      12.5,
+      25.0
+     ],
+     "y": [
+      4537.485781309578,
+      6824.702002422837,
+      10637.808938818325
+     ],
+     "reference": false,
+     "source": "",
+     "yerr": null
+    },
+    {
+     "label": "oráculo",
+     "x": [
+      0.0,
+      25.0
+     ],
+     "y": [
+      9955.431930028351,
+      9955.431930028351
+     ],
+     "reference": false,
+     "source": "",
+     "yerr": null
+    }
+   ],
+   "kind": "line",
+   "logx": false,
+   "logy": false,
+   "bins": 20,
+   "categories": null
+  },
+  {
+   "title": "opción múltiple sintética (exactitud, %) ↑",
+   "xlabel": "Tokens sintéticos (% del presupuesto)",
+   "ylabel": "Exactitud (%)",
+   "series": [
+    {
+     "label": "SBP",
+     "x": [
+      0.0,
+      12.5,
+      25.0
+     ],
+     "y": [
+      25.0,
+      31.25,
+      25.0
+     ],
+     "reference": false,
+     "source": "",
+     "yerr": null
+    },
+    {
+     "label": "oráculo",
+     "x": [
+      0.0,
+      25.0
+     ],
+     "y": [
+      31.25,
+      31.25
+     ],
+     "reference": false,
+     "source": "",
+     "yerr": null
+    }
+   ],
+   "kind": "line",
+   "logx": false,
+   "logy": false,
+   "bins": 20,
+   "categories": null
+  }
+ ],
+ "notes": [
+  "Medido: brazos baseline (0 %), sbp-15360 (12,5 %), sbp-30720 (25 %) de sbp-200b-mixture; oráculo de sbp-200b. El eje x va en % del presupuesto (memoria: 0, 125, 250B de 1000B) para comparar escalas.",
+  "Referencias: 0B y la cantidad de la Tabla 3.2 son exactas (línea base y línea base + Δ SBP); el resto se leyó de la figura y es aproximado (comprobado contra la geometría vectorial del PDF: ±0,05). El oráculo es línea base + Δ oráculo de la Tabla 3.2, que coincide con la línea de la figura (±0,006).",
+  "Perplejidades con normalización desconocida (D-SBP-7): compara tendencias, no valores absolutos.",
+  "Smoke: modelo diminuto y métricas sustitutas (heldout, MMLU sintético, opción múltiple sintética); los paneles de los benchmarks de la memoria no tienen medida y sus valores están en la tabla.",
+  "No hay escala 1T en smoke: se reutilizan las ejecuciones de la Fig. B.3 con las mismas fracciones (hasta el 25 %), sin distinción de tamaño de modelo."
+ ],
+ "data": {
+  "arms": {
+   "baseline": {
+    "heldout": 68.17836401084816,
+    "mmlu_5shot_synthetic": 4537.485781309578,
+    "synthetic_mc": 25.0
+   },
+   "sbp-15360": {
+    "heldout": 63.405622333700535,
+    "mmlu_5shot_synthetic": 6824.702002422837,
+    "synthetic_mc": 31.25
+   },
+   "sbp-30720": {
+    "heldout": 61.54190500458036,
+    "mmlu_5shot_synthetic": 10637.808938818325,
+    "synthetic_mc": 25.0
+   }
+  },
+  "shares": {
+   "baseline": 0.0,
+   "sbp": 0.375,
+   "sbp-15360": 0.125,
+   "sbp-30720": 0.25
+  },
+  "oracle": {
+   "heldout": 67.04174146487901,
+   "mmlu_5shot_synthetic": 9955.431930028351,
+   "synthetic_mc": 31.25
+  }
+ }
+}

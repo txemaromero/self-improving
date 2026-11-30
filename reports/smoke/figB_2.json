@@ -1,0 +1,581 @@
+{
+ "id": "figB_2",
+ "scale": "smoke",
+ "ok": true,
+ "source": "Fig. B.2 (L4964), Ap. B.1.1",
+ "commands": [
+  "csia sbp pair-analysis -c configs/sbp/scale200b_smoke.yaml"
+ ],
+ "steps_seconds": null,
+ "date": "2026-11-27 04:28 UTC",
+ "git_commit": "7e85b7031ad7+dirty",
+ "platform": "Windows-10-10.0.26200-SP0",
+ "python": "3.11.16",
+ "cpu": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel (12 logical cores)",
+ "gpu": "none",
+ "packages": "torch 2.14.0, transformers 5.22.2, numpy 2.3.5",
+ "tables": [],
+ "panels": [
+  {
+   "title": "(a) Histograma de similitud de los candidatos top-k",
+   "xlabel": "Similitud (intervalos de 0,05)",
+   "ylabel": "Fracción de pares",
+   "series": [
+    {
+     "label": "candidatos top-k",
+     "x": [
+      0.025,
+      0.07500000000000001,
+      0.125,
+      0.17500000000000002,
+      0.225,
+      0.275,
+      0.32500000000000007,
+      0.37500000000000006,
+      0.42500000000000004,
+      0.47500000000000003,
+      0.525,
+      0.5750000000000001,
+      0.6250000000000001,
+      0.675,
+      0.7250000000000001,
+      0.775,
+      0.8250000000000001,
+      0.8750000000000001,
+      0.925,
+      0.9750000000000001
+     ],
+     "y": [
+      0.0,
+      0.001851851851851852,
+      0.020987654320987655,
+      0.1654320987654321,
+      0.2858024691358025,
+      0.1197530864197531,
+      0.023456790123456788,
+      0.0024691358024691358,
+      0.0,
+      0.0,
+      0.0024691358024691358,
+      0.007407407407407407,
+      0.030864197530864196,
+      0.08888888888888889,
+      0.11604938271604939,
+      0.09753086419753086,
+      0.03333333333333333,
+      0.003703703703703704,
+      0.0,
+      0.0
+     ],
+     "reference": false,
+     "source": "",
+     "yerr": null
+    },
+    {
+     "label": "100K pares submuestreados",
+     "x": [
+      0.325,
+      0.375,
+      0.42500000000000004,
+      0.47500000000000003,
+      0.525,
+      0.5750000000000001,
+      0.625,
+      0.675,
+      0.725,
+      0.775,
+      0.8250000000000001,
+      0.875,
+      0.925,
+      0.975
+     ],
+     "y": [
+      0.0006,
+      0.0041,
+      0.0181,
+      0.0559,
+      0.1264,
+      0.201,
+      0.231,
+      0.189,
+      0.1107,
+      0.046,
+      0.014,
+      0.0027,
+      0.0004,
+      0.0
+     ],
+     "reference": true,
+     "source": "Fig. B.2 (L4964), geometría vectorial del PDF (aproximada)",
+     "yerr": null
+    }
+   ],
+   "kind": "line",
+   "logx": false,
+   "logy": false,
+   "bins": 20,
+   "categories": null
+  },
+  {
+   "title": "(b) Pair-copying por intervalo de similitud",
+   "xlabel": "Similitud",
+   "ylabel": "Pair-copying (fracción)",
+   "series": [
+    {
+     "label": "juez Pair-copying",
+     "x": [
+      0.32499999999999996,
+      0.375,
+      0.525,
+      0.575,
+      0.625,
+      0.675,
+      0.725,
+      0.775,
+      0.825,
+      0.875
+     ],
+     "y": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "reference": false,
+     "source": "",
+     "yerr": null
+    },
+    {
+     "label": "eliminados por shingles de 13 tokens (solo pares > α)",
+     "x": [
+      0.775,
+      0.825,
+      0.875
+     ],
+     "y": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "reference": false,
+     "source": "",
+     "yerr": null
+    },
+    {
+     "label": "Pair-copying",
+     "x": [
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9,
+      0.91,
+      0.92,
+      0.93,
+      0.94,
+      0.95,
+      0.96,
+      0.97,
+      0.98,
+      0.99,
+      1.0
+     ],
+     "y": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.001,
+      0.001,
+      0.006,
+      0.02,
+      0.04,
+      0.045,
+      0.069,
+      0.08,
+      0.133,
+      0.243,
+      0.452,
+      0.551,
+      0.699,
+      0.856,
+      0.792,
+      0.933
+     ],
+     "reference": true,
+     "source": "Fig. B.2 (L4964), geometría vectorial del PDF (aproximada)",
+     "yerr": null
+    }
+   ],
+   "kind": "line",
+   "logx": false,
+   "logy": false,
+   "bins": 20,
+   "categories": null
+  },
+  {
+   "title": "(c) Pair-irrelevance por intervalo de similitud",
+   "xlabel": "Similitud",
+   "ylabel": "Pair-irrelevance (fracción)",
+   "series": [
+    {
+     "label": "juez Pair-irrelevance",
+     "x": [
+      0.32499999999999996,
+      0.375,
+      0.525,
+      0.575,
+      0.625,
+      0.675,
+      0.725,
+      0.775,
+      0.825,
+      0.875
+     ],
+     "y": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "reference": false,
+     "source": "",
+     "yerr": null
+    },
+    {
+     "label": "Pair-irrelevance",
+     "x": [
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      1.0
+     ],
+     "y": [
+      0.784,
+      0.76,
+      0.697,
+      0.607,
+      0.48,
+      0.43,
+      0.38,
+      0.29,
+      0.221,
+      0.177,
+      0.138,
+      0.142,
+      0.026,
+      0.119,
+      0.001
+     ],
+     "reference": true,
+     "source": "Fig. B.2 (L4964), geometría vectorial del PDF (aproximada)",
+     "yerr": null
+    }
+   ],
+   "kind": "line",
+   "logx": false,
+   "logy": false,
+   "bins": 20,
+   "categories": null
+  }
+ ],
+ "notes": [
+  "Emparejado (Ap. B.1.1): 1.620 candidatos top-20 → 218 con similitud > α = 0,75 → 0 casi-duplicados eliminados → 218 pares en D_ST (embedder hash-bow:d256:s0).",
+  "(a) La memoria dibuja un histograma de 100K pares submuestreados (las barras suman ≈118K); aquí se usan los recuentos exactos de todos los candidatos (D-SBP-17), ambos como fracción por intervalo de 0,05.",
+  "(b, c) La memoria rotula los ejes con «(%)», pero los valores son fracciones; el pie de (c) dice «relevance rate» y el eje Pair-irrelevance, que es lo que se dibuja (verification/sbp.md).",
+  "Juez: mock/mock-judge; 48 pares muestreados, hasta 5 por intervalo (la memoria usa 1K); n por intervalo: 0,30: 5, 0,35: 4, 0,50: 4, 0,55: 5, 0,60: 5, 0,65: 5, 0,70: 5, 0,75: 5, 0,80: 5, 0,85: 5.",
+  "Smoke: HashEmbedder y jueces MockLLM (reglas sobre solapamiento de palabras); valida la cadena."
+ ],
+ "data": {
+  "run_dir": "artifacts/sbp/sbp-200b/sbp-200b-3a2af6f8",
+  "histogram": {
+   "edges": [
+    0.0,
+    0.025,
+    0.05,
+    0.07500000000000001,
+    0.1,
+    0.125,
+    0.15000000000000002,
+    0.17500000000000002,
+    0.2,
+    0.225,
+    0.25,
+    0.275,
+    0.30000000000000004,
+    0.325,
+    0.35000000000000003,
+    0.375,
+    0.4,
+    0.42500000000000004,
+    0.45,
+    0.47500000000000003,
+    0.5,
+    0.525,
+    0.55,
+    0.5750000000000001,
+    0.6000000000000001,
+    0.625,
+    0.65,
+    0.675,
+    0.7000000000000001,
+    0.7250000000000001,
+    0.75,
+    0.775,
+    0.8,
+    0.8250000000000001,
+    0.8500000000000001,
+    0.875,
+    0.9,
+    0.925,
+    0.9500000000000001,
+    0.9750000000000001,
+    1.0
+   ],
+   "counts": [
+    0,
+    0,
+    0,
+    3,
+    7,
+    27,
+    104,
+    164,
+    265,
+    198,
+    132,
+    62,
+    30,
+    8,
+    4,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    4,
+    2,
+    10,
+    22,
+    28,
+    62,
+    82,
+    92,
+    96,
+    94,
+    64,
+    28,
+    26,
+    6,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "below": 0,
+   "above": 0,
+   "total": 1620
+  },
+  "pair_bins": {
+   "n_samples": 48,
+   "pair_copying_by_bin": [
+    {
+     "bin_lo": 0.3,
+     "bin_hi": 0.35,
+     "n": 5,
+     "n_flagged": 0,
+     "rate": 0.0
+    },
+    {
+     "bin_lo": 0.35,
+     "bin_hi": 0.4,
+     "n": 4,
+     "n_flagged": 0,
+     "rate": 0.0
+    },
+    {
+     "bin_lo": 0.5,
+     "bin_hi": 0.55,
+     "n": 4,
+     "n_flagged": 0,
+     "rate": 0.0
+    },
+    {
+     "bin_lo": 0.55,
+     "bin_hi": 0.6,
+     "n": 5,
+     "n_flagged": 0,
+     "rate": 0.0
+    },
+    {
+     "bin_lo": 0.6,
+     "bin_hi": 0.65,
+     "n": 5,
+     "n_flagged": 0,
+     "rate": 0.0
+    },
+    {
+     "bin_lo": 0.65,
+     "bin_hi": 0.7,
+     "n": 5,
+     "n_flagged": 0,
+     "rate": 0.0
+    },
+    {
+     "bin_lo": 0.7,
+     "bin_hi": 0.75,
+     "n": 5,
+     "n_flagged": 0,
+     "rate": 0.0
+    },
+    {
+     "bin_lo": 0.75,
+     "bin_hi": 0.8,
+     "n": 5,
+     "n_flagged": 0,
+     "rate": 0.0
+    },
+    {
+     "bin_lo": 0.8,
+     "bin_hi": 0.85,
+     "n": 5,
+     "n_flagged": 0,
+     "rate": 0.0
+    },
+    {
+     "bin_lo": 0.85,
+     "bin_hi": 0.9,
+     "n": 5,
+     "n_flagged": 0,
+     "rate": 0.0
+    }
+   ],
+   "pair_irrelevance_by_bin": [
+    {
+     "bin_lo": 0.3,
+     "bin_hi": 0.35,
+     "n": 5,
+     "n_flagged": 0,
+     "rate": 0.0
+    },
+    {
+     "bin_lo": 0.35,
+     "bin_hi": 0.4,
+     "n": 4,
+     "n_flagged": 0,
+     "rate": 0.0
+    },
+    {
+     "bin_lo": 0.5,
+     "bin_hi": 0.55,
+     "n": 4,
+     "n_flagged": 0,
+     "rate": 0.0
+    },
+    {
+     "bin_lo": 0.55,
+     "bin_hi": 0.6,
+     "n": 5,
+     "n_flagged": 0,
+     "rate": 0.0
+    },
+    {
+     "bin_lo": 0.6,
+     "bin_hi": 0.65,
+     "n": 5,
+     "n_flagged": 0,
+     "rate": 0.0
+    },
+    {
+     "bin_lo": 0.65,
+     "bin_hi": 0.7,
+     "n": 5,
+     "n_flagged": 0,
+     "rate": 0.0
+    },
+    {
+     "bin_lo": 0.7,
+     "bin_hi": 0.75,
+     "n": 5,
+     "n_flagged": 0,
+     "rate": 0.0
+    },
+    {
+     "bin_lo": 0.75,
+     "bin_hi": 0.8,
+     "n": 5,
+     "n_flagged": 0,
+     "rate": 0.0
+    },
+    {
+     "bin_lo": 0.8,
+     "bin_hi": 0.85,
+     "n": 5,
+     "n_flagged": 0,
+     "rate": 0.0
+    },
+    {
+     "bin_lo": 0.85,
+     "bin_hi": 0.9,
+     "n": 5,
+     "n_flagged": 0,
+     "rate": 0.0
+    }
+   ],
+   "judge": "mock/mock-judge",
+   "judge_usage": {
+    "requests": 0,
+    "cache_hits": 96,
+    "retries": 0,
+    "failures": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0.0,
+    "unpriced_requests": 0,
+    "by_tag": {},
+    "budget": {
+     "spent_usd": 0.0,
+     "spent_tokens": 0,
+     "budget_usd": 0.0,
+     "budget_tokens": null
+    }
+   }
+  }
+ }
+}

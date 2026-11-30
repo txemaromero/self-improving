@@ -1,0 +1,8 @@
+# Coursera Exam QA (§2.5.3): 15 transcripts, 124K tokens; EntiGraph up to 32M tokens (Fig. 2.5).
+defaults: [quality_paper.yaml]
+run: {name: entigraph_coursera}
+instruct: {enabled: false}   # DECISIONS D-EG-26: this experiment never evaluates the instruct model
+data: {source: coursera, download: true}
+synth:
+  entigraph: {total_tokens: 32000000}
+eval: {task: coursera}

@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Secretos y configuración local
+.env
+.env.*
+keys.json
+.claude/settings.local.json
+
+# Artefactos de ejecución (ver storage.root)
+artifacts/
+runs/
+wandb/
+cache/
+*.bin
+*.idx
+checkpoints/
+
+# Extracciones temporales de la memoria
+memoria.txt
+memoria_raw.txt
+
+# SO / editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Ficheros locales que no se publican en GitHub
+CLAUDE.md
+PROMPT.md
+demo.mp4

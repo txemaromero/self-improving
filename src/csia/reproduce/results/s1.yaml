@@ -1,0 +1,162 @@
+# Results of §3.1, §4.4 and App. B.4 / C.3 (s1 and budget forcing). Schema: csia/reproduce/registry.py;
+# conventions: docs/REPRODUCTION.md and DECISIONS D-REP-*. `time` and `cost` cite the thesis or state their basis.
+# tab3_1, fig4_4 and fig4_5 share one `csia s1 run` per scale (configs/s1/s1k_*), so the second and third
+# results resume the finished pipeline; tabB_11 has its own run (configs/s1/ablations_*).
+# `csia s1 run --dry-run` prints $0.00 offline: the paid stages estimate their cost only once their input
+# data exists, so the paper costs below are tokens × price (src/csia/core/llm/pricing.yaml, 2026-11-03).
+
+tab3_1:
+  title: "s1-32B frente a otros modelos de razonamiento en AIME24, MATH500 y GPQA Diamond"
+  source: "Tabla 3.1 (L1998), §3.1"
+  module: s1
+  notes: >-
+    Solo se miden s1-32B (SFT de Qwen2.5-32B-Instruct con s1K, sin budget forcing) y su modelo base; las
+    demás filas son de los informes respectivos (L1999–L2000) y figuran solo como referencia. Las cifras de
+    s1-32B de la memoria no son coherentes entre sí (DECISIONS D-S1-10): se compara con la Tabla 3.1.
+  scales:
+    smoke:
+      hardware: "CPU"
+      time: "medido: ~1,4 min en CPU (12 núcleos lógicos) desde cero, con 15 épocas de SFT (D-S1-24)"
+      cost: "$0 (MockLLM)"
+      notes: "Benchmark sintético con ítems de formato AIME24 y GPQA Diamond: la fila MATH500 queda «no medido»."
+      steps:
+        - {argv: [s1, run, -c, configs/s1/s1k_smoke.yaml]}
+    dev:
+      hardware: "1 GPU (Qwen2.5-1.5B-Instruct, vLLM en float32); acceso a Hugging Face (D-ENV-2)"
+      time: >-
+        estimación: SFT ≈ 10 min (6·N·D con N = 1,5B y D = 4,7M tokens de s1K, Tabla B.12 L5822, × 5 épocas)
+        y evaluación ≤ 8 min (2·N FLOPs por token, ≤ 56M tokens con el tope de pensamiento de 12.000 de
+        s1k_dev.yaml), en 1×H100 bf16 al 40 % de MFU
+      cost: "$0 (s1K publicado: sin LLM de pago)"
+      steps:
+        - {argv: [s1, run, -c, configs/s1/s1k_dev.yaml]}
+    paper:
+      hardware: "16×H100 para el SFT (L1996); 8×H100 con vLLM para la evaluación (tensor_parallel_size 8)"
+      time: >-
+        SFT de s1-32B: 26 min en 16×H100 con FSDP (L1996; 7 H100·h, L5782). Evaluación, estimación: la
+        ejecución compartida con las Fig. 4.4 y 4.5 genera ~38M tokens (10 ajustes × 728 preguntas × 2
+        modelos con las longitudes de las Fig. 4.4/4.5, más 8,2M del voto mayoritario de la Fig. 4.5b); a
+        2·N FLOPs por token (N = 32,5B) al 40 % de MFU en 8×H100 bf16, ≈ 13 min. Es una cota inferior: la
+        memoria evalúa en float32 (App. C.3, L7189)
+      cost: >-
+        ≈ $1,6, estimación. El pool publicado de 59K ya trae trazas, notas y dominios (D-S1-14, D-S1-22), así
+        que solo se paga el extractor gpt-4o-mini del voto mayoritario (D-S1-15): ≤ 198 × 64 = 12.672
+        llamadas de ~1.250 tokens. gpt-4o-mini no tiene precio verificado: con claude-haiku-5-5 en su lugar,
+        ≈ $1,6 ($8 si cada respuesta agotara max_tokens = 1.024). Regenerar notas y dominios como la memoria
+        (Claude 3.5 Sonnet, sin precio verificado) costaría ≈ $2.600 con claude-sonnet-5-5 en su lugar
+      notes: >-
+        La tabla solo usa el ajuste «no-forcing», pero la ejecución es la de las Fig. 4.4 y 4.5 (malla
+        completa de budget forcing y voto mayoritario).
+      steps:
+        - {argv: [s1, run, -c, configs/s1/s1k_paper.yaml]}
+
+tabB_11:
+  title: "Ablaciones de datos de s1K: 1K-random, 1K-diverse, 1K-longest y 59K-full frente a s1K"
+  source: "Tabla B.11 (L5745), Ap. B.4.3"
+  module: s1
+  notes: >-
+    Cada ablación se ajusta con los mismos hiperparámetros (L5989; 59K-full con batch 120) y se evalúa sin
+    budget forcing; la tabla da la exactitud y el IC 95 % pareado de la diferencia con s1K (10.000
+    remuestreos), frente a los valores e intervalos de la memoria.
+  scales:
+    smoke:
+      hardware: "CPU"
+      time: "medido: ~5,5 min en CPU (12 núcleos lógicos) desde cero; casi todo es el SFT de 15 épocas de las cinco selecciones (D-S1-24)"
+      cost: "$0 (MockLLM)"
+      notes: >-
+        La config smoke omite 59K-full; aquí se añade con --set (todo el pool filtrado por calidad, 191
+        ejemplos, ~1 min más de SFT en CPU) para tener todas las filas. Sin MATH500 en el benchmark sintético.
+      steps:
+        - argv: [s1, run, -c, configs/s1/ablations_smoke.yaml, --set, "select.ablations=[s1k, random, diverse, longest, full]", --set, "eval.models=[s1k, random, diverse, longest, full]"]
+    dev:
+      hardware: "1 GPU (Qwen2.5-1.5B-Instruct, vLLM en float32); acceso a Hugging Face (D-ENV-2)"
+      time: >-
+        estimación: SFT ≈ 7,5 h en 1×H100 bf16 al 40 % de MFU (6·N·D con N = 1,5B: 59K-full ≈ 59.029 ×
+        3,6K tokens × 5 épocas ≈ 1,1B tokens, Tabla B.13 L5856, ≈ 7 h, más ≤ 10 min por cada selección de 1K)
+        y evaluación sin forzar ≤ 8 min (2·N FLOPs por token)
+      cost: "$0 (configs con LLM `mock` por defecto; el pool publicado trae las notas, D-S1-22)"
+      steps:
+        - {argv: [s1, run, -c, configs/s1/ablations_dev.yaml]}
+    paper:
+      hardware: "16×H100 para los SFT (59K-full: 394 H100·h, L5782); 8×H100 con vLLM para la evaluación"
+      time: >-
+        SFT: 4 × 7 H100·h para s1K y las tres selecciones de 1K (L5782, mismos hiperparámetros, L5989) + 394
+        H100·h para 59K-full (L5782) ≈ 422 H100·h (~26 h en 16×H100). Evaluación sin forzar, estimación: 5
+        modelos × 728 preguntas ≈ 13M tokens (longitudes de la Fig. 4.4) a 2·N FLOPs por token al 40 % de MFU
+        en 8×H100 bf16 ≈ 5 min, cota inferior (float32 en la memoria, App. C.3)
+      cost: >-
+        ≈ $0 con el pool publicado de 59K, que trae trazas, notas y dominios (D-S1-14, D-S1-22), y sin voto
+        mayoritario. Regenerar notas y dominios como la memoria (Claude 3.5 Sonnet, sin precio verificado)
+        costaría ≈ $2.600 con claude-sonnet-5-5 en su lugar
+      steps:
+        - {argv: [s1, run, -c, configs/s1/ablations_paper.yaml]}
+
+fig4_4:
+  title: "Escalado en test de s1-32B: exactitud frente a tokens de pensamiento con budget forcing"
+  source: "Fig. 4.4 (L3124), §4.4"
+  module: s1
+  notes: >-
+    Malla de budget forcing de s1k_paper.yaml: topes de 500 a 16.000 tokens, sin forzar y 2/4/6 «Wait»
+    (D-S1-17), en AIME24, MATH500 y GPQA Diamond. Los puntos de la memoria se leen de la geometría vectorial
+    del PDF (aproximados). Comparte la ejecución con la Tabla 3.1 y la Fig. 4.5.
+  scales:
+    smoke:
+      hardware: "CPU"
+      time: "medido: ~1,4 min en CPU si hace la ejecución; si la Tabla 3.1 ya la hizo, solo se reanuda (unos segundos)"
+      cost: "$0 (MockLLM)"
+      notes: "Tres ajustes (sin forzar, tope de 16 tokens y 2 «Wait») con un modelo diminuto; sin MATH500."
+      steps:
+        - {argv: [s1, run, -c, configs/s1/s1k_smoke.yaml]}
+    dev:
+      hardware: "1 GPU (Qwen2.5-1.5B-Instruct, vLLM en float32); acceso a Hugging Face (D-ENV-2)"
+      time: "la ejecución de la Tabla 3.1 (dev): estimación ≈ 10 min de SFT y ≤ 8 min de evaluación en 1×H100"
+      cost: "$0 (s1K publicado: sin LLM de pago)"
+      notes: "s1k_dev.yaml solo tiene tres ajustes (sin forzar, tope de 2.000 y 2 «Wait»)."
+      steps:
+        - {argv: [s1, run, -c, configs/s1/s1k_dev.yaml]}
+    paper:
+      hardware: "16×H100 para el SFT (L1996); 8×H100 con vLLM para la evaluación (tensor_parallel_size 8)"
+      time: >-
+        la ejecución de la Tabla 3.1 (paper): SFT de 26 min en 16×H100 (L1996) y evaluación estimada en ≈ 13
+        min en 8×H100 bf16 (~38M tokens a 2·N FLOPs por token al 40 % de MFU; cota inferior, float32 en la
+        memoria)
+      cost: "≈ $1,6, estimación: la de la Tabla 3.1, que comparte la ejecución (extractor del voto mayoritario con claude-haiku-5-5 en lugar de gpt-4o-mini)"
+      steps:
+        - {argv: [s1, run, -c, configs/s1/s1k_paper.yaml]}
+
+fig4_5:
+  title: "Escalado secuencial (budget forcing con «Wait») y paralelo (voto mayoritario)"
+  source: "Fig. 4.5 (L3172), §4.4.2"
+  module: s1
+  notes: >-
+    (a) AIME24 con los ajustes de budget forcing del modelo s1K, incluidas 2/4/6 supresiones con «Wait».
+    (b) GPQA Diamond: s1K con budget forcing frente al voto mayoritario sobre 2–64 muestras a temperatura 1
+    del modelo base (Qwen2.5-32B-Instruct en paper, DECISIONS D-S1-8). Comparte la ejecución con la Tabla
+    3.1 y la Fig. 4.4.
+  scales:
+    smoke:
+      hardware: "CPU"
+      time: "medido: ~1,4 min en CPU si hace la ejecución; si la Tabla 3.1 ya la hizo, solo se reanuda (unos segundos)"
+      cost: "$0 (MockLLM)"
+      notes: "Voto mayoritario con 4 muestras (k = 2, 4) del modelo base diminuto sin ajustar."
+      steps:
+        - {argv: [s1, run, -c, configs/s1/s1k_smoke.yaml]}
+    dev:
+      hardware: "1 GPU (Qwen2.5-1.5B-Instruct, vLLM en float32); acceso a Hugging Face (D-ENV-2)"
+      time: "la ejecución de la Tabla 3.1 (dev): estimación ≈ 10 min de SFT y ≤ 8 min de evaluación en 1×H100"
+      cost: "$0 (s1K publicado: sin LLM de pago)"
+      notes: "s1k_dev.yaml no activa el voto mayoritario: el panel (b) solo tendrá budget forcing."
+      steps:
+        - {argv: [s1, run, -c, configs/s1/s1k_dev.yaml]}
+    paper:
+      hardware: "16×H100 para el SFT (L1996); 8×H100 con vLLM para la evaluación (tensor_parallel_size 8)"
+      time: >-
+        la ejecución de la Tabla 3.1 (paper): SFT de 26 min en 16×H100 (L1996) y evaluación estimada en ≈ 13
+        min en 8×H100 bf16, de los que el voto mayoritario (8,2M tokens, Fig. 4.5b) es ~3 min (cota inferior,
+        float32 en la memoria)
+      cost: >-
+        ≈ $1,6, estimación: extractor gpt-4o-mini (D-S1-15) sobre ≤ 12.672 muestras de GPQA sin letra
+        extraíble por reglas; con claude-haiku-5-5 en su lugar, porque gpt-4o-mini no tiene precio
+        verificado ($8 de cota si cada respuesta agotara max_tokens)
+      steps:
+        - {argv: [s1, run, -c, configs/s1/s1k_paper.yaml]}

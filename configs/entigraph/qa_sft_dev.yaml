@@ -1,0 +1,7 @@
+# QA SFT baseline (Ap. A.3): question-answer paraphrases at temperature 1.0, then the same CPT recipe.
+# Paper budget: 28M tokens (Ap. A.3).
+defaults: [quality_dev.yaml]
+run: {name: entigraph_qa_sft}
+synth:
+  method: qa_sft
+  qa_sft: {total_tokens: 1500000, temperature: 1.0, styles: [qa]}

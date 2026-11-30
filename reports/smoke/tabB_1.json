@@ -1,0 +1,183 @@
+{
+ "id": "tabB_1",
+ "scale": "smoke",
+ "ok": true,
+ "source": "Tabla B.1 (L5191), Ap. B.1.3",
+ "commands": [
+  "csia sbp pair-analysis -c configs/sbp/scale200b_smoke.yaml"
+ ],
+ "steps_seconds": null,
+ "date": "2026-11-27 04:28 UTC",
+ "git_commit": "7e85b7031ad7+dirty",
+ "platform": "Windows-10-10.0.26200-SP0",
+ "python": "3.11.16",
+ "cpu": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel (12 logical cores)",
+ "gpu": "none",
+ "packages": "torch 2.14.0, transformers 5.22.2, numpy 2.3.5",
+ "tables": [
+  {
+   "title": "Tabla B.1: similitud coseno media entre d1 y el documento objetivo",
+   "rows": [
+    {
+     "label": "Paired docs: media",
+     "measured": {
+      "value": 0.7820359505308037,
+      "unit": "",
+      "ci": null,
+      "n": 40
+     },
+     "reference": {
+      "key": "table_b1/paired/mean",
+      "value": 0.79,
+      "source": "Table B.1 (L5191-5199; rendered PDF p.105, idx 121)",
+      "unit": "",
+      "note": ""
+     }
+    },
+    {
+     "label": "Random docs: media",
+     "measured": {
+      "value": 0.1846156820822947,
+      "unit": "",
+      "ci": null,
+      "n": 40
+     },
+     "reference": {
+      "key": "table_b1/random/mean",
+      "value": 0.15,
+      "source": "Table B.1 (L5191-5199; rendered PDF p.105, idx 121)",
+      "unit": "",
+      "note": ""
+     }
+    },
+    {
+     "label": "Generated (SBP): media",
+     "measured": {
+      "value": 0.598495994403728,
+      "unit": "",
+      "ci": null,
+      "n": 40
+     },
+     "reference": {
+      "key": "table_b1/generated_sbp/mean",
+      "value": 0.66,
+      "source": "Table B.1 (L5191-5199; rendered PDF p.105, idx 121)",
+      "unit": "",
+      "note": ""
+     }
+    },
+    {
+     "label": "Generated (Random): media",
+     "measured": {
+      "value": 0.543170624857888,
+      "unit": "",
+      "ci": null,
+      "n": 40
+     },
+     "reference": {
+      "key": "table_b1/generated_random/mean",
+      "value": 0.32,
+      "source": "Table B.1 (L5191-5199; rendered PDF p.105, idx 121)",
+      "unit": "",
+      "note": ""
+     }
+    },
+    {
+     "label": "Paired docs: desviación típica (la memoria no la da)",
+     "measured": {
+      "value": 0.030266455350459104,
+      "unit": "",
+      "ci": null,
+      "n": 40
+     },
+     "reference": null
+    },
+    {
+     "label": "Random docs: desviación típica (la memoria no la da)",
+     "measured": {
+      "value": 0.19848535497410677,
+      "unit": "",
+      "ci": null,
+      "n": 40
+     },
+     "reference": null
+    },
+    {
+     "label": "Generated (SBP): desviación típica (la memoria no la da)",
+     "measured": {
+      "value": 0.17504509185927702,
+      "unit": "",
+      "ci": null,
+      "n": 40
+     },
+     "reference": null
+    },
+    {
+     "label": "Generated (Random): desviación típica (la memoria no la da)",
+     "measured": {
+      "value": 0.22035138414441846,
+      "unit": "",
+      "ci": null,
+      "n": 40
+     },
+     "reference": null
+    }
+   ],
+   "notes": []
+  }
+ ],
+ "panels": [],
+ "notes": [
+  "Embedder: hash-bow:d256:s0 (memoria: Qwen3-Embedding-0.6B); las similitudes solo son comparables con el mismo embedder.",
+  "Sintetizador de pares aleatorios: 218 pares (los d1 de D_ST con un d2 al azar), 28 pasos desde la línea base con la receta del sintetizador de SBP; la memoria no dice cómo sorteó los pares (App. B.1.3).",
+  "Smoke: HashEmbedder (bolsa de palabras con hash) y sintetizadores diminutos (28 pasos de synthesizer-tuning); valida la cadena, no el efecto de la memoria."
+ ],
+ "data": {
+  "run_dir": "artifacts/sbp/sbp-200b/sbp-200b-3a2af6f8",
+  "similarity": {
+   "paired": {
+    "name": "paired",
+    "mean": 0.7820359505308037,
+    "std": 0.030266455350459104,
+    "n": 40
+   },
+   "random": {
+    "name": "random",
+    "mean": 0.1846156820822947,
+    "std": 0.19848535497410677,
+    "n": 40
+   },
+   "generated_sbp": {
+    "name": "generated_sbp",
+    "mean": 0.598495994403728,
+    "std": 0.17504509185927702,
+    "n": 40
+   },
+   "generated_random": {
+    "name": "generated_random",
+    "mean": 0.543170624857888,
+    "std": 0.22035138414441846,
+    "n": 40
+   }
+  },
+  "embedder": "hash-bow:d256:s0",
+  "random_synth": {
+   "final_dir": "artifacts\\sbp\\sbp-200b\\sbp-200b-3a2af6f8\\stages\\random_pairs\\synth_tune\\final",
+   "pairs": 218,
+   "final_loss": 3.8054356575012207,
+   "steps": 28
+  },
+  "generated_random": {
+   "attempted": 44,
+   "kept": 40,
+   "rejected_repetition": 0,
+   "rejected_short": 4,
+   "tokens": 1570,
+   "repetition_rate": 0.0,
+   "finish": {
+    "eos": 42,
+    "length": 2
+   }
+  }
+ }
+}

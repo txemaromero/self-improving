@@ -1,0 +1,54 @@
+# SBP at smoke scale: the whole pipeline on CPU in a few minutes, no downloads.
+# Proportions of the 200B-scale experiment (§3.4.2): budget = 20 × ‖D_pretrain‖, oracle pool = budget,
+# ‖S_pretrain‖ = 37.5 % of the budget (real data repeated 12.5×). The thesis warns that SBP "cannot be scaled
+# down" (§3.7.1): this run checks the machinery, not the gain.
+defaults: [../core/env.yaml, ../core/llm_mock.yaml]
+run: {name: sbp-200b, scale: smoke, seed: 0}
+data:
+  corpus: {source: synthetic, synthetic_docs: 2500, synthetic_topics: 10}
+  split: {d_pretrain_tokens: 6144, oracle_tokens: 122880, heldout_tokens: 4096}
+  tokenizer_train_docs: 2500
+tokenizer: {kind: bpe, vocab_size: 1024, special_tokens: ["<|sep|>"]}
+arch: {size: tiny, context: 128}
+pretrain:
+  budget_tokens: 122880          # 20 × D_pretrain = 60 steps (§3.4.2: 200B / 10B)
+  synth_tokens: 46080            # 37.5 % of the budget (§3.4.2: 75B / 200B)
+  arms: [baseline, oracle, sbp]
+  allow_short_synthetic: true    # a tiny synthesizer may fall short; the report records it
+  train:
+    seq_len: 128
+    batch_size: 16
+    micro_batch_size: 16
+    optim: {lr: 3.0e-3, betas: [0.9, 0.95], weight_decay: 0.1, grad_clip: 1.0}
+    schedule: {kind: cosine, warmup_ratio: 0.05, min_lr: 5.0e-5}   # §3.4.2 shape; peak lr scaled down
+    precision: fp32
+    snapshot_every: 20           # loss-vs-compute points (Fig. 3.3)
+    log_every: 20
+pairing:
+  embedder: {kind: hash, dim: 256}
+  ann: {index: flat, quantization: none, top_k: 20, key_shards: 4, value_shards: 2}
+  threshold: {alpha: 0.75}
+  dedup: {tokenizer: sentencepiece, sp_vocab_size: 400, sp_sample_docs: 2000}
+  analysis: {samples_per_bin: 5}
+synth_tune:
+  max_pairs: 400
+  train:
+    seq_len: 256
+    batch_size: 8
+    micro_batch_size: 8
+    budget: {kind: epochs, value: 1, source: pairs}
+    optim: {lr: 1.0e-3, betas: [0.9, 0.95], weight_decay: 0.1, grad_clip: 1.0}   # thesis: 5e-6 (Ap. B.1.1)
+    schedule: {kind: constant, warmup_ratio: 0.0}
+    precision: fp32
+    snapshot_every: 20
+synthesize:
+  generate: {max_new_tokens: 120, max_d1_tokens: 120, batch_size: 32, max_attempts_factor: 2.0}
+judge: {backend: mock, model: mock-judge, retry_initial_s: 0.0, retry_max_s: 0.0}
+analysis:
+  mideval: {sample_size: 8}                                 # D-SBP-3: 8 in smoke
+  quality: {repetition_samples: 40, pair_samples: 40, non_factual_samples: 40}
+eval:
+  perplexity: {max_length: 128, batch_size: 16}
+  synthetic_mmlu: 8
+  qa: builtin
+  builtin_items: 16

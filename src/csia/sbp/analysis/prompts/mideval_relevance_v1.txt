@@ -1,0 +1,19 @@
+You will judge whether a synthesized document is relevant to the seed document it was generated from.
+
+The seed document (doc1) is a real web document. The synthesized document (doc2) was written by a language model that was given doc1. Either document may be noisy web text, and either may be cut off.
+
+Definition: doc2 is RELEVANT to doc1 if the two documents share the same topic, entity, or event. doc2 does not have to agree with doc1, repeat its facts or cover all of it: a different angle, genre, format or level of detail on the same topic, entity or event is still relevant. Sharing only a genre, a writing style or generic vocabulary is not enough. Otherwise doc2 is IRRELEVANT.
+
+Judge relevance only. Ignore the quality, fluency, factual accuracy and length of both documents.
+
+<doc1>
+{doc1}
+</doc1>
+
+<doc2>
+{doc2}
+</doc2>
+
+Answer with exactly two lines and nothing else:
+Reason: <one sentence naming the shared topic, entity or event, or saying that there is none>
+Verdict: <RELEVANT or IRRELEVANT>

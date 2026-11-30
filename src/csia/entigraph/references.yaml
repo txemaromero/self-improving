@@ -1,0 +1,36 @@
+# Reference values reported in the thesis (Ch. 2, App. A). NEVER outputs of this code: reports show them
+# in a separate "Referencia (memoria)" column. Line numbers: pdftotext -layout of docs/memoria.pdf.
+quality_qa/llama3_8b_base:      {value: 39.49, unit: "%", source: "Fig. 2.2, §2.4.2 (L1381, L1409)"}
+quality_qa/raw_cpt:             {value: 38.15, unit: "%", source: "Fig. 2.2 (L1381)"}
+quality_qa/entigraph_cpt_455m:  {value: 56.22, unit: "%", source: "Fig. 2.2, §2.4.2 (L1409)"}
+quality_qa/gpt35_closed_book:   {value: 44.81, unit: "%", source: "§2.3 (L1333)"}
+quality_qa/gpt4_closed_book:    {value: 51.30, unit: "%", source: "§2.3 (L1333)"}
+rag/entigraph_cpt_rag_acc:      {value: 62.60, unit: "%", source: "Table 2.4 (L1680)"}
+rag/entigraph_cpt_rag_recall8:  {value: 99.63, unit: "%", source: "Table 2.4 (L1680)"}
+rag/llama3_base_rag_acc:        {value: 60.35, unit: "%", source: "Table 2.4 (L1680)"}
+rag/llama3_base_rag_recall8:    {value: 99.63, unit: "%", source: "Table 2.4 (L1680)"}
+rag/gpt4_oracle_acc:            {value: 86.09, unit: "%", source: "Table 2.4 (L1680)"}
+rag/gpt35_oracle_acc:           {value: 72.60, unit: "%", source: "Table 2.4 (L1680)"}
+lexical/entigraph_n2:           {value: 23.40, unit: "%", source: "Table 2.3 (L1610)"}
+lexical/entigraph_n4:           {value: 3.66, unit: "%", source: "Table 2.3 (L1610)"}
+lexical/entigraph_n8:           {value: 0.24, unit: "%", source: "Table 2.3 (L1610)"}
+lexical/entigraph_n16:          {value: 0.00, unit: "%", source: "Table 2.3 (L1610)"}
+lexical/rephrase_n2:            {value: 21.35, unit: "%", source: "Table 2.3 (L1611)"}
+lexical/rephrase_n4:            {value: 3.04, unit: "%", source: "Table 2.3 (L1611)"}
+lexical/rephrase_n8:            {value: 0.51, unit: "%", source: "Table 2.3 (L1611)"}
+lexical/rephrase_n16:           {value: 0.22, unit: "%", source: "Table 2.3 (L1611)"}
+factuality/proportion_subjective: {value: 0.532, source: "§2.5.2 (L1584), 95% bootstrap CI [0.455, 0.610]"}
+factuality/factuality_rate:       {value: 0.944, source: "§2.5.2 (L1586), 95% bootstrap CI [0.889, 0.986]"}
+coursera/llama3_8b_base:        {value: 48.26, unit: "%", source: "Fig. 2.5, §2.5.3 (L1655)"}
+coursera/entigraph_cpt_32m:     {value: 53.87, unit: "%", source: "§2.5.3 (L1671–1672)"}
+summary/entigraph_short_salient: {value: 0.499, source: "Fig. 2.3, read from the figure (approx.)", note: "relative to human = 1.0"}
+summary/entigraph_short_false:   {value: 0.86, source: "Fig. 2.3, read from the figure (approx.)", note: "relative to human = 1.0"}
+summary/entigraph_long_salient:  {value: 1.181, source: "Fig. 2.3, read from the figure (approx.)", note: "relative to human = 1.0"}
+summary/entigraph_long_false:    {value: 3.95, source: "Fig. 2.3, read from the figure (approx.)", note: "relative to human = 1.0"}
+throughput/tokens_per_s_8xh100: {value: 6090, unit: " tok/s", source: "Ap. A.2"}
+rag/gpt4_oracle_recall8:        {value: 100.0, unit: "%", source: "Table 2.4 (L1680)"}
+rag/gpt35_oracle_recall8:       {value: 100.0, unit: "%", source: "Table 2.4 (L1680)"}
+quality/n_articles:             {value: 265, source: "§2.3 (L1316), Fig. A.1 (L3969)"}
+quality/raw_tokens_mean:        {value: 5000, unit: " tokens", source: "§2.3 (L1317)", note: "the text says ∼5,000"}
+quality/raw_tokens_total_m:     {value: 1.3, unit: "M tokens", source: "§2.4 (L1343)"}
+quality/entigraph_tokens_total_m: {value: 455, unit: "M tokens", source: "§2.4 (L1343)"}

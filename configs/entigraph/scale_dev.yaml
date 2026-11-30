@@ -1,0 +1,5 @@
+# Scaling grid (Fig. 2.2) at dev scale.
+defaults: [quality_dev.yaml]
+run: {name: entigraph_scale}
+scale: {grid_tokens: [100000, 300000, 1000000, 3000000, 5000000], runner: local, max_parallel: 1, gpus: 1}
+eval: {models: [cpt]}

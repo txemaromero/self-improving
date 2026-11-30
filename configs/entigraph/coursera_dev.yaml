@@ -1,0 +1,5 @@
+# Coursera Exam QA (§2.5.3), dev scale. Data: L-Eval coursera.jsonl from GitHub (DECISIONS D-EG-11).
+defaults: [quality_dev.yaml]
+run: {name: entigraph_coursera}
+data: {source: coursera, download: true, max_articles: null}
+eval: {task: coursera}

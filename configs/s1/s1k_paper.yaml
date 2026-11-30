@@ -1,0 +1,53 @@
+# s1-32B with the thesis' settings (§3.1, §4.4, App. B.4). The teacher (Gemini Thinking Experimental) is
+# retired and hosted APIs no longer return raw reasoning (DECISIONS D-S1-14), so the pool is the released
+# 59K with its original traces; filtering, Algorithm 2, SFT and evaluation follow the thesis.
+defaults: [../core/env.yaml]
+run: {name: s1k, scale: paper, seed: 0}
+data: {source: released, released: 59K}
+decontam: {enabled: true, ngram: 8, benchmarks: [math500, gpqa_diamond, aime24]}   # App. B.4.1
+filters:
+  solvers:   # App. B.4.2: either model solving the question removes it. Keys match the released
+             # 59K grade columns, so existing grades are reused instead of paid for again.
+    Qwen/Qwen2.5-7B-Instruct: {backend: openai_compatible, base_url: http://localhost:8001/v1, model: Qwen/Qwen2.5-7B-Instruct, temperature: 0.0}
+    Qwen/Qwen2.5-32B-Instruct: {backend: openai_compatible, base_url: http://localhost:8002/v1, model: Qwen/Qwen2.5-32B-Instruct, temperature: 0.0}
+  judge: {backend: anthropic, model: claude-3-5-sonnet-20241022, api_key_env: ANTHROPIC_API_KEY, max_tokens: 4096}   # D-S1-1
+  solver_max_tokens: 4096
+  length_tokenizer: {kind: pretrained, path: Qwen/Qwen2.5-32B-Instruct}   # App. B.4.2: Qwen2.5 tokenizer
+domains:
+  llm: {backend: anthropic, model: claude-3-5-sonnet-20241022, api_key_env: ANTHROPIC_API_KEY, max_tokens: 2048}  # D-S1-1
+select: {n: 1000, ablations: [s1k], preselect_pool: quality_filtered, math_min_thinking: 5600}   # Algorithm 2
+cost: {budget_usd: 2000.0, confirm_threshold_usd: 5.0}
+tokenizer: {kind: pretrained, path: Qwen/Qwen2.5-32B-Instruct}
+model: {pretrained: Qwen/Qwen2.5-32B-Instruct, dtype: bfloat16}   # App. B.4.5
+sft:
+  train:
+    seq_len: 32768          # official sft.sh block_size: long enough not to truncate (App. B.4.5)
+    batch_size: 16          # App. B.4.5 (315 steps over 5 epochs of 1,000 examples)
+    micro_batch_size: 1
+    budget: {kind: epochs, value: 5, source: s1k}            # App. B.4.5
+    optim: {lr: 1.0e-5, betas: [0.9, 0.95], weight_decay: 1.0e-4}   # App. B.4.5
+    schedule: {kind: cosine, warmup_ratio: 0.05, min_lr: 0.0}       # App. B.4.5: 16 warmup steps, cosine to 0
+    precision: bf16
+    grad_checkpointing: true
+  full_batch_size: 120      # App. B.4.5: 59K-full
+eval:
+  benchmarks: [aime24, math500, gpqa_diamond]   # §4.4.2
+  models: [base, s1k]
+  backend: vllm
+  dtype: float32            # App. C.3 "full precision"; official commands use dtype=float32
+  tensor_parallel_size: 8   # official commands
+  forcing: {temperature: 0.0, max_answer_tokens: 32768, thinking_cap_tokens: 32000}   # §4.4.2 greedy
+  settings:   # official eval/commands.sh: max_tokens_thinking 500 ... 16000; thinking_n_ignore 2/4/6 (Fig. 4.5a)
+    - {name: no-forcing}
+    - {name: max-500, max_thinking_tokens: 500}
+    - {name: max-1000, max_thinking_tokens: 1000}
+    - {name: max-2000, max_thinking_tokens: 2000}
+    - {name: max-4000, max_thinking_tokens: 4000}
+    - {name: max-8000, max_thinking_tokens: 8000}
+    - {name: max-16000, max_thinking_tokens: 16000}
+    - {name: wait-2, num_ignore: 2}
+    - {name: wait-4, num_ignore: 4}
+    - {name: wait-6, num_ignore: 6}
+  majority: {enabled: true, n_samples: 64, ks: [2, 4, 8, 16, 32, 64], temperature: 1.0, max_new_tokens: 32768, benchmarks: [gpqa_diamond]}   # Fig. 4.5b
+  answer_extractor: llm
+  extractor_llm: {backend: openai, model: gpt-4o-mini, api_key_env: OPENAI_API_KEY}   # official PROCESSOR (D-S1-15)

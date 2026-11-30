@@ -1,0 +1,12 @@
+# Open-book RAG (§2.6, Ap. A.4), dev scale: local embedder and cross-encoder reranker (extra [rag]).
+defaults: [quality_dev.yaml]
+run: {name: entigraph_rag}
+eval:
+  rag:
+    enabled: true
+    models: [base, cpt]
+    embedder: {kind: sentence_transformers, model: sentence-transformers/all-MiniLM-L6-v2}
+    reranker: {kind: cross_encoder, model: cross-encoder/ms-marco-MiniLM-L-6-v2}
+    chunk_sizes: [512, 1024]
+    top_ks: [2, 4, 8]
+    temperatures: [0.1, 0.5]

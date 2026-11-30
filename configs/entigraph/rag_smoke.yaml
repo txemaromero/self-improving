@@ -1,0 +1,18 @@
+# Open-book RAG (§2.6, Ap. A.4) at smoke scale: hashing embedder, lexical reranker, tiny grid.
+defaults: [quality_smoke.yaml]
+run: {name: entigraph_rag}
+eval:
+  models: [cpt]
+  qa: {n_samples: 4, max_new_tokens: 8, max_questions: 4}
+  rag:
+    enabled: true
+    models: [base, cpt]
+    embedder: {kind: hash, dim: 256}
+    reranker: {kind: lexical}
+    retrieve_k: 16
+    chunk_sizes: [256]
+    top_ks: [1, 2]
+    orders: [best_first, best_last]
+    temperatures: [0.1]
+    oracle: true
+    qa: {n_samples: 4, max_new_tokens: 8, batch_size: 2}

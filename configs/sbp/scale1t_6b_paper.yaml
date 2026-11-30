@@ -1,0 +1,8 @@
+# SBP at 1T-scale, 6B model (§3.4.2, Ap. B.1.2): same data as 1T-3B, ‖S_pretrain‖ = 250B (25 %, real data
+# repeated 15×; "the optimal synthetic data ratio increases with model size", L5007-5008).
+defaults: [scale1t_3b_paper.yaml]
+run: {name: sbp-1t-6b}
+arch: {size: 6b}                                            # Table B.9
+pretrain:
+  synth_tokens: 250000000000                                # Ap. B.1.2 (DECISIONS D-SBP-9)
+eval: {report_scale: 1t_6b}                                 # Table 3.2 / 3.3 column

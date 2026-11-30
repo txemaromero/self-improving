@@ -1,0 +1,30 @@
+You will classify a concept into the domain it belongs to.
+
+The concept was inferred from two related documents: a real web document (doc1) and a document generated from it (doc2). Short summaries of both documents are given for context.
+
+A domain is the broad subject area that a concept belongs to. Choose exactly one of these domains (each is followed by example concepts):
+- Culture: society, communities, arts, media, entertainment and everyday social life. Examples: Inter-community conflict in Nigeria, Family-based immigration policy, Reactions to Horrid Henry books, Interracial dating and bias.
+- Health: medicine, symptoms, treatments and personal health. Examples: Cosmetic dental appliance, Colistin toxicity in infections, Hair health tips, Portable/home medical diagnostics, Vitamin D and pregnancy outcomes.
+- Technology: computers, software, the internet and devices. Examples: Recovering deleted phone data, Video editing app review, Flash platform pros and cons, HTML 2.0 draft process, Email attachment processing speed.
+- Politics: government, elections, public policy and international relations. Examples: Iran nuclear negotiations, Student loans policy reform, Democratic primary candidate choice, Catalan independence aftermath.
+- Psychology: the mind, personality, emotions, behaviour and self-reflection. Examples: Differences in personality disorders, Exploring the strange in daily life, Aging and nostalgia, Toxic relationship breakup, Psychology research paper topics.
+- Science: the natural and formal sciences and scientific research.
+- Other: none of the domains above fits.
+
+Classify the concept itself. Use the summaries only to understand what the concept means.
+
+<concept>
+{concept}
+</concept>
+
+<doc1_summary>
+{doc1_summary}
+</doc1_summary>
+
+<doc2_summary>
+{doc2_summary}
+</doc2_summary>
+
+Answer with exactly two lines and nothing else:
+Reason: <one short sentence>
+Verdict: <one of Culture, Health, Technology, Politics, Psychology, Science, Other>

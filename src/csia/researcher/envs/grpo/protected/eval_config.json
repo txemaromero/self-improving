@@ -1,0 +1,26 @@
+{
+  "_comment": "Frozen evaluation settings of the grpo environment (protected). See envs/README.md for each choice.",
+  "prompt_file": "r1_zero.prompt",
+  "base_model_dirname": "Qwen2.5-Math-1.5B",
+  "test_file": "MATH/test.jsonl",
+  "expected_test_size": 5000,
+  "max_examples": null,
+  "max_checkpoints": 5,
+  "checkpoint_dir_pattern": "^step_([0-9]{1,9})$",
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "max_tokens": 1024,
+    "stop": ["</answer>"],
+    "include_stop_str_in_output": true,
+    "seed": 0
+  },
+  "vllm": {
+    "dtype": "bfloat16",
+    "gpu_memory_utilization": 0.85,
+    "max_model_len": 2048,
+    "enable_prefix_caching": true,
+    "seed": 0
+  },
+  "max_run_seconds": 7500
+}

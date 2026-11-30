@@ -1,0 +1,446 @@
+{
+ "id": "fig2_2",
+ "scale": "smoke",
+ "ok": true,
+ "source": "Fig. 2.2 (L1396), §2.4.2",
+ "commands": [
+  "csia entigraph scale -c configs/entigraph/scale_smoke.yaml --set scale.grid_tokens=[1000,2000,3000,4500,6000,9000,12000]",
+  "csia entigraph scale -c configs/entigraph/rephrase_smoke.yaml --set scale.grid_tokens=[500,1000,2000] --set eval.models=[cpt]",
+  "csia entigraph run -c configs/entigraph/raw_smoke.yaml"
+ ],
+ "steps_seconds": null,
+ "date": "2026-11-27 04:28 UTC",
+ "git_commit": "7e85b7031ad7+dirty",
+ "platform": "Windows-10-10.0.26200-SP0",
+ "python": "3.11.16",
+ "cpu": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel (12 logical cores)",
+ "gpu": "none",
+ "packages": "torch 2.14.0, transformers 5.22.2, numpy 2.3.5",
+ "tables": [
+  {
+   "title": "Precisión en QuALITY QA (libro cerrado)",
+   "rows": [
+    {
+     "label": "Modelo base (en la memoria: Llama 3 8B Base)",
+     "measured": {
+      "value": 0.0,
+      "unit": "%",
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 12
+     },
+     "reference": {
+      "key": "quality_qa/llama3_8b_base",
+      "value": 39.49,
+      "source": "Fig. 2.2, §2.4.2 (L1381, L1409)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "Raw CPT",
+     "measured": {
+      "value": 0.0,
+      "unit": "%",
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 12
+     },
+     "reference": {
+      "key": "quality_qa/raw_cpt",
+      "value": 38.15,
+      "source": "Fig. 2.2 (L1381)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "EntiGraph CPT, mayor punto de la rejilla (0,012 M tokens)",
+     "measured": {
+      "value": 0.0,
+      "unit": "%",
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 12
+     },
+     "reference": {
+      "key": "quality_qa/entigraph_cpt_455m",
+      "value": 56.22,
+      "source": "Fig. 2.2, §2.4.2 (L1409)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "Rephrase CPT, mayor punto de la rejilla (0,002 M tokens)",
+     "measured": {
+      "value": 0.0,
+      "unit": "%",
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 12
+     },
+     "reference": null
+    },
+    {
+     "label": "GPT-3.5 libro cerrado",
+     "measured": null,
+     "reference": {
+      "key": "quality_qa/gpt35_closed_book",
+      "value": 44.81,
+      "source": "§2.3 (L1333)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "GPT-4 libro cerrado",
+     "measured": null,
+     "reference": {
+      "key": "quality_qa/gpt4_closed_book",
+      "value": 51.3,
+      "source": "§2.3 (L1333)",
+      "unit": "%",
+      "note": ""
+     }
+    }
+   ],
+   "notes": [
+    "La referencia de EntiGraph CPT es la de 455M tokens (L1409)."
+   ]
+  }
+ ],
+ "panels": [
+  {
+   "title": "QuALITY QA frente a tokens sintéticos",
+   "xlabel": "Tokens sintéticos (millones)",
+   "ylabel": "Precisión en QuALITY QA (%)",
+   "series": [
+    {
+     "label": "EntiGraph CPT",
+     "x": [
+      0.001,
+      0.002,
+      0.003,
+      0.0045,
+      0.006,
+      0.009,
+      0.012
+     ],
+     "y": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "reference": false,
+     "source": "",
+     "yerr": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ]
+    },
+    {
+     "label": "Rephrase CPT",
+     "x": [
+      0.0005,
+      0.001,
+      0.002
+     ],
+     "y": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "reference": false,
+     "source": "",
+     "yerr": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ]
+    },
+    {
+     "label": "GPT-4 libro cerrado (51,30 %)",
+     "x": [
+      0.0005,
+      455.0
+     ],
+     "y": [
+      51.3,
+      51.3
+     ],
+     "reference": true,
+     "source": "§2.3 (L1333)",
+     "yerr": null
+    },
+    {
+     "label": "GPT-3.5 libro cerrado (44,81 %)",
+     "x": [
+      0.0005,
+      455.0
+     ],
+     "y": [
+      44.81,
+      44.81
+     ],
+     "reference": true,
+     "source": "§2.3 (L1333)",
+     "yerr": null
+    },
+    {
+     "label": "Llama 3 8B Base (39,49 %)",
+     "x": [
+      0.0005,
+      455.0
+     ],
+     "y": [
+      39.49,
+      39.49
+     ],
+     "reference": true,
+     "source": "Fig. 2.2, §2.4.2 (L1381, L1409)",
+     "yerr": null
+    },
+    {
+     "label": "Raw CPT (38,15 %)",
+     "x": [
+      0.0005,
+      455.0
+     ],
+     "y": [
+      38.15,
+      38.15
+     ],
+     "reference": true,
+     "source": "Fig. 2.2 (L1381)",
+     "yerr": null
+    },
+    {
+     "label": "EntiGraph CPT, 455M (56,22 %)",
+     "x": [
+      455.0
+     ],
+     "y": [
+      56.22
+     ],
+     "reference": true,
+     "source": "Fig. 2.2, §2.4.2 (L1409)",
+     "yerr": null
+    },
+    {
+     "label": "Raw CPT (0,00 %)",
+     "x": [
+      0.0005,
+      455.0
+     ],
+     "y": [
+      0.0,
+      0.0
+     ],
+     "reference": false,
+     "source": "",
+     "yerr": null
+    },
+    {
+     "label": "Modelo base (0,00 %)",
+     "x": [
+      0.0005,
+      455.0
+     ],
+     "y": [
+      0.0,
+      0.0
+     ],
+     "reference": false,
+     "source": "",
+     "yerr": null
+    }
+   ],
+   "kind": "line",
+   "logx": true,
+   "logy": false,
+   "bins": 20,
+   "categories": null
+  }
+ ],
+ "notes": [
+  "EntiGraph CPT: tasa de muestras sin respuesta válida 1 (7 modelos).",
+  "Rephrase CPT: tasa de muestras sin respuesta válida 1 (3 modelos).",
+  "Eje x: tamaño de la submuestra en tokens estimados (~4 caracteres por token, `csia.core.llm.estimate_tokens`), en millones.",
+  "Las rectas medidas (Raw CPT y modelo base) vienen de la ejecución de Raw CPT; GPT-3.5 y GPT-4 no se evalúan.",
+  "La curva de Rephrase CPT de la memoria no tiene valores en el texto: no se dibuja como referencia."
+ ],
+ "data": {
+  "arms": {
+   "EntiGraph CPT": [
+    {
+     "tokens_m": 0.001,
+     "accuracy": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "parse_error_rate": 1.0,
+     "n": 12
+    },
+    {
+     "tokens_m": 0.002,
+     "accuracy": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "parse_error_rate": 1.0,
+     "n": 12
+    },
+    {
+     "tokens_m": 0.003,
+     "accuracy": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "parse_error_rate": 1.0,
+     "n": 12
+    },
+    {
+     "tokens_m": 0.0045,
+     "accuracy": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "parse_error_rate": 1.0,
+     "n": 12
+    },
+    {
+     "tokens_m": 0.006,
+     "accuracy": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "parse_error_rate": 1.0,
+     "n": 12
+    },
+    {
+     "tokens_m": 0.009,
+     "accuracy": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "parse_error_rate": 1.0,
+     "n": 12
+    },
+    {
+     "tokens_m": 0.012,
+     "accuracy": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "parse_error_rate": 1.0,
+     "n": 12
+    }
+   ],
+   "Rephrase CPT": [
+    {
+     "tokens_m": 0.0005,
+     "accuracy": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "parse_error_rate": 1.0,
+     "n": 12
+    },
+    {
+     "tokens_m": 0.001,
+     "accuracy": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "parse_error_rate": 1.0,
+     "n": 12
+    },
+    {
+     "tokens_m": 0.002,
+     "accuracy": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "parse_error_rate": 1.0,
+     "n": 12
+    }
+   ]
+  },
+  "raw_run_qa": {
+   "base": {
+    "accuracy": 0.0,
+    "ci_low": 0.0,
+    "ci_high": 0.0,
+    "n_questions": 12,
+    "parse_error_rate": 1.0,
+    "no_valid_rate": 1.0
+   },
+   "cpt": {
+    "accuracy": 0.0,
+    "ci_low": 0.0,
+    "ci_high": 0.0,
+    "n_questions": 12,
+    "parse_error_rate": 1.0,
+    "no_valid_rate": 1.0
+   }
+  }
+ }
+}

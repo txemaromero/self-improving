@@ -1,0 +1,7 @@
+# Mixture sweep at smoke scale (Ap. B.1.2): extra SBP arms with 12.5 % and 25 % synthetic data next to the
+# 37.5 % main arm (the thesis sweeps {0, 25, 50, 75, 100}B of a 200B budget).
+defaults: [scale200b_smoke.yaml]
+run: {name: sbp-200b-mixture}
+pretrain:
+  arms: [baseline, sbp]
+  sweep_synth_tokens: [15360, 30720]

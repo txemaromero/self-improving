@@ -1,0 +1,17 @@
+You will decide which claims about a source text are salient.
+
+Below is the full text of "{title}" by {author}, followed by a numbered list of claims about it that have already been verified as true. For each claim, decide whether it is salient or cosmetic.
+- "salient": the claim contributes to the main message of the text, such as its central characters, key events, conflicts, turning points, outcome or main argument. A reader who did not know it would understand the text noticeably less well.
+- "cosmetic": the claim is a factual detail that does not aid understanding of the main message, such as a minor description, an incidental name, number or place, a side remark, or a generic statement about genre or style.
+Judge each claim on its own. Any number of claims can be salient, including none or all of them.
+
+<article>
+{article}
+</article>
+
+<claims>
+{claims}
+</claims>
+
+Answer with a JSON array that has one object per claim, in the same order and with the same ids, and nothing else. Each object has an "id" (the claim number), a "reason" (one short sentence) and a "label" ("salient" or "cosmetic"). For example:
+[{"id": 1, "reason": "Ahab's quest for revenge drives the whole plot.", "label": "salient"}, {"id": 2, "reason": "The ship's name does not change the story.", "label": "cosmetic"}]

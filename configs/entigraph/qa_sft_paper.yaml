@@ -1,0 +1,8 @@
+# QA SFT baseline (Ap. A.3): question-answer paraphrases at temperature 1.0, then the same CPT recipe.
+# Paper budget: 28M tokens (Ap. A.3).
+defaults: [quality_paper.yaml]
+run: {name: entigraph_qa_sft}
+instruct: {enabled: false}   # DECISIONS D-EG-26: this experiment never evaluates the instruct model
+synth:
+  method: qa_sft
+  qa_sft: {total_tokens: 28000000, temperature: 1.0, styles: [qa]}

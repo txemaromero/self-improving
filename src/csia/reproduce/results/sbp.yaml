@@ -1,0 +1,284 @@
+# Results of §3.2–3.6 and App. B.1–B.3 (SBP). Schema: csia/reproduce/registry.py; conventions:
+# docs/REPRODUCTION.md and DECISIONS D-REP-*. `time` and `cost` cite the thesis or state their basis.
+# Common facts (cited): pretraining costs 11K / 59K / 265K TPU-v5p hours per run at 200B / 1T (3B) / 1T (6B)
+# (§3.4.2, L2366-2367); synthesis 2.5K / 4.2K / 8.4K B200 hours at 8.3K tokens per B200-second (App. B.1.1,
+# L4981-4983); top-200 search over 60M documents "within 155M CPU hours" (L4902, as printed; DECISIONS
+# D-SBP-11). Judge costs: the thesis does not name its judge (§3.5.2); estimates use claude-opus-5-5 (the
+# paper configs' judge; pricing.yaml of 2026-11-03) on documents of ~833 tokens (10B tokens / 12M documents,
+# L2592-2593). Smoke times are the sum of the stage times recorded in `stages/*/_SUCCESS` on this machine.
+
+fig3_3:
+  title: "Dinámica de entrenamiento a escala 200B"
+  source: "Fig. 3.3 (L2450), §3.5.1"
+  module: sbp
+  notes: >-
+    Pérdida (nats/token) de las instantáneas de cada brazo frente a los tokens vistos. El eje x se da en % del
+    presupuesto (200B en la memoria) para que las escalas sean comparables; los puntos de la memoria salen de
+    la geometría vectorial del PDF y caen en los pasos 2.000, 3.000, 4.000, 5.000, 9.000 y 21.000 (× 8,39M
+    tokens). La memoria mide OpenWebText2; el pipeline traza OpenWebText2 cuando hay copia local
+    (`eval.owt2_path`, escala paper) y, si no, el heldout del pool (D-SBP-14).
+  scales:
+    smoke:
+      hardware: "CPU"
+      time: "medido: ~2,3 min en CPU sin otra carga (12 núcleos lógicos; suma de las etapas hasta eval, ~1,5 min de síntesis); ~9 min con la CPU compartida"
+      cost: "$0 (MockLLM)"
+      steps:
+        - {argv: [sbp, eval, -c, configs/sbp/scale200b_smoke.yaml]}
+    dev:
+      hardware: "1 GPU (H100) con acceso a Hugging Face (D-ENV-2)"
+      time: >-
+        estimación: ~3 h de preentrenamiento (6·N·D al 40 % de MFU en H100: N ≈ 236M, 3 brazos × 1B tokens) más
+        la síntesis de 375M tokens, para la que no hay rendimiento citado con este modelo (con el de la
+        memoria, 8,3K tokens/s por B200 con 3B, L4981, ~12,5 h como cota superior)
+      cost: "estimación: ~$1,2–1,8 de mideval por instantánea del sintetizador (50 muestras × 3 jueces; claude-opus-5-5)"
+      steps:
+        - {argv: [sbp, eval, -c, configs/sbp/scale200b_dev.yaml]}
+    paper:
+      hardware: "TPU v5p (preentrenamiento), B200 (síntesis con vLLM) y CPU (búsqueda de vecinos); §3.4.2 y Ap. B.1.1"
+      time: >-
+        memoria: 3 × 11K h de TPU v5p (baseline, oráculo y SBP; L2366-2367) + 2,5K h de B200 de síntesis
+        (L4982) + la búsqueda de vecinos («155M CPU hours», L4902, tal como está impreso); el synthesizer-tuning
+        y la evaluación de las instantáneas no se citan
+      cost: >-
+        estimación: ~$4,7–7,0 de mideval por instantánea del sintetizador (200 muestras × 3 jueces; juez de la
+        memoria sin nombre, se usa claude-opus-5-5; 60 tokens de salida o el tope de 256)
+      steps:
+        - {argv: [sbp, eval, -c, configs/sbp/scale200b_paper.yaml]}
+
+tab3_2:
+  title: "Comparación con cómputo igualado: SBP y oráculo frente a la línea base de repetición"
+  source: "Tabla 3.2 (L2386), §3.5.1"
+  module: sbp
+  notes: >-
+    Línea base, Δ SBP y Δ oráculo de cada escala, y el % del Δ de exactitud QA media del oráculo que capta SBP
+    (L2412, L2452, L2454). Las perplejidades no tienen normalización conocida (D-SBP-7): compara los Δ, no los
+    valores absolutos. En smoke y dev se miden sustitutos (heldout del pool, MMLU sintético y opción múltiple
+    sintética) en tabla aparte; los valores de la memoria se muestran para las tres escalas.
+  scales:
+    smoke:
+      hardware: "CPU"
+      time: "medido: ~2,3 min en CPU sin otra carga (12 núcleos lógicos; suma de las etapas hasta eval, ~1,5 min de síntesis); ~9 min con la CPU compartida"
+      cost: "$0 (MockLLM)"
+      steps:
+        - {argv: [sbp, eval, -c, configs/sbp/scale200b_smoke.yaml]}
+    dev:
+      hardware: "1 GPU (H100) con acceso a Hugging Face (D-ENV-2)"
+      time: >-
+        estimación: ~3 h de preentrenamiento (6·N·D al 40 % de MFU en H100: N ≈ 236M, 3 brazos × 1B tokens) más
+        la síntesis de 375M tokens (sin rendimiento citado para este modelo; ~12,5 h como cota superior con el
+        de la memoria, L4981)
+      cost: "estimación: ~$1,2–1,8 de mideval por instantánea del sintetizador (50 muestras × 3 jueces; claude-opus-5-5)"
+      steps:
+        - {argv: [sbp, eval, -c, configs/sbp/scale200b_dev.yaml]}
+    paper:
+      hardware: "TPU v5p (preentrenamiento), B200 (síntesis con vLLM) y CPU (búsqueda de vecinos); §3.4.2 y Ap. B.1.1"
+      time: >-
+        memoria: 3 brazos por escala a 11K / 59K / 265K h de TPU v5p cada uno (L2366-2367), en total ~1,0M h de
+        TPU v5p; síntesis 2,5K + 4,2K + 8,4K h de B200 (L4982-4983); búsqueda de vecinos «155M CPU hours» para
+        60M documentos (L4902, tal como está impreso; parece una errata, D-SBP-11)
+      cost: >-
+        estimación: ~$4,7–7,0 de mideval por instantánea del sintetizador y escala (200 muestras × 3 jueces;
+        juez de la memoria sin nombre, se usa claude-opus-5-5)
+      steps:
+        - {argv: [sbp, eval, -c, configs/sbp/scale200b_paper.yaml]}
+        - {argv: [sbp, eval, -c, configs/sbp/scale1t_3b_paper.yaml]}
+        - {argv: [sbp, eval, -c, configs/sbp/scale1t_6b_paper.yaml]}
+
+tab3_3:
+  title: "Calidad de los documentos sintetizados a escala 200B y 1T"
+  source: "Tabla 3.3 (L2564), §3.5.2"
+  module: sbp
+  notes: >-
+    Repetition, Pair-irrelevance y Pair-copying usan prompts de juez diseñados (la memoria no los publica,
+    D-SBP-3); Non-factual usa el prompt literal de B.2.2. Duplicate@1M es la fracción de documentos con un
+    casi-duplicado de Jaccard ≥ 0,6 (D-SBP-6). La fila de datos reales sale de D_pretrain de cada ejecución.
+  scales:
+    smoke:
+      hardware: "CPU"
+      time: "medido: ~2,3 min en CPU sin otra carga (12 núcleos lógicos; pipeline completo, 1–3 s de análisis con jueces simulados); ~9 min con la CPU compartida"
+      cost: "$0 (MockLLM)"
+      steps:
+        - {argv: [sbp, run, -c, configs/sbp/scale200b_smoke.yaml]}
+    dev:
+      hardware: "1 GPU (H100) con acceso a Hugging Face (D-ENV-2)"
+      time: >-
+        estimación: ~3 h de preentrenamiento (6·N·D al 40 % de MFU en H100: N ≈ 236M, 3 brazos × 1B tokens) más
+        la síntesis de 375M tokens (~12,5 h como cota superior con el rendimiento de la memoria, L4981)
+      cost: >-
+        estimación: ~$11–18 de jueces de calidad (200 + 200 × 2 + 500 sintéticos y 200 + 500 reales) y ~$1,2–1,8
+        de mideval por instantánea; claude-opus-5-5
+      steps:
+        - {argv: [sbp, run, -c, configs/sbp/scale200b_dev.yaml]}
+    paper:
+      hardware: "TPU v5p (preentrenamiento), B200 (síntesis con vLLM) y CPU (búsqueda de vecinos); §3.4.2 y Ap. B.1.1"
+      time: >-
+        memoria: lo mismo que la Tabla 3.2 (~1,0M h de TPU v5p, 15,1K h de B200; L2366-2367 y L4982-4983), con
+        la que comparte ejecuciones; los jueces no tienen tiempo citado
+      cost: >-
+        estimación: ~$138–232 de jueces de calidad por escala (1.000 + 1.000 × 2 + 10.000 sintéticos y 1.000 +
+        10.000 reales; §3.5.2) y ~$4,7–7,0 de mideval por instantánea; en total ~$430–720 para las tres escalas;
+        juez de la memoria sin nombre, se usa claude-opus-5-5 (60 tokens de salida o el tope de 256)
+      steps:
+        - {argv: [sbp, run, -c, configs/sbp/scale200b_paper.yaml]}
+        - {argv: [sbp, run, -c, configs/sbp/scale1t_3b_paper.yaml]}
+        - {argv: [sbp, run, -c, configs/sbp/scale1t_6b_paper.yaml]}
+
+figB_2:
+  title: "Pares de vecinos a escala 200B: histograma de similitud, Pair-copying y Pair-irrelevance por intervalo"
+  source: "Fig. B.2 (L4964), Ap. B.1.1"
+  module: sbp
+  notes: >-
+    (a) Recuentos exactos de la similitud de todos los candidatos top-k (la memoria submuestrea 100K pares,
+    D-SBP-17), como fracción por intervalo de 0,05. (b, c) Muestras de cada intervalo de 0,05 entre 0,3 y 1,0
+    (1K por intervalo en paper) juzgadas con las métricas de la Tabla 3.3 por `csia sbp pair-analysis` (etapa
+    `pair_bins`). La leyenda de la memoria dice «relevance rate» pero el eje es Pair-irrelevance, que es lo
+    que se dibuja. Referencias leídas de la geometría vectorial del PDF.
+  scales:
+    smoke:
+      hardware: "CPU"
+      time: "medido: ~3 min en CPU sin otra carga (12 núcleos lógicos; pipeline ~2,3 min, juez por intervalo <1 s, ablación de pares aleatorios ~35 s); 10,6 min con la CPU compartida"
+      cost: "$0 (MockLLM)"
+      steps:
+        - {argv: [sbp, pair-analysis, -c, configs/sbp/scale200b_smoke.yaml]}
+    dev:
+      hardware: "1 GPU (H100) con acceso a Hugging Face (D-ENV-2)"
+      time: >-
+        estimación: la de la Tabla 3.3 en dev más un synthesizer-tuning sobre pares aleatorios (ablación de la
+        Tabla B.1, que comparte comando); sin cifras citadas
+      cost: >-
+        estimación: ~$250–360 del juez por intervalo (14 intervalos × 1.000 pares × 2 jueces; claude-opus-5-5,
+        documentos de ~833 tokens) más el coste de la Tabla 3.3 en dev
+      steps:
+        - {argv: [sbp, pair-analysis, -c, configs/sbp/scale200b_dev.yaml]}
+    paper:
+      hardware: "TPU v5p, B200 y CPU, como la Tabla 3.2 a escala 200B; §3.4.2 y Ap. B.1.1"
+      time: >-
+        memoria: la ejecución de 200B (3 × 11K h de TPU v5p, L2366-2367; 2,5K h de B200, L4982; búsqueda de
+        vecinos «155M CPU hours», L4902) más un synthesizer-tuning sobre pares aleatorios (Tabla B.1), sin
+        tiempo citado
+      cost: >-
+        estimación: ~$250–360 del juez por intervalo (14 × 1.000 pares × 2 jueces) + ~$138–232 de la Tabla 3.3 +
+        ~$4,7–7,0 de mideval por instantánea; juez de la memoria sin nombre, se usa claude-opus-5-5
+      steps:
+        - {argv: [sbp, pair-analysis, -c, configs/sbp/scale200b_paper.yaml]}
+
+figB_3:
+  title: "Rendimiento de SBP frente a los tokens sintéticos a escala 200B"
+  source: "Fig. B.3 (L5061), Ap. B.1.2"
+  module: sbp
+  notes: >-
+    Barrido de ‖S_pretrain‖ ∈ {0, 25, 50, 75, 100}B sobre 200B (0–50 % del presupuesto) con cómputo igualado;
+    0B es la línea base y la línea horizontal es el oráculo, que sale de la ejecución principal. La ejecución
+    de mezcla repite en su directorio la línea base, el emparejado, el sintetizador y el brazo de 75B. El eje x
+    va en % del presupuesto para comparar escalas. Smoke: 0; 12,5; 25 y 37,5 %.
+  scales:
+    smoke:
+      hardware: "CPU"
+      time: "medido: ~4,5 min en CPU sin otra carga (12 núcleos lógicos; ~2,3 min de la ejecución principal y ~2,2 min de la de mezcla, ambas hasta eval)"
+      cost: "$0 (MockLLM)"
+      steps:
+        - {argv: [sbp, eval, -c, configs/sbp/scale200b_smoke.yaml]}
+        - {argv: [sbp, eval, -c, configs/sbp/mixture_smoke.yaml]}
+    dev:
+      hardware: "1 GPU (H100) con acceso a Hugging Face (D-ENV-2)"
+      time: >-
+        estimación: ~6 h de preentrenamiento (6·N·D al 40 % de MFU en H100: N ≈ 236M, 6 brazos × 1B tokens) más
+        la síntesis de 500M tokens (~16,7 h como cota superior con el rendimiento de la memoria, L4981)
+      cost: "estimación: ~$1,2–1,8 de mideval por instantánea del sintetizador (50 muestras × 3 jueces; claude-opus-5-5)"
+      steps:
+        - {argv: [sbp, eval, -c, configs/sbp/scale200b_dev.yaml, --set, "pretrain.sweep_synth_tokens=[125000000,250000000,500000000]"]}
+    paper:
+      hardware: "TPU v5p (preentrenamiento), B200 (síntesis con vLLM) y CPU (búsqueda de vecinos); §3.4.2 y Ap. B.1.1"
+      time: >-
+        memoria: 8 preentrenamientos de 11K h de TPU v5p (3 de la ejecución principal, compartida con la
+        Tabla 3.2, y 5 de la de mezcla; L2366-2367) + 2,5K h de B200 de síntesis (L4982) y, estimado con el
+        rendimiento citado de 8,3K tokens/s (L4981), ~3,3K h de B200 para los 100B de la mezcla
+      cost: "estimación: ~$4,7–7,0 de mideval por instantánea del sintetizador y ejecución (200 muestras × 3 jueces; claude-opus-5-5)"
+      steps:
+        - {argv: [sbp, eval, -c, configs/sbp/scale200b_paper.yaml]}
+        - {argv: [sbp, eval, -c, configs/sbp/mixture_paper.yaml]}
+
+figB_4:
+  title: "Rendimiento de SBP frente a los tokens sintéticos a escala 1T (3B)"
+  source: "Fig. B.4 (L5115), Ap. B.1.2"
+  module: sbp
+  notes: >-
+    Barrido de ‖S_pretrain‖ ∈ {0, 125, 250}B sobre 1T (0, 12,5 y 25 % del presupuesto) con el modelo de 3B y
+    el oráculo de 482B. No hay config smoke de 1T ni modelo de 3B en smoke: el plan smoke reutiliza las
+    ejecuciones de la Fig. B.3 (mismas fracciones 0; 12,5 y 25 %), así que valida la extracción, no la escala.
+  scales:
+    smoke:
+      hardware: "CPU"
+      time: "medido: ~4,5 min en CPU sin otra carga (12 núcleos lógicos; las mismas ejecuciones que la Fig. B.3)"
+      cost: "$0 (MockLLM)"
+      steps:
+        - {argv: [sbp, eval, -c, configs/sbp/scale200b_smoke.yaml]}
+        - {argv: [sbp, eval, -c, configs/sbp/mixture_smoke.yaml]}
+    paper:
+      hardware: "TPU v5p (preentrenamiento), B200 (síntesis con vLLM) y CPU (búsqueda de vecinos); §3.4.2 y Ap. B.1.1"
+      time: >-
+        memoria: 4 preentrenamientos de 59K h de TPU v5p (L2366-2367) y, estimado con el rendimiento citado de
+        8,3K tokens/s por B200 (L4981), ~8,4K h de B200 para sintetizar 250B (la memoria da 4,2K h para 125B,
+        L4983); búsqueda de vecinos «155M CPU hours» (L4902, tal como está impreso)
+      cost: "estimación: ~$4,7–7,0 de mideval por instantánea del sintetizador (200 muestras × 3 jueces; claude-opus-5-5)"
+      steps:
+        - {argv: [sbp, eval, -c, configs/sbp/scale1t_3b_paper.yaml, --set, "pretrain.sweep_synth_tokens=[125000000000,250000000000]"]}
+
+figB_5:
+  title: "Rendimiento de SBP frente a los tokens sintéticos a escala 1T (6B)"
+  source: "Fig. B.5 (L5173), Ap. B.1.2"
+  module: sbp
+  notes: >-
+    Barrido de ‖S_pretrain‖ ∈ {0, 125, 250}B sobre 1T con el modelo de 6B. No hay config smoke de 1T ni modelo
+    de 6B en smoke: el plan smoke reutiliza las ejecuciones de la Fig. B.3 (fracciones 0; 12,5 y 25 %), así que
+    valida la extracción, no la escala.
+  scales:
+    smoke:
+      hardware: "CPU"
+      time: "medido: ~4,5 min en CPU sin otra carga (12 núcleos lógicos; las mismas ejecuciones que la Fig. B.3)"
+      cost: "$0 (MockLLM)"
+      steps:
+        - {argv: [sbp, eval, -c, configs/sbp/scale200b_smoke.yaml]}
+        - {argv: [sbp, eval, -c, configs/sbp/mixture_smoke.yaml]}
+    paper:
+      hardware: "TPU v5p (preentrenamiento), B200 (síntesis con vLLM) y CPU (búsqueda de vecinos); §3.4.2 y Ap. B.1.1"
+      time: >-
+        memoria: 4 preentrenamientos de 265K h de TPU v5p (L2366-2367) + 8,4K h de B200 de síntesis (L4983);
+        búsqueda de vecinos «155M CPU hours» (L4902, tal como está impreso)
+      cost: "estimación: ~$4,7–7,0 de mideval por instantánea del sintetizador (200 muestras × 3 jueces; claude-opus-5-5)"
+      steps:
+        - {argv: [sbp, eval, -c, configs/sbp/scale1t_6b_paper.yaml, --set, "pretrain.sweep_synth_tokens=[125000000000,250000000000]"]}
+
+tabB_1:
+  title: "Similitud de embeddings de pares emparejados, aleatorios y generados (SBP y aleatorio)"
+  source: "Tabla B.1 (L5191), Ap. B.1.3"
+  module: sbp
+  notes: >-
+    Coseno medio entre d1 y el documento objetivo con el embedder del emparejado (Qwen3-Embedding-0.6B en
+    paper, HashEmbedder en smoke). La columna «Generated (Random)» sale de un sintetizador entrenado sobre
+    pares aleatorios con la misma inicialización y receta (etapa `random_pairs` de `csia sbp pair-analysis`).
+    La memoria no dice cómo se sortearon los pares aleatorios ni cuántos pares mide: se conservan los d1 de
+    D_ST y se usan hasta `analysis.quality.pair_samples` pares por columna (1.000 en paper).
+  scales:
+    smoke:
+      hardware: "CPU"
+      time: "medido: ~3 min en CPU sin otra carga (12 núcleos lógicos; pipeline ~2,3 min y ablación de pares aleatorios ~35 s); 10,6 min con la CPU compartida"
+      cost: "$0 (MockLLM)"
+      steps:
+        - {argv: [sbp, pair-analysis, -c, configs/sbp/scale200b_smoke.yaml]}
+    dev:
+      hardware: "1 GPU (H100) con acceso a Hugging Face (D-ENV-2)"
+      time: >-
+        estimación: la de la Tabla 3.3 en dev más un synthesizer-tuning sobre pares aleatorios y 200 generaciones;
+        sin cifras citadas
+      cost: "estimación: la de la Fig. B.2 en dev, con la que comparte comando (la ablación no usa API)"
+      steps:
+        - {argv: [sbp, pair-analysis, -c, configs/sbp/scale200b_dev.yaml]}
+    paper:
+      hardware: "TPU v5p, B200 y CPU, como la Tabla 3.2 a escala 200B; §3.4.2 y Ap. B.1.1"
+      time: >-
+        memoria: la ejecución de 200B (3 × 11K h de TPU v5p, L2366-2367; 2,5K h de B200, L4982) más un
+        synthesizer-tuning de 3B sobre pares aleatorios y 1.000 generaciones, sin tiempo citado
+      cost: "estimación: la de la Fig. B.2 en paper, con la que comparte comando (la ablación no usa API)"
+      steps:
+        - {argv: [sbp, pair-analysis, -c, configs/sbp/scale200b_paper.yaml]}

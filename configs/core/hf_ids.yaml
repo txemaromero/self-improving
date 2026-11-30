@@ -1,0 +1,44 @@
+# Hugging Face identifiers referenced in DECISIONS §4. Verify with: csia core verify-ids
+# (needs Hub access; huggingface.co is unreachable from the dev machine, DECISIONS D-ENV-2).
+datasets:
+  - zitongyang/entigraph-quality-corpus
+  - togethercomputer/RedPajama-Data-1T-Sample
+  - HuggingFaceH4/ultrachat_200k
+  - simplescaling/s1K
+  - simplescaling/s1K-1.1
+  - simplescaling/data_ablation_full59K
+  - simplescaling/s1-prob
+  - simplescaling/s1-teasers
+  - simplescaling/openaimath
+  - AI-MO/NuminaMath-CoT
+  - GAIR/OlympicArena
+  - KbsdJames/Omni-MATH
+  - baber/agieval
+  - 0xharib/xword1
+  - Hothan/OlympiadBench
+  - qq8933/AIME_1983_2024
+  - TIGER-Lab/TheoremQA
+  - codegenning/usacobench_formatted
+  - daman1209arora/jeebench
+  - Idavidrein/gpqa
+  - OpenDFM/SciEval
+  - livecodebench/code_generation_lite
+  - Maxwell-Jia/AIME_2024
+  - simplescaling/aime24_nofigures
+  - simplescaling/aime24_figures
+  - simplescaling/numinamath_500
+  - AI-MO/aimo-validation-aime
+  - HuggingFaceH4/MATH-500
+  - Zyphra/dclm-dedup
+  - cais/mmlu
+models:
+  - zitongyang/llama-3-8b-entigraph-quality
+  - meta-llama/Meta-Llama-3-8B
+  - meta-llama/Llama-3.1-8B-Instruct
+  - Qwen/Qwen2.5-32B-Instruct
+  - Qwen/Qwen2.5-7B-Instruct
+  - Qwen/Qwen2.5-Math-1.5B
+  - Qwen/Qwen3-Embedding-0.6B
+  - Qwen/Qwen3-30B-A3B
+  - simplescaling/s1-32B
+  - simplescaling/s1.1-32B

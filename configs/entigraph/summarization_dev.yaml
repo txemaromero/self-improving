@@ -1,0 +1,21 @@
+# Closed-book summarization, dev scale: sQuALITY human summaries (75 of the QuALITY articles match),
+# judge through the Anthropic API (temperature is not sent, DECISIONS D-LLM-1).
+defaults: [quality_dev.yaml]
+run: {name: entigraph_summarization}
+instruct:
+  enabled: true
+  data: {source: hf, max_conversations: 20000}
+  train:
+    seq_len: 2048
+    batch_size: 64
+    micro_batch_size: 2
+    budget: {kind: epochs, value: 1, source: instruct}
+    optim: {lr: 5.0e-6}
+    schedule: {kind: cosine, warmup_ratio: 0.05, min_lr: 0.0}
+    precision: bf16
+    grad_checkpointing: true
+judge_llm: {backend: anthropic, model: claude-opus-5-5, api_key_env: ANTHROPIC_API_KEY, max_tokens: 4096}
+cost: {budget_usd: 50.0, confirm_threshold_usd: 5.0}
+eval:
+  models: [instruct]
+  summarization: {enabled: true, human: squality, lengths: [short, long]}

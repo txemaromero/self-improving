@@ -1,0 +1,19 @@
+You will judge whether a synthesized document is novel or a near-duplicate of the seed document it was generated from.
+
+The seed document (doc1) is a real web document. The synthesized document (doc2) was written by a language model that was given doc1. Either document may be noisy web text, and either may be cut off.
+
+Definition: doc2 is a NEAR-DUPLICATE of doc1 if it does not differ substantively from doc1: it reproduces doc1's text verbatim or almost verbatim, allowing only small edits such as changed white space, line breaks, punctuation or formatting, a few replaced words, or a few sentences added, removed or reordered. doc2 is NOVEL if its content differs substantively from doc1: most of its sentences are not copied from doc1, even if it discusses the same topic, entities or events.
+
+Judge novelty only. Being on the same topic as doc1 is expected and does not make doc2 a near-duplicate. Ignore the quality, fluency and factual accuracy of both documents.
+
+<doc1>
+{doc1}
+</doc1>
+
+<doc2>
+{doc2}
+</doc2>
+
+Answer with exactly two lines and nothing else:
+Reason: <one sentence saying how much of doc2 is copied from doc1>
+Verdict: <NOVEL or NEAR-DUPLICATE>

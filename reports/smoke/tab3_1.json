@@ -1,0 +1,658 @@
+{
+ "id": "tab3_1",
+ "scale": "smoke",
+ "ok": true,
+ "source": "Tabla 3.1 (L1998), §3.1",
+ "commands": [
+  "csia s1 run -c configs/s1/s1k_smoke.yaml"
+ ],
+ "steps_seconds": 19.0,
+ "date": "2026-11-27 07:30 UTC",
+ "git_commit": "119edcf6c7db+dirty",
+ "platform": "Windows-10-10.0.26200-SP0",
+ "python": "3.11.16",
+ "cpu": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel (12 logical cores)",
+ "gpu": "none",
+ "packages": "torch 2.14.0, transformers 5.22.2, numpy 2.3.5",
+ "tables": [
+  {
+   "title": "Tabla 3.1: AIME 2024 (exactitud, %)",
+   "rows": [
+    {
+     "label": "o1-preview (solo API)",
+     "measured": null,
+     "reference": {
+      "key": "aime24/o1_preview",
+      "value": 44.6,
+      "source": "Table 3.1 (L2008)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "o1-mini (solo API)",
+     "measured": null,
+     "reference": {
+      "key": "aime24/o1_mini",
+      "value": 70.0,
+      "source": "Table 3.1 (L2009)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "o1 (solo API)",
+     "measured": null,
+     "reference": {
+      "key": "aime24/o1",
+      "value": 74.4,
+      "source": "Table 3.1 (L2010)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "Qwen2.5-32B-Instruct (pesos abiertos, modelo base)",
+     "measured": {
+      "value": 0.0,
+      "unit": "%",
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 4
+     },
+     "reference": {
+      "key": "aime24/qwen25_32b_instruct",
+      "value": 26.7,
+      "source": "Table 3.1 (L2014)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "QwQ-32B (pesos abiertos)",
+     "measured": null,
+     "reference": {
+      "key": "aime24/qwq_32b",
+      "value": 50.0,
+      "source": "Table 3.1 (L2016)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "r1 (pesos abiertos)",
+     "measured": null,
+     "reference": {
+      "key": "aime24/r1",
+      "value": 79.8,
+      "source": "Table 3.1 (L2017)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "r1-distill (pesos abiertos)",
+     "measured": null,
+     "reference": {
+      "key": "aime24/r1_distill",
+      "value": 72.6,
+      "source": "Table 3.1 (L2018)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "Sky-T1 (pesos y datos abiertos)",
+     "measured": null,
+     "reference": {
+      "key": "aime24/sky_t1",
+      "value": 43.3,
+      "source": "Table 3.1 (L2023)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "Bespoke-32B (pesos y datos abiertos)",
+     "measured": null,
+     "reference": {
+      "key": "aime24/bespoke_32b",
+      "value": 63.3,
+      "source": "Table 3.1 (L2025)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "s1-32B (pesos y datos abiertos, sin budget forcing)",
+     "measured": {
+      "value": 0.0,
+      "unit": "%",
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 4
+     },
+     "reference": {
+      "key": "aime24/s1_32b",
+      "value": 50.0,
+      "source": "Table 3.1 (L2027), no budget forcing",
+      "unit": "%",
+      "note": ""
+     }
+    }
+   ],
+   "notes": []
+  },
+  {
+   "title": "Tabla 3.1: MATH 500 (exactitud, %)",
+   "rows": [
+    {
+     "label": "o1-preview (solo API)",
+     "measured": null,
+     "reference": {
+      "key": "math500/o1_preview",
+      "value": 85.5,
+      "source": "Table 3.1 (L2008)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "o1-mini (solo API)",
+     "measured": null,
+     "reference": {
+      "key": "math500/o1_mini",
+      "value": 90.0,
+      "source": "Table 3.1 (L2009)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "o1 (solo API)",
+     "measured": null,
+     "reference": {
+      "key": "math500/o1",
+      "value": 94.8,
+      "source": "Table 3.1 (L2010)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "Qwen2.5-32B-Instruct (pesos abiertos, modelo base)",
+     "measured": null,
+     "reference": {
+      "key": "math500/qwen25_32b_instruct",
+      "value": 84.0,
+      "source": "Table 3.1 (L2014)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "QwQ-32B (pesos abiertos)",
+     "measured": null,
+     "reference": {
+      "key": "math500/qwq_32b",
+      "value": 90.6,
+      "source": "Table 3.1 (L2016)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "r1 (pesos abiertos)",
+     "measured": null,
+     "reference": {
+      "key": "math500/r1",
+      "value": 97.3,
+      "source": "Table 3.1 (L2017)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "r1-distill (pesos abiertos)",
+     "measured": null,
+     "reference": {
+      "key": "math500/r1_distill",
+      "value": 94.3,
+      "source": "Table 3.1 (L2018)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "Sky-T1 (pesos y datos abiertos)",
+     "measured": null,
+     "reference": {
+      "key": "math500/sky_t1",
+      "value": 82.4,
+      "source": "Table 3.1 (L2023)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "Bespoke-32B (pesos y datos abiertos)",
+     "measured": null,
+     "reference": {
+      "key": "math500/bespoke_32b",
+      "value": 93.0,
+      "source": "Table 3.1 (L2025)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "s1-32B (pesos y datos abiertos, sin budget forcing)",
+     "measured": null,
+     "reference": {
+      "key": "math500/s1_32b",
+      "value": 92.6,
+      "source": "Table 3.1 (L2027)",
+      "unit": "%",
+      "note": ""
+     }
+    }
+   ],
+   "notes": []
+  },
+  {
+   "title": "Tabla 3.1: GPQA Diamond (exactitud, %)",
+   "rows": [
+    {
+     "label": "o1-preview (solo API)",
+     "measured": null,
+     "reference": {
+      "key": "gpqa_diamond/o1_preview",
+      "value": 73.3,
+      "source": "Table 3.1 (L2008)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "o1-mini (solo API)",
+     "measured": null,
+     "reference": {
+      "key": "gpqa_diamond/o1_mini",
+      "value": 60.0,
+      "source": "Table 3.1 (L2009)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "o1 (solo API)",
+     "measured": null,
+     "reference": {
+      "key": "gpqa_diamond/o1",
+      "value": 77.3,
+      "source": "Table 3.1 (L2010)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "Qwen2.5-32B-Instruct (pesos abiertos, modelo base)",
+     "measured": {
+      "value": 0.0,
+      "unit": "%",
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 4
+     },
+     "reference": {
+      "key": "gpqa_diamond/qwen25_32b_instruct",
+      "value": 49.0,
+      "source": "Table 3.1 (L2014)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "QwQ-32B (pesos abiertos)",
+     "measured": null,
+     "reference": {
+      "key": "gpqa_diamond/qwq_32b",
+      "value": 54.5,
+      "source": "Table 3.1 (L2016)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "r1 (pesos abiertos)",
+     "measured": null,
+     "reference": {
+      "key": "gpqa_diamond/r1",
+      "value": 71.5,
+      "source": "Table 3.1 (L2017)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "r1-distill (pesos abiertos)",
+     "measured": null,
+     "reference": {
+      "key": "gpqa_diamond/r1_distill",
+      "value": 62.1,
+      "source": "Table 3.1 (L2018)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "Sky-T1 (pesos y datos abiertos)",
+     "measured": null,
+     "reference": {
+      "key": "gpqa_diamond/sky_t1",
+      "value": 56.8,
+      "source": "Table 3.1 (L2023)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "Bespoke-32B (pesos y datos abiertos)",
+     "measured": null,
+     "reference": {
+      "key": "gpqa_diamond/bespoke_32b",
+      "value": 58.1,
+      "source": "Table 3.1 (L2025)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "s1-32B (pesos y datos abiertos, sin budget forcing)",
+     "measured": {
+      "value": 0.0,
+      "unit": "%",
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 4
+     },
+     "reference": {
+      "key": "gpqa_diamond/s1_32b",
+      "value": 59.6,
+      "source": "Table 3.1 (L2027)",
+      "unit": "%",
+      "note": ""
+     }
+    }
+   ],
+   "notes": []
+  },
+  {
+   "title": "Tabla 3.1: nº de ejemplos del ajuste de razonamiento (# ex., en miles)",
+   "rows": [
+    {
+     "label": "s1-32B: ejemplos de la selección s1K",
+     "measured": {
+      "value": 0.04,
+      "unit": "K",
+      "ci": null,
+      "n": null
+     },
+     "reference": {
+      "key": "n_examples/s1_32b",
+      "value": 1.0,
+      "source": "Table 3.1 (L2027): '1K'",
+      "unit": "K",
+      "note": ""
+     }
+    },
+    {
+     "label": "Bespoke-32B",
+     "measured": null,
+     "reference": {
+      "key": "n_examples/bespoke_32b",
+      "value": 17.0,
+      "source": "Table 3.1 (L2025): '17K'",
+      "unit": "K",
+      "note": ""
+     }
+    },
+    {
+     "label": "Sky-T1",
+     "measured": null,
+     "reference": {
+      "key": "n_examples/sky_t1",
+      "value": 17.0,
+      "source": "Table 3.1 (L2023): '17K'",
+      "unit": "K",
+      "note": ""
+     }
+    },
+    {
+     "label": "r1-distill",
+     "measured": null,
+     "reference": {
+      "key": "n_examples/r1_distill",
+      "value": 800.0,
+      "source": "Table 3.1 (L2018–L2019): '800K'",
+      "unit": "K",
+      "note": ""
+     }
+    },
+    {
+     "label": "r1",
+     "measured": null,
+     "reference": {
+      "key": "n_examples/r1",
+      "value": 800.0,
+      "source": "Table 3.1 (L2017): '≫800K', a lower bound",
+      "unit": "K",
+      "note": ""
+     }
+    }
+   ],
+   "notes": []
+  }
+ ],
+ "panels": [],
+ "notes": [
+  "Solo se miden las filas s1-32B (modelo ajustado con la selección s1K, ajuste «no-forcing») y Qwen2.5-32B-Instruct (el modelo base, evaluado igual). Las demás filas proceden de los informes respectivos (pie de la tabla, L1999–L2000) y no se miden.",
+  "La memoria da otras cifras de s1-32B en la Tabla B.11 (fila s1K) y en la Fig. 4.4 (DECISIONS D-S1-10); aquí la referencia es la Tabla 3.1. Las curvas con budget forcing están en la Fig. 4.4.",
+  "# ex. de o1-preview, o1-mini, o1, Qwen2.5-32B-Instruct y QwQ-32B: «N.A.» en la memoria (L2008–L2016). El pie dice que también se evalúa Gemini, pero la tabla no tiene esa fila.",
+  "Benchmarks evaluados en esta ejecución: AIME 2024, GPQA Diamond; el resto figura como «no medido».",
+  "En smoke el modelo es un Llama diminuto ajustado en CPU y el benchmark es sintético (ítems con el formato de AIME24 y GPQA Diamond, sin MATH500); los números solo validan la cadena."
+ ],
+ "data": {
+  "run_dir": "artifacts/s1/s1k/s1k-80a8cb3c",
+  "results": {
+   "s1k": {
+    "aime24": {
+     "no-forcing": {
+      "benchmark": "aime24",
+      "setting": "no-forcing",
+      "accuracy": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 4,
+      "avg_thinking_tokens": 0.0,
+      "avg_answer_tokens": 16.0,
+      "avg_ignored": 0.0,
+      "forced_exit_rate": 0.0
+     },
+     "max-16": {
+      "benchmark": "aime24",
+      "setting": "max-16",
+      "accuracy": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 4,
+      "avg_thinking_tokens": 0.0,
+      "avg_answer_tokens": 16.0,
+      "avg_ignored": 0.0,
+      "forced_exit_rate": 0.0
+     },
+     "wait-2": {
+      "benchmark": "aime24",
+      "setting": "wait-2",
+      "accuracy": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 4,
+      "avg_thinking_tokens": 404.0,
+      "avg_answer_tokens": 16.0,
+      "avg_ignored": 1.0,
+      "forced_exit_rate": 1.0
+     }
+    },
+    "gpqa_diamond": {
+     "no-forcing": {
+      "benchmark": "gpqa_diamond",
+      "setting": "no-forcing",
+      "accuracy": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 4,
+      "avg_thinking_tokens": 100.0,
+      "avg_answer_tokens": 16.0,
+      "avg_ignored": 0.0,
+      "forced_exit_rate": 0.25
+     },
+     "max-16": {
+      "benchmark": "gpqa_diamond",
+      "setting": "max-16",
+      "accuracy": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 4,
+      "avg_thinking_tokens": 4.0,
+      "avg_answer_tokens": 16.0,
+      "avg_ignored": 0.0,
+      "forced_exit_rate": 0.25
+     },
+     "wait-2": {
+      "benchmark": "gpqa_diamond",
+      "setting": "wait-2",
+      "accuracy": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 4,
+      "avg_thinking_tokens": 403.0,
+      "avg_answer_tokens": 16.0,
+      "avg_ignored": 0.75,
+      "forced_exit_rate": 1.0
+     }
+    }
+   },
+   "base": {
+    "aime24": {
+     "no-forcing": {
+      "benchmark": "aime24",
+      "setting": "no-forcing",
+      "accuracy": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 4,
+      "avg_thinking_tokens": 400.0,
+      "avg_answer_tokens": 16.0,
+      "avg_ignored": 0.0,
+      "forced_exit_rate": 1.0
+     },
+     "max-16": {
+      "benchmark": "aime24",
+      "setting": "max-16",
+      "accuracy": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 4,
+      "avg_thinking_tokens": 16.0,
+      "avg_answer_tokens": 16.0,
+      "avg_ignored": 0.0,
+      "forced_exit_rate": 1.0
+     },
+     "wait-2": {
+      "benchmark": "aime24",
+      "setting": "wait-2",
+      "accuracy": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 4,
+      "avg_thinking_tokens": 400.0,
+      "avg_answer_tokens": 16.0,
+      "avg_ignored": 0.0,
+      "forced_exit_rate": 1.0
+     }
+    },
+    "gpqa_diamond": {
+     "no-forcing": {
+      "benchmark": "gpqa_diamond",
+      "setting": "no-forcing",
+      "accuracy": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 4,
+      "avg_thinking_tokens": 400.0,
+      "avg_answer_tokens": 16.0,
+      "avg_ignored": 0.0,
+      "forced_exit_rate": 1.0
+     },
+     "max-16": {
+      "benchmark": "gpqa_diamond",
+      "setting": "max-16",
+      "accuracy": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 4,
+      "avg_thinking_tokens": 16.0,
+      "avg_answer_tokens": 16.0,
+      "avg_ignored": 0.0,
+      "forced_exit_rate": 1.0
+     },
+     "wait-2": {
+      "benchmark": "gpqa_diamond",
+      "setting": "wait-2",
+      "accuracy": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 4,
+      "avg_thinking_tokens": 400.0,
+      "avg_answer_tokens": 16.0,
+      "avg_ignored": 0.0,
+      "forced_exit_rate": 1.0
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,42 @@
+You will classify how a generated document relates to the real document it was generated from.
+
+doc1 is a real web document and doc2 was generated from it. Both documents share an underlying concept, given below, but they differ. You are given short summaries of both documents. Decide which kind of relation best describes how doc2 differs from doc1.
+
+Choose exactly one of these relation categories (each is followed by an example from a real pair):
+- Scope: the two documents treat the concept at different breadths, such as a specific case versus the general picture.
+  doc1: Probiotics' possible effects on H1N1 infection
+  doc2: Probiotics' general digestive and immune benefits
+  Relation: specific application vs general health benefits of probiotics
+- Perspectival: the two documents take different points of view on the same subject, such as subjective versus objective.
+  doc1: Personal, humorous struggles of new bloggers
+  doc2: Objective guide to pros and cons of blogging
+  Relation: subjective experiences vs objective guidance about blogging
+- Functional: the two documents serve different purposes or uses for the same subject.
+  doc1: Reviews and feedback on "Space Bound" game
+  doc2: Forum troubleshooting for bugs in "Space Bound"
+  Relation: reviews/feedback vs troubleshooting for the same game
+- Causal: one document describes a cause and the other a consequence, or the two are steps of one causal chain.
+  doc1: DTEK faces corruption probe, financial risk
+  doc2: DTEK nationalized for state-driven energy reform
+  Relation: corruption/financial issues vs nationalization/energy reform
+- Contrastive: the two documents are about different but comparable things that stand in contrast.
+  doc1: Detailed summary of Constitution articles
+  doc2: Overview, flaws of Articles of Confederation
+  Relation: U.S. Constitution articles vs Articles of Confederation: different foundational documents
+- Other: none of the categories above fits.
+
+<concept>
+{concept}
+</concept>
+
+<doc1_summary>
+{doc1_summary}
+</doc1_summary>
+
+<doc2_summary>
+{doc2_summary}
+</doc2_summary>
+
+Answer with exactly two lines and nothing else:
+Relation: <a short phrase of the form "<what doc1 is about> vs <what doc2 is about>">
+Verdict: <one of Scope, Perspectival, Functional, Causal, Contrastive, Other>

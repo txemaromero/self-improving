@@ -1,0 +1,5 @@
+# Scaling grid (Fig. 2.2) at smoke scale: three subsample sizes of the mock EntiGraph corpus.
+defaults: [quality_smoke.yaml]
+run: {name: entigraph_scale}
+scale: {grid_tokens: [2000, 6000, 12000], runner: local, max_parallel: 1, time_limit_s: 1800}
+eval: {models: [cpt]}

@@ -1,0 +1,174 @@
+{
+ "id": "tab2_3",
+ "scale": "smoke",
+ "ok": true,
+ "source": "Tabla 2.3 (L1613), §2.5.2",
+ "commands": [
+  "csia entigraph run -c configs/entigraph/quality_smoke.yaml",
+  "csia entigraph run -c configs/entigraph/rephrase_smoke.yaml"
+ ],
+ "steps_seconds": null,
+ "date": "2026-11-27 04:28 UTC",
+ "git_commit": "7e85b7031ad7+dirty",
+ "platform": "Windows-10-10.0.26200-SP0",
+ "python": "3.11.16",
+ "cpu": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel (12 logical cores)",
+ "gpu": "none",
+ "packages": "torch 2.14.0, transformers 5.22.2, numpy 2.3.5",
+ "tables": [
+  {
+   "title": "Solapamiento de n-gramas de tokens con el documento fuente (%)",
+   "rows": [
+    {
+     "label": "EntiGraph, n = 2",
+     "measured": {
+      "value": 62.26389638424177,
+      "unit": "%",
+      "ci": null,
+      "n": null
+     },
+     "reference": {
+      "key": "lexical/entigraph_n2",
+      "value": 23.4,
+      "source": "Table 2.3 (L1610)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "EntiGraph, n = 4",
+     "measured": {
+      "value": 49.635725849973014,
+      "unit": "%",
+      "ci": null,
+      "n": null
+     },
+     "reference": {
+      "key": "lexical/entigraph_n4",
+      "value": 3.66,
+      "source": "Table 2.3 (L1610)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "EntiGraph, n = 8",
+     "measured": {
+      "value": 36.400431732325956,
+      "unit": "%",
+      "ci": null,
+      "n": null
+     },
+     "reference": {
+      "key": "lexical/entigraph_n8",
+      "value": 0.24,
+      "source": "Table 2.3 (L1610)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "EntiGraph, n = 16",
+     "measured": {
+      "value": 15.495143011332974,
+      "unit": "%",
+      "ci": null,
+      "n": null
+     },
+     "reference": {
+      "key": "lexical/entigraph_n16",
+      "value": 0.0,
+      "source": "Table 2.3 (L1610)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "Rephrase, n = 2",
+     "measured": {
+      "value": 84.34163701067615,
+      "unit": "%",
+      "ci": null,
+      "n": null
+     },
+     "reference": {
+      "key": "lexical/rephrase_n2",
+      "value": 21.35,
+      "source": "Table 2.3 (L1611)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "Rephrase, n = 4",
+     "measured": {
+      "value": 69.98813760379596,
+      "unit": "%",
+      "ci": null,
+      "n": null
+     },
+     "reference": {
+      "key": "lexical/rephrase_n4",
+      "value": 3.04,
+      "source": "Table 2.3 (L1611)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "Rephrase, n = 8",
+     "measured": {
+      "value": 44.12811387900356,
+      "unit": "%",
+      "ci": null,
+      "n": null
+     },
+     "reference": {
+      "key": "lexical/rephrase_n8",
+      "value": 0.51,
+      "source": "Table 2.3 (L1611)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "Rephrase, n = 16",
+     "measured": {
+      "value": 16.785290628707,
+      "unit": "%",
+      "ci": null,
+      "n": null
+     },
+     "reference": {
+      "key": "lexical/rephrase_n16",
+      "value": 0.22,
+      "source": "Table 2.3 (L1611)",
+      "unit": "%",
+      "note": ""
+     }
+    }
+   ],
+   "notes": []
+  }
+ ],
+ "panels": [],
+ "notes": [
+  "Recuento de §2.5.2 (L1600–1606): n-gramas del texto sintético de cada artículo presentes en el artículo, sumados y divididos por los tokens sintéticos, sobre 100 artículos al azar.",
+  "La memoria tokeniza con Llama 3.1; cada escala usa el tokenizador de su config.",
+  "Plan smoke: MockLLM compone su texto con frases del artículo, así que el solapamiento es mucho mayor que en la memoria: no es comparable."
+ ],
+ "data": {
+  "EntiGraph": {
+   "2": 62.26389638424177,
+   "4": 49.635725849973014,
+   "8": 36.400431732325956,
+   "16": 15.495143011332974
+  },
+  "Rephrase": {
+   "2": 84.34163701067615,
+   "4": 69.98813760379596,
+   "8": 44.12811387900356,
+   "16": 16.785290628707
+  }
+ }
+}

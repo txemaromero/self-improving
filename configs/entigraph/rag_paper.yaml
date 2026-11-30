@@ -1,0 +1,22 @@
+# Open-book RAG with the thesis' settings (Ap. A.4): text-embedding-3-large, FAISS L2, K=128,
+# Cohere rerank-english-v3.0, grid chunk_size x top-k x order x temperature tuned on validation.
+defaults: [quality_paper.yaml]
+run: {name: entigraph_rag}
+# DECISIONS D-EG-26: the published EntiGraph corpus (455M tokens, generated with GPT-4-Turbo: the thesis'
+# own data) instead of a fresh 455M synthesis; quality_paper.yaml is the config that reproduces the
+# synthesis. To use that corpus instead: --set synth.method=existing --set synth.corpus_dir=<its corpus dir>.
+synth: {method: released}
+instruct: {enabled: false}   # DECISIONS D-EG-26: this experiment never evaluates the instruct model
+eval:
+  rag:
+    enabled: true
+    models: [base, cpt]
+    embedder: {kind: openai, model: text-embedding-3-large}   # Ap. A.4.1
+    reranker: {kind: cohere, model: rerank-english-v3.0}      # Ap. A.4.2
+    retrieve_k: 128                                           # Ap. A.4.2
+    chunk_sizes: [256, 512, 1024]                             # Ap. A.4.3
+    top_ks: [1, 2, 4, 8, 16]                                  # Ap. A.4.3
+    orders: [best_first, best_last]                           # Ap. A.4.3
+    temperatures: [0.1, 0.3, 0.5, 0.7]                        # Ap. A.4.3
+    oracle: false
+    qa: {n_samples: 64, max_new_tokens: 300}                  # same sampling/filtering as closed-book QA

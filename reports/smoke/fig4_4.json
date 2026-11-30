@@ -1,0 +1,266 @@
+{
+ "id": "fig4_4",
+ "scale": "smoke",
+ "ok": true,
+ "source": "Fig. 4.4 (L3124), §4.4",
+ "commands": [
+  "csia s1 run -c configs/s1/s1k_smoke.yaml"
+ ],
+ "steps_seconds": 7.9,
+ "date": "2026-11-27 07:30 UTC",
+ "git_commit": "119edcf6c7db+dirty",
+ "platform": "Windows-10-10.0.26200-SP0",
+ "python": "3.11.16",
+ "cpu": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel (12 logical cores)",
+ "gpu": "none",
+ "packages": "torch 2.14.0, transformers 5.22.2, numpy 2.3.5",
+ "tables": [],
+ "panels": [
+  {
+   "title": "Resolución de problemas matemáticos (MATH500)",
+   "xlabel": "Tiempo de pensamiento medio (tokens)",
+   "ylabel": "Exactitud (%)",
+   "series": [
+    {
+     "label": "s1-32B",
+     "x": [
+      499.0,
+      983.0,
+      1814.0,
+      2868.0,
+      3199.0
+     ],
+     "y": [
+      64.0,
+      80.0,
+      85.6,
+      90.6,
+      93.2
+     ],
+     "reference": true,
+     "source": "Fig. 4.4 (L3124, p. 59), panel MATH 500; leída de la geometría vectorial del PDF: x ±1 %, y ±0,3 pp; aproximada",
+     "yerr": null
+    }
+   ],
+   "kind": "line",
+   "logx": true,
+   "logy": false,
+   "bins": 20,
+   "categories": null
+  },
+  {
+   "title": "Matemáticas de competición (AIME24)",
+   "xlabel": "Tiempo de pensamiento medio (tokens)",
+   "ylabel": "Exactitud (%)",
+   "series": [
+    {
+     "label": "s1 + budget forcing",
+     "x": [
+      404.0
+     ],
+     "y": [
+      0.0
+     ],
+     "reference": false,
+     "source": "",
+     "yerr": [
+      [
+       0.0,
+       0.0
+      ]
+     ]
+    },
+    {
+     "label": "s1-32B",
+     "x": [
+      500.0,
+      1000.0,
+      2000.0,
+      3933.0,
+      5299.0,
+      6657.0,
+      7319.0
+     ],
+     "y": [
+      0.0,
+      13.3,
+      30.0,
+      43.3,
+      50.0,
+      53.3,
+      56.7
+     ],
+     "reference": true,
+     "source": "Fig. 4.4 (L3124, p. 59), panel AIME 2024; leída de la geometría vectorial del PDF: x ±1 %, y ±0,3 pp; aproximada",
+     "yerr": null
+    }
+   ],
+   "kind": "line",
+   "logx": true,
+   "logy": false,
+   "bins": 20,
+   "categories": null
+  },
+  {
+   "title": "Ciencia de nivel doctoral (GPQA Diamond)",
+   "xlabel": "Tiempo de pensamiento medio (tokens)",
+   "ylabel": "Exactitud (%)",
+   "series": [
+    {
+     "label": "s1 + budget forcing",
+     "x": [
+      4.0,
+      100.0,
+      403.0
+     ],
+     "y": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "reference": false,
+     "source": "",
+     "yerr": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ]
+    },
+    {
+     "label": "s1-32B",
+     "x": [
+      500.0,
+      985.0,
+      1742.0,
+      3231.0,
+      4649.0
+     ],
+     "y": [
+      37.9,
+      49.5,
+      51.0,
+      57.6,
+      59.6
+     ],
+     "reference": true,
+     "source": "Fig. 4.4 (L3124, p. 59), panel GPQA Diamond; leída de la geometría vectorial del PDF: x ±1 %, y ±0,3 pp; aproximada",
+     "yerr": null
+    }
+   ],
+   "kind": "line",
+   "logx": true,
+   "logy": false,
+   "bins": 20,
+   "categories": null
+  }
+ ],
+ "notes": [
+  "MATH 500: no evaluado en esta ejecución (eval.benchmarks).",
+  "AIME 2024, puntos medidos: wait-2 («Wait» ×2) → 404 tok, 0,0 %.",
+  "GPQA Diamond, puntos medidos: max-16 (tope de 16 tok) → 4 tok, 0,0 %; no-forcing (sin forzar) → 100 tok, 0,0 %; wait-2 («Wait» ×2) → 403 tok, 0,0 %.",
+  "Cada punto medido es un ajuste de budget forcing del modelo s1K (topes máximos de pensamiento, sin forzar y supresiones del fin del pensamiento con «Wait»); barras: IC 95 % por bootstrap.",
+  "En smoke el modelo es un Llama diminuto ajustado en CPU y el benchmark es sintético (ítems con el formato de AIME24 y GPQA Diamond, sin MATH500); los números solo validan la cadena."
+ ],
+ "data": {
+  "run_dir": "artifacts/s1/s1k/s1k-80a8cb3c",
+  "s1k": {
+   "aime24": {
+    "no-forcing": {
+     "benchmark": "aime24",
+     "setting": "no-forcing",
+     "accuracy": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "n": 4,
+     "avg_thinking_tokens": 0.0,
+     "avg_answer_tokens": 16.0,
+     "avg_ignored": 0.0,
+     "forced_exit_rate": 0.0
+    },
+    "max-16": {
+     "benchmark": "aime24",
+     "setting": "max-16",
+     "accuracy": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "n": 4,
+     "avg_thinking_tokens": 0.0,
+     "avg_answer_tokens": 16.0,
+     "avg_ignored": 0.0,
+     "forced_exit_rate": 0.0
+    },
+    "wait-2": {
+     "benchmark": "aime24",
+     "setting": "wait-2",
+     "accuracy": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "n": 4,
+     "avg_thinking_tokens": 404.0,
+     "avg_answer_tokens": 16.0,
+     "avg_ignored": 1.0,
+     "forced_exit_rate": 1.0
+    }
+   },
+   "gpqa_diamond": {
+    "no-forcing": {
+     "benchmark": "gpqa_diamond",
+     "setting": "no-forcing",
+     "accuracy": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "n": 4,
+     "avg_thinking_tokens": 100.0,
+     "avg_answer_tokens": 16.0,
+     "avg_ignored": 0.0,
+     "forced_exit_rate": 0.25
+    },
+    "max-16": {
+     "benchmark": "gpqa_diamond",
+     "setting": "max-16",
+     "accuracy": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "n": 4,
+     "avg_thinking_tokens": 4.0,
+     "avg_answer_tokens": 16.0,
+     "avg_ignored": 0.0,
+     "forced_exit_rate": 0.25
+    },
+    "wait-2": {
+     "benchmark": "gpqa_diamond",
+     "setting": "wait-2",
+     "accuracy": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "n": 4,
+     "avg_thinking_tokens": 403.0,
+     "avg_answer_tokens": 16.0,
+     "avg_ignored": 0.75,
+     "forced_exit_rate": 1.0
+    }
+   }
+  }
+ }
+}

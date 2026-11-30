@@ -1,0 +1,62 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint-type:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.11"
+          enable-cache: true
+      - run: uv sync --extra dev
+      - run: uv run ruff check src tests
+      - run: uv run ruff format --check src tests
+      - run: uv run mypy
+      # docs/REPRODUCTION.md and scripts/reproduce/ are generated from the registry (DECISIONS D-REP-1)
+      - run: uv run csia reproduce docs --check
+
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.11"
+          enable-cache: true
+      - run: uv sync --extra dev
+      # Unit tests (fast) + slow CPU tests; no network, no real LLM APIs (tests/conftest.py).
+      - run: uv run pytest -n auto -m "not gpu and not network" --durations=15
+
+  smoke:
+    # End-to-end smoke pipelines on CPU, one per module as each phase lands.
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    needs: tests
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.11"
+          enable-cache: true
+      - run: uv sync --extra dev
+      - run: uv run csia core train-tiny --config configs/core/tiny_lm_smoke.yaml
+      - run: uv run csia entigraph run --config configs/entigraph/quality_smoke.yaml
+      - run: uv run csia s1 run --config configs/s1/s1k_smoke.yaml
+      - run: uv run csia sbp run --config configs/sbp/scale200b_smoke.yaml
+      - run: uv run csia researcher search --env toy --config configs/researcher/toy_smoke.yaml
+      # Phase 6: rebuild a sample of the thesis' tables and figures from the runs above (they resume), plus
+      # the CPU-only theory figure; the full set is `csia reproduce run --all --scale smoke` (~1 h).
+      - run: >-
+          for r in figA_3 figA_1 tab3_1 fig4_5 tab3_3 fig4_6 fig4_3;
+          do uv run csia reproduce run $r --scale smoke || exit 1; done

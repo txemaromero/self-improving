@@ -1,0 +1,33 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: end-of-file-fixer
+        exclude: ^docs/memoria\.pdf$
+      - id: trailing-whitespace
+        exclude: ^(tests/fixtures/thesis_prompts\.md|docs/verification/.*)$   # literal prompts may end with spaces
+      - id: check-yaml
+      - id: check-added-large-files
+        args: [--maxkb=5000]
+        exclude: ^demo\.webp$   # the README demo (about 30 MB)
+      - id: detect-private-key
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.6.9
+    hooks:
+      - id: ruff
+        args: [--fix]
+      - id: ruff-format
+  - repo: local
+    hooks:
+      - id: mypy
+        name: mypy (strict on csia.core)
+        entry: uv run mypy
+        language: system
+        pass_filenames: false
+        types: [python]
+      - id: reproduce-docs
+        name: docs/REPRODUCTION.md and scripts/reproduce/ up to date (csia reproduce docs)
+        entry: uv run csia reproduce docs --check
+        language: system
+        pass_filenames: false
+        files: ^(src/csia/reproduce/|reports/|docs/REPRODUCTION\.md|scripts/reproduce/)

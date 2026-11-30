@@ -1,0 +1,16 @@
+You will classify a research idea proposed for the codebase below.
+
+<codebase>
+{context}
+</codebase>
+
+<idea>
+{idea}
+</idea>
+
+Categories:
+- hyperparameter: the idea can be implemented only by changing existing configuration values of the baseline codebase (command-line arguments, constants, hyperparameter settings that the code already supports);
+- algorithmic: the idea requires changes that the baseline codebase does not support through its existing configuration (new code, new training procedures, architecture or loss changes, new components).
+
+Explain your reasoning in one or two sentences, then end with a final line of exactly this form:
+Category: <hyperparameter or algorithmic>

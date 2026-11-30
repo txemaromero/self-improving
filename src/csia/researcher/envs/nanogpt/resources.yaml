@@ -1,0 +1,19 @@
+# nanoGPT environment (thesis §4.2.1, L2952–2978). See envs/README.md for every choice.
+# - 8 GPUs per idea (L2957; App. C.2.1, L7130-7132);
+# - 25 minutes of training (L2963–2964, enforced by train_gpt2.py); time_limit_s = 30 min hard limit for the
+#   whole run (compilation, in-loop validation, export);
+# - value = 1/(validation loss) (L2959–2962, DECISIONS D-RES-2), computed by the protected token-by-token
+#   evaluator with frozen evaluation hyperparameters (L2970–2978, D-RES-8);
+# - baseline loss 3.255 (Fig. 4.3 caption, L3063–3064), measured by the thesis on hardware it does not state.
+name: nanogpt
+description: ENV.md
+resources: {cpus: 64, gpus: 8, memory_gb: 256.0, disk_gb: 16.0, time_limit_s: 1800, eval_time_limit_s: 1200, network: false}
+metric: {key: val_loss, direction: min, value: reciprocal}
+baseline: {metric: 3.255, source: "Fig. 4.3 caption (L3063–3064)"}
+editable: ["run.sh", "[!_]*.py"]
+protected: ["eval.sh", "eval_config.json", "_evaluate.py", "_time_to_target.py", "time_to_target.sh"]
+run: bash run.sh
+eval: bash "$PROTECTED_DIR/eval.sh"
+image: csia-env-nanogpt:0.1   # built from envs/nanogpt/Dockerfile
+render_exclude: []
+data: [public, heldout]   # $CSIA_ENV_DATA/nanogpt/{public,heldout} (envs/README.md)

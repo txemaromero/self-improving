@@ -1,0 +1,17 @@
+You will break a summary into atomic claims.
+
+The summary below is about "{title}" by {author}. An atomic claim is a short, self-contained sentence that states exactly one piece of information: one event, fact, attribute or relation.
+
+Rules:
+1. Cover every piece of information in the summary, in the order in which it appears. Do not add, infer, correct or omit information.
+2. Split compound statements. For example, "Ahab lost his leg and swore revenge" becomes "Ahab lost his leg." and "Ahab swore revenge.".
+3. Make every claim understandable on its own: replace pronouns and vague references ("he", "the company", "the story") with the names they refer to in the summary.
+4. Keep the summary's statements about themes, genre or tone as claims (for example, "The story explores the theme of obsession."). Skip only text that says nothing about the work, such as "Here is a summary:" or offers of further help.
+5. If the summary states the same information more than once, write it only once.
+
+<summary>
+{summary}
+</summary>
+
+Answer with a JSON array of strings, one string per atomic claim, and nothing else. For example:
+["In \"Moby-Dick\", Captain Ahab commands the whaling ship Pequod.", "Captain Ahab lost his leg to a white whale.", "Captain Ahab wants revenge on the white whale."]

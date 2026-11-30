@@ -1,0 +1,165 @@
+# Reference values reported in the thesis (§3.1, §4.4, App. B.4). NEVER outputs of this code.
+# The thesis' s1-32B numbers are not mutually consistent (DECISIONS D-S1-10): every value keeps its source.
+aime24/s1_32b:               {value: 50.0, unit: "%", source: "Table 3.1 (L2027), no budget forcing"}
+math500/s1_32b:              {value: 92.6, unit: "%", source: "Table 3.1 (L2027)"}
+gpqa_diamond/s1_32b:         {value: 59.6, unit: "%", source: "Table 3.1 (L2027)"}
+aime24/qwen25_32b_instruct:  {value: 26.7, unit: "%", source: "Table 3.1 (L2014)"}
+math500/qwen25_32b_instruct: {value: 84.0, unit: "%", source: "Table 3.1 (L2014)"}
+gpqa_diamond/qwen25_32b_instruct: {value: 49.0, unit: "%", source: "Table 3.1 (L2014)"}
+aime24/s1k_table_b11:        {value: 50.0, unit: "%", source: "Table B.11 (s1K row, rendered page)"}
+math500/s1k_table_b11:       {value: 93.0, unit: "%", source: "Table B.11 (s1K row, rendered page)"}
+gpqa_diamond/s1k_table_b11:  {value: 57.6, unit: "%", source: "Table B.11 (s1K row, rendered page)"}
+aime24/1k_random:            {value: 36.7, unit: "%", source: "Table B.11"}
+math500/1k_random:           {value: 90.6, unit: "%", source: "Table B.11"}
+gpqa_diamond/1k_random:      {value: 52.0, unit: "%", source: "Table B.11"}
+aime24/1k_diverse:           {value: 26.7, unit: "%", source: "Table B.11"}
+math500/1k_diverse:          {value: 91.2, unit: "%", source: "Table B.11"}
+gpqa_diamond/1k_diverse:     {value: 54.6, unit: "%", source: "Table B.11"}
+aime24/1k_longest:           {value: 33.3, unit: "%", source: "Table B.11"}
+math500/1k_longest:          {value: 90.4, unit: "%", source: "Table B.11"}
+gpqa_diamond/1k_longest:     {value: 59.6, unit: "%", source: "Table B.11"}
+aime24/59k_full:             {value: 53.3, unit: "%", source: "Table B.11"}
+math500/59k_full:            {value: 92.8, unit: "%", source: "Table B.11"}
+gpqa_diamond/59k_full:       {value: 58.1, unit: "%", source: "Table B.11"}
+aime24/s1_32b_budget_forcing: {value: 56.7, unit: "%", source: "Fig. 4.4 / 4.5a; §4.4.3 says 'from 50% to 57%' (L3196)"}
+funnel/initial:              {value: 59029, source: "Table B.13 (16 sources)"}
+funnel/after_api_errors:     {value: 54116, source: "App. B.4.2 (L5703)"}
+funnel/after_format:         {value: 51581, source: "App. B.4.2 (L5706)"}
+funnel/after_difficulty:     {value: 24496, source: "App. B.4.2 (L5719)"}
+funnel/preselected:          {value: 384, source: "App. B.4.2 (L5707)"}
+
+# --- Phase 6 (reproduction): the rest of Table 3.1 (L1998–L2027, p.33). Rows other than s1-32B and
+# Qwen2.5-32B-Instruct are "from the respective reports" (caption, L1999): reference only, never measured.
+aime24/o1_preview:           {value: 44.6, unit: "%", source: "Table 3.1 (L2008)"}
+math500/o1_preview:          {value: 85.5, unit: "%", source: "Table 3.1 (L2008)"}
+gpqa_diamond/o1_preview:     {value: 73.3, unit: "%", source: "Table 3.1 (L2008)"}
+aime24/o1_mini:              {value: 70.0, unit: "%", source: "Table 3.1 (L2009)"}
+math500/o1_mini:             {value: 90.0, unit: "%", source: "Table 3.1 (L2009)"}
+gpqa_diamond/o1_mini:        {value: 60.0, unit: "%", source: "Table 3.1 (L2009)"}
+aime24/o1:                   {value: 74.4, unit: "%", source: "Table 3.1 (L2010)"}
+math500/o1:                  {value: 94.8, unit: "%", source: "Table 3.1 (L2010)"}
+gpqa_diamond/o1:             {value: 77.3, unit: "%", source: "Table 3.1 (L2010)"}
+aime24/qwq_32b:              {value: 50.0, unit: "%", source: "Table 3.1 (L2016)"}
+math500/qwq_32b:             {value: 90.6, unit: "%", source: "Table 3.1 (L2016)"}
+gpqa_diamond/qwq_32b:        {value: 54.5, unit: "%", source: "Table 3.1 (L2016)"}
+aime24/r1:                   {value: 79.8, unit: "%", source: "Table 3.1 (L2017)"}
+math500/r1:                  {value: 97.3, unit: "%", source: "Table 3.1 (L2017)"}
+gpqa_diamond/r1:             {value: 71.5, unit: "%", source: "Table 3.1 (L2017)"}
+aime24/r1_distill:           {value: 72.6, unit: "%", source: "Table 3.1 (L2018)"}
+math500/r1_distill:          {value: 94.3, unit: "%", source: "Table 3.1 (L2018)"}
+gpqa_diamond/r1_distill:     {value: 62.1, unit: "%", source: "Table 3.1 (L2018)"}
+aime24/sky_t1:               {value: 43.3, unit: "%", source: "Table 3.1 (L2023)"}
+math500/sky_t1:              {value: 82.4, unit: "%", source: "Table 3.1 (L2023)"}
+gpqa_diamond/sky_t1:         {value: 56.8, unit: "%", source: "Table 3.1 (L2023)"}
+aime24/bespoke_32b:          {value: 63.3, unit: "%", source: "Table 3.1 (L2025)"}
+math500/bespoke_32b:         {value: 93.0, unit: "%", source: "Table 3.1 (L2025)"}
+gpqa_diamond/bespoke_32b:    {value: 58.1, unit: "%", source: "Table 3.1 (L2025)"}
+# "# ex." column (examples used for reasoning fine-tuning), in thousands as printed ("1K"). o1-preview,
+# o1-mini, o1, Qwen2.5-32B-Instruct and QwQ-32B are "N.A." (L2008–L2016) and have no entry.
+n_examples/s1_32b:           {value: 1, unit: "K", source: "Table 3.1 (L2027): '1K'"}
+n_examples/bespoke_32b:      {value: 17, unit: "K", source: "Table 3.1 (L2025): '17K'"}
+n_examples/sky_t1:           {value: 17, unit: "K", source: "Table 3.1 (L2023): '17K'"}
+n_examples/r1_distill:       {value: 800, unit: "K", source: "Table 3.1 (L2018–L2019): '800K'"}
+n_examples/r1:               {value: 800, unit: "K", source: "Table 3.1 (L2017): '≫800K', a lower bound"}
+
+# --- Table B.11 (L5745–L5770, p.116): 95% paired-bootstrap CI of (ablation − s1K), 10,000 resamples. The
+# pdftotext layout scrambles the table; rows checked against the rendered page (docs/verification/s1.md).
+aime24/1k_random_ci_low:     {value: -26.7, unit: "%", source: "Table B.11 (L5756, 1K-random − s1K)"}
+aime24/1k_random_ci_high:    {value: -3.3, unit: "%", source: "Table B.11 (L5756, 1K-random − s1K)"}
+math500/1k_random_ci_low:    {value: -4.8, unit: "%", source: "Table B.11 (L5756, 1K-random − s1K)"}
+math500/1k_random_ci_high:   {value: 0.0, unit: "%", source: "Table B.11 (L5756, 1K-random − s1K)"}
+gpqa_diamond/1k_random_ci_low:  {value: -12.6, unit: "%", source: "Table B.11 (L5756, 1K-random − s1K)"}
+gpqa_diamond/1k_random_ci_high: {value: 2.5, unit: "%", source: "Table B.11 (L5756, 1K-random − s1K)"}
+aime24/1k_diverse_ci_low:    {value: -40.0, unit: "%", source: "Table B.11 (L5760, 1K-diverse − s1K)"}
+aime24/1k_diverse_ci_high:   {value: -10.0, unit: "%", source: "Table B.11 (L5760, 1K-diverse − s1K)"}
+math500/1k_diverse_ci_low:   {value: -4.0, unit: "%", source: "Table B.11 (L5760, 1K-diverse − s1K)"}
+math500/1k_diverse_ci_high:  {value: 0.2, unit: "%", source: "Table B.11 (L5760, 1K-diverse − s1K)"}
+gpqa_diamond/1k_diverse_ci_low:  {value: -10.1, unit: "%", source: "Table B.11 (L5760, 1K-diverse − s1K)"}
+gpqa_diamond/1k_diverse_ci_high: {value: 5.1, unit: "%", source: "Table B.11 (L5760, 1K-diverse − s1K)"}
+aime24/1k_longest_ci_low:    {value: -36.7, unit: "%", source: "Table B.11 (L5764, 1K-longest − s1K)"}
+aime24/1k_longest_ci_high:   {value: 0.0, unit: "%", source: "Table B.11 (L5764, 1K-longest − s1K)"}
+math500/1k_longest_ci_low:   {value: -5.0, unit: "%", source: "Table B.11 (L5764, 1K-longest − s1K)"}
+math500/1k_longest_ci_high:  {value: -0.2, unit: "%", source: "Table B.11 (L5764, 1K-longest − s1K)"}
+gpqa_diamond/1k_longest_ci_low:  {value: -5.1, unit: "%", source: "Table B.11 (L5764, 1K-longest − s1K)"}
+gpqa_diamond/1k_longest_ci_high: {value: 10.1, unit: "%", source: "Table B.11 (L5764, 1K-longest − s1K)"}
+aime24/59k_full_ci_low:      {value: -13.3, unit: "%", source: "Table B.11 (L5768, 59K-full − s1K)"}
+aime24/59k_full_ci_high:     {value: 20.0, unit: "%", source: "Table B.11 (L5768, 59K-full − s1K)"}
+math500/59k_full_ci_low:     {value: -2.6, unit: "%", source: "Table B.11 (L5768, 59K-full − s1K)"}
+math500/59k_full_ci_high:    {value: 2.2, unit: "%", source: "Table B.11 (L5768, 59K-full − s1K)"}
+gpqa_diamond/59k_full_ci_low:  {value: -6.6, unit: "%", source: "Table B.11 (L5768, 59K-full − s1K)"}
+gpqa_diamond/59k_full_ci_high: {value: 8.6, unit: "%", source: "Table B.11 (L5768, 59K-full − s1K)"}
+
+# --- Points of Fig. 4.4 (L3124, p.59) and Fig. 4.5 (L3172, p.60), read from the figures: marker centres
+# extracted from the PDF's vector geometry (PyMuPDF) and mapped through the tick gridlines. x within ±1 %
+# (log axes); y within ±0.3 pp, and every y equals k/n of its benchmark (n = 30 / 500 / 198) to 0.01.
+# The same values are in docs/verification/s1.md. Keys: fig<id>/<series>/<point>/{tokens,accuracy}.
+fig4_4/math500/1/tokens:     {value: 499, unit: " tok", source: "Fig. 4.4 (L3124), MATH500 panel", note: "approximate"}
+fig4_4/math500/1/accuracy:   {value: 64.0, unit: "%", source: "Fig. 4.4 (L3124), MATH500 panel", note: "approximate"}
+fig4_4/math500/2/tokens:     {value: 983, unit: " tok", source: "Fig. 4.4 (L3124), MATH500 panel", note: "approximate"}
+fig4_4/math500/2/accuracy:   {value: 80.0, unit: "%", source: "Fig. 4.4 (L3124), MATH500 panel", note: "approximate"}
+fig4_4/math500/3/tokens:     {value: 1814, unit: " tok", source: "Fig. 4.4 (L3124), MATH500 panel", note: "approximate"}
+fig4_4/math500/3/accuracy:   {value: 85.6, unit: "%", source: "Fig. 4.4 (L3124), MATH500 panel", note: "approximate"}
+fig4_4/math500/4/tokens:     {value: 2868, unit: " tok", source: "Fig. 4.4 (L3124), MATH500 panel", note: "approximate"}
+fig4_4/math500/4/accuracy:   {value: 90.6, unit: "%", source: "Fig. 4.4 (L3124), MATH500 panel", note: "approximate"}
+fig4_4/math500/5/tokens:     {value: 3199, unit: " tok", source: "Fig. 4.4 (L3124), MATH500 panel", note: "approximate"}
+fig4_4/math500/5/accuracy:   {value: 93.2, unit: "%", source: "Fig. 4.4 (L3124), MATH500 panel", note: "approximate"}
+fig4_4/aime24/1/tokens:      {value: 500, unit: " tok", source: "Fig. 4.4 (L3124), AIME24 panel", note: "approximate"}
+fig4_4/aime24/1/accuracy:    {value: 0.0, unit: "%", source: "Fig. 4.4 (L3124), AIME24 panel", note: "approximate"}
+fig4_4/aime24/2/tokens:      {value: 1000, unit: " tok", source: "Fig. 4.4 (L3124), AIME24 panel", note: "approximate"}
+fig4_4/aime24/2/accuracy:    {value: 13.3, unit: "%", source: "Fig. 4.4 (L3124), AIME24 panel", note: "approximate"}
+fig4_4/aime24/3/tokens:      {value: 2000, unit: " tok", source: "Fig. 4.4 (L3124), AIME24 panel", note: "approximate"}
+fig4_4/aime24/3/accuracy:    {value: 30.0, unit: "%", source: "Fig. 4.4 (L3124), AIME24 panel", note: "approximate"}
+fig4_4/aime24/4/tokens:      {value: 3933, unit: " tok", source: "Fig. 4.4 (L3124), AIME24 panel", note: "approximate"}
+fig4_4/aime24/4/accuracy:    {value: 43.3, unit: "%", source: "Fig. 4.4 (L3124), AIME24 panel", note: "approximate"}
+fig4_4/aime24/5/tokens:      {value: 5299, unit: " tok", source: "Fig. 4.4 (L3124), AIME24 panel", note: "approximate"}
+fig4_4/aime24/5/accuracy:    {value: 50.0, unit: "%", source: "Fig. 4.4 (L3124), AIME24 panel", note: "approximate"}
+fig4_4/aime24/6/tokens:      {value: 6657, unit: " tok", source: "Fig. 4.4 (L3124), AIME24 panel", note: "approximate"}
+fig4_4/aime24/6/accuracy:    {value: 53.3, unit: "%", source: "Fig. 4.4 (L3124), AIME24 panel", note: "approximate"}
+fig4_4/aime24/7/tokens:      {value: 7319, unit: " tok", source: "Fig. 4.4 (L3124), AIME24 panel", note: "approximate"}
+fig4_4/aime24/7/accuracy:    {value: 56.7, unit: "%", source: "Fig. 4.4 (L3124), AIME24 panel", note: "approximate"}
+fig4_4/gpqa_diamond/1/tokens:   {value: 500, unit: " tok", source: "Fig. 4.4 (L3124), GPQA Diamond panel", note: "approximate"}
+fig4_4/gpqa_diamond/1/accuracy: {value: 37.9, unit: "%", source: "Fig. 4.4 (L3124), GPQA Diamond panel", note: "approximate"}
+fig4_4/gpqa_diamond/2/tokens:   {value: 985, unit: " tok", source: "Fig. 4.4 (L3124), GPQA Diamond panel", note: "approximate"}
+fig4_4/gpqa_diamond/2/accuracy: {value: 49.5, unit: "%", source: "Fig. 4.4 (L3124), GPQA Diamond panel", note: "approximate"}
+fig4_4/gpqa_diamond/3/tokens:   {value: 1742, unit: " tok", source: "Fig. 4.4 (L3124), GPQA Diamond panel", note: "approximate"}
+fig4_4/gpqa_diamond/3/accuracy: {value: 51.0, unit: "%", source: "Fig. 4.4 (L3124), GPQA Diamond panel", note: "approximate"}
+fig4_4/gpqa_diamond/4/tokens:   {value: 3231, unit: " tok", source: "Fig. 4.4 (L3124), GPQA Diamond panel", note: "approximate"}
+fig4_4/gpqa_diamond/4/accuracy: {value: 57.6, unit: "%", source: "Fig. 4.4 (L3124), GPQA Diamond panel", note: "approximate"}
+fig4_4/gpqa_diamond/5/tokens:   {value: 4649, unit: " tok", source: "Fig. 4.4 (L3124), GPQA Diamond panel", note: "approximate"}
+fig4_4/gpqa_diamond/5/accuracy: {value: 59.6, unit: "%", source: "Fig. 4.4 (L3124), GPQA Diamond panel", note: "approximate"}
+# Fig. 4.5a (AIME24): the three rightmost points suppress the end of thinking 2/4/6 times (caption, L3173–L3174).
+fig4_5a/budget_forcing/1/tokens:   {value: 1000, unit: " tok", source: "Fig. 4.5a (L3172)", note: "approximate"}
+fig4_5a/budget_forcing/1/accuracy: {value: 13.3, unit: "%", source: "Fig. 4.5a (L3172)", note: "approximate"}
+fig4_5a/budget_forcing/2/tokens:   {value: 2000, unit: " tok", source: "Fig. 4.5a (L3172)", note: "approximate"}
+fig4_5a/budget_forcing/2/accuracy: {value: 30.0, unit: "%", source: "Fig. 4.5a (L3172)", note: "approximate"}
+fig4_5a/budget_forcing/3/tokens:   {value: 3933, unit: " tok", source: "Fig. 4.5a (L3172)", note: "approximate"}
+fig4_5a/budget_forcing/3/accuracy: {value: 43.3, unit: "%", source: "Fig. 4.5a (L3172)", note: "approximate"}
+fig4_5a/budget_forcing/4/tokens:   {value: 5300, unit: " tok", source: "Fig. 4.5a (L3172)", note: "approximate"}
+fig4_5a/budget_forcing/4/accuracy: {value: 50.0, unit: "%", source: "Fig. 4.5a (L3172)", note: "approximate"}
+fig4_5a/budget_forcing/5/tokens:   {value: 6656, unit: " tok", source: "Fig. 4.5a (L3172), 'Wait' ×2", note: "approximate"}
+fig4_5a/budget_forcing/5/accuracy: {value: 53.3, unit: "%", source: "Fig. 4.5a (L3172), 'Wait' ×2", note: "approximate"}
+fig4_5a/budget_forcing/6/tokens:   {value: 7320, unit: " tok", source: "Fig. 4.5a (L3172), 'Wait' ×4", note: "approximate"}
+fig4_5a/budget_forcing/6/accuracy: {value: 56.7, unit: "%", source: "Fig. 4.5a (L3172), 'Wait' ×4", note: "approximate"}
+fig4_5a/budget_forcing/7/tokens:   {value: 8458, unit: " tok", source: "Fig. 4.5a (L3172), 'Wait' ×6", note: "approximate"}
+fig4_5a/budget_forcing/7/accuracy: {value: 56.7, unit: "%", source: "Fig. 4.5a (L3172), 'Wait' ×6", note: "approximate"}
+# Fig. 4.5b (GPQA Diamond; x = output tokens summed over the 198 questions). The s1-32B points are the three
+# largest of the GPQA panel of Fig. 4.4 (x / 198 ≈ 1,742 / 3,231 / 4,649). The six majority-voting points of
+# Qwen2.5-32B-Instruct are k = 2…64 per the caption (L3175–L3176), although their x spacing is 1:4:8:16:32:64.
+fig4_5b/budget_forcing/1/tokens:   {value: 345000, unit: " tok", source: "Fig. 4.5b (L3172), s1-32B", note: "approximate"}
+fig4_5b/budget_forcing/1/accuracy: {value: 51.0, unit: "%", source: "Fig. 4.5b (L3172), s1-32B", note: "approximate"}
+fig4_5b/budget_forcing/2/tokens:   {value: 640000, unit: " tok", source: "Fig. 4.5b (L3172), s1-32B", note: "approximate"}
+fig4_5b/budget_forcing/2/accuracy: {value: 57.6, unit: "%", source: "Fig. 4.5b (L3172), s1-32B", note: "approximate"}
+fig4_5b/budget_forcing/3/tokens:   {value: 921000, unit: " tok", source: "Fig. 4.5b (L3172), s1-32B", note: "approximate"}
+fig4_5b/budget_forcing/3/accuracy: {value: 59.6, unit: "%", source: "Fig. 4.5b (L3172), s1-32B", note: "approximate"}
+fig4_5b/majority_voting/1/tokens:   {value: 127000, unit: " tok", source: "Fig. 4.5b (L3172), Qwen2.5-32B-Instruct", note: "approximate"}
+fig4_5b/majority_voting/1/accuracy: {value: 45.5, unit: "%", source: "Fig. 4.5b (L3172), Qwen2.5-32B-Instruct", note: "approximate"}
+fig4_5b/majority_voting/2/tokens:   {value: 510000, unit: " tok", source: "Fig. 4.5b (L3172), Qwen2.5-32B-Instruct", note: "approximate"}
+fig4_5b/majority_voting/2/accuracy: {value: 48.5, unit: "%", source: "Fig. 4.5b (L3172), Qwen2.5-32B-Instruct", note: "approximate"}
+fig4_5b/majority_voting/3/tokens:   {value: 1020000, unit: " tok", source: "Fig. 4.5b (L3172), Qwen2.5-32B-Instruct", note: "approximate"}
+fig4_5b/majority_voting/3/accuracy: {value: 50.5, unit: "%", source: "Fig. 4.5b (L3172), Qwen2.5-32B-Instruct", note: "approximate"}
+fig4_5b/majority_voting/4/tokens:   {value: 2040000, unit: " tok", source: "Fig. 4.5b (L3172), Qwen2.5-32B-Instruct", note: "approximate"}
+fig4_5b/majority_voting/4/accuracy: {value: 50.0, unit: "%", source: "Fig. 4.5b (L3172), Qwen2.5-32B-Instruct", note: "approximate"}
+fig4_5b/majority_voting/5/tokens:   {value: 4080000, unit: " tok", source: "Fig. 4.5b (L3172), Qwen2.5-32B-Instruct", note: "approximate"}
+fig4_5b/majority_voting/5/accuracy: {value: 51.5, unit: "%", source: "Fig. 4.5b (L3172), Qwen2.5-32B-Instruct", note: "approximate"}
+fig4_5b/majority_voting/6/tokens:   {value: 8150000, unit: " tok", source: "Fig. 4.5b (L3172), Qwen2.5-32B-Instruct", note: "approximate"}
+fig4_5b/majority_voting/6/accuracy: {value: 51.0, unit: "%", source: "Fig. 4.5b (L3172), Qwen2.5-32B-Instruct", note: "approximate"}

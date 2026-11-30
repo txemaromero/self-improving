@@ -1,0 +1,13 @@
+# SBP at 1T-scale, 3B model (§3.4.2, Ap. B.1.2): ‖D_pretrain‖ = 50B, 1T tokens per arm, ‖S_pretrain‖ = 125B
+# (12.5 %, real data repeated 17.5×). Oracle: the whole 482B pool, repeated to fill 1T (B.3.1 uses "482B
+# tokens repeated twice"; DECISIONS D-SBP-2).
+defaults: [scale200b_paper.yaml]
+run: {name: sbp-1t-3b}
+data:
+  split:
+    d_pretrain_tokens: 50000000000                          # §3.4.2: ‖D_pretrain‖ = 50B (60M documents)
+    oracle_tokens: 482000000000                             # §3.4.2: all 482B unique tokens
+pretrain:
+  budget_tokens: 1000000000000                              # §3.4.2
+  synth_tokens: 125000000000                                # Ap. B.1.2 (DECISIONS D-SBP-9)
+eval: {report_scale: 1t_3b}                                 # Table 3.2 / 3.3 column

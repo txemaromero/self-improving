@@ -1,0 +1,354 @@
+{
+ "id": "fig4_6",
+ "scale": "smoke",
+ "ok": true,
+ "source": "Fig. 4.6 (L3242), §4.5.1–4.5.2 (L3297–3357) y Algoritmo 1",
+ "commands": [
+  "csia researcher search --env toy -c configs/researcher/toy_smoke.yaml"
+ ],
+ "steps_seconds": null,
+ "date": "2026-11-27 04:28 UTC",
+ "git_commit": "7e85b7031ad7+dirty",
+ "platform": "Windows-10-10.0.26200-SP0",
+ "python": "3.11.16",
+ "cpu": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel (12 logical cores)",
+ "gpu": "none",
+ "packages": "torch 2.14.0, transformers 5.22.2, numpy 2.3.5",
+ "tables": [
+  {
+   "title": "Mejor idea de toda la búsqueda (§4.5.2)",
+   "rows": [
+    {
+     "label": "toy (sin equivalente en la memoria) · MockLLM: mejor exactitud (toy) (época 3)",
+     "measured": {
+      "value": 0.986,
+      "unit": "",
+      "ci": null,
+      "n": null
+     },
+     "reference": null
+    },
+    {
+     "label": "GRPO · Claude-4.5-Sonnet: mejor exactitud",
+     "measured": null,
+     "reference": {
+      "key": "text/grpo/sonnet_best_accuracy",
+      "value": 69.4,
+      "source": "§4.5.2: Sonnet reaches 69.4% at epoch 2 (L3350-3351)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "nanoGPT · Claude-4.5-Opus: mínima pérdida de validación",
+     "measured": null,
+     "reference": {
+      "key": "text/nanogpt/opus_min_loss",
+      "value": 3.1407,
+      "source": "§4.5.2: Opus reaches 3.1407 at epoch 9 (L3352-3353)",
+      "unit": "",
+      "note": ""
+     }
+    }
+   ],
+   "notes": []
+  }
+ ],
+ "panels": [
+  {
+   "title": "máxima exactitud por época (toy (sin equivalente en la memoria))",
+   "xlabel": "época",
+   "ylabel": "exactitud (toy)",
+   "series": [
+    {
+     "label": "MockLLM",
+     "x": [
+      0.0,
+      1.0,
+      2.0,
+      3.0
+     ],
+     "y": [
+      0.446,
+      0.515,
+      0.779,
+      0.986
+     ],
+     "reference": false,
+     "source": "",
+     "yerr": null
+    }
+   ],
+   "kind": "line",
+   "logx": false,
+   "logy": false,
+   "bins": 20,
+   "categories": null
+  },
+  {
+   "title": "máxima recompensa (1/pérdida) por época (nanoGPT): solo memoria",
+   "xlabel": "época",
+   "ylabel": "recompensa (1/pérdida)",
+   "series": [
+    {
+     "label": "Claude-4.5-Opus",
+     "x": [
+      0.0,
+      1.0,
+      2.0,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      7.0,
+      8.0,
+      9.0
+     ],
+     "y": [
+      0.309,
+      0.3107,
+      0.3131,
+      0.3147,
+      0.3165,
+      0.3177,
+      0.318,
+      0.3182,
+      0.3182,
+      0.3184
+     ],
+     "reference": true,
+     "source": "Fig. 4.6 (p.61; vector-extracted) (aproximado)",
+     "yerr": null
+    },
+    {
+     "label": "Claude-4.5-Sonnet",
+     "x": [
+      0.0,
+      1.0,
+      2.0,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      7.0,
+      8.0,
+      9.0
+     ],
+     "y": [
+      0.3084,
+      0.3108,
+      0.3109,
+      0.3113,
+      0.3117,
+      0.3116,
+      0.3117,
+      0.3117,
+      0.3116,
+      0.3116
+     ],
+     "reference": true,
+     "source": "Fig. 4.6 (p.61; vector-extracted) (aproximado)",
+     "yerr": null
+    },
+    {
+     "label": "GPT-5",
+     "x": [
+      0.0,
+      1.0,
+      2.0,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      7.0,
+      8.0,
+      9.0
+     ],
+     "y": [
+      0.3087,
+      0.3117,
+      0.3128,
+      0.3155,
+      0.3152,
+      0.3135,
+      0.3125,
+      0.3139,
+      0.3121,
+      0.3136
+     ],
+     "reference": true,
+     "source": "Fig. 4.6 (p.61; vector-extracted) (aproximado)",
+     "yerr": null
+    }
+   ],
+   "kind": "line",
+   "logx": false,
+   "logy": false,
+   "bins": 20,
+   "categories": null
+  },
+  {
+   "title": "máxima exactitud por época (GRPO): solo memoria",
+   "xlabel": "época",
+   "ylabel": "exactitud (MATH)",
+   "series": [
+    {
+     "label": "Claude-4.5-Opus",
+     "x": [
+      0.0,
+      1.0,
+      2.0,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      7.0,
+      8.0,
+      9.0
+     ],
+     "y": [
+      0.514,
+      0.508,
+      0.524,
+      0.546,
+      0.522,
+      0.574,
+      0.606,
+      0.592,
+      0.616,
+      0.592
+     ],
+     "reference": true,
+     "source": "Fig. 4.6 (p.61; vector-extracted) (aproximado)",
+     "yerr": null
+    },
+    {
+     "label": "Claude-4.5-Sonnet",
+     "x": [
+      0.0,
+      1.0,
+      2.0,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      7.0,
+      8.0,
+      9.0
+     ],
+     "y": [
+      0.604,
+      0.668,
+      0.694,
+      0.674,
+      0.638,
+      0.664,
+      0.66,
+      0.622,
+      0.686,
+      0.672
+     ],
+     "reference": true,
+     "source": "Fig. 4.6 (p.61; vector-extracted) (aproximado)",
+     "yerr": null
+    },
+    {
+     "label": "GPT-5",
+     "x": [
+      0.0,
+      1.0,
+      2.0,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      7.0,
+      8.0,
+      9.0
+     ],
+     "y": [
+      0.494,
+      0.502,
+      0.55,
+      0.582,
+      0.542,
+      0.5,
+      0.588,
+      0.576,
+      0.5,
+      0.6
+     ],
+     "reference": true,
+     "source": "Fig. 4.6 (p.61; vector-extracted) (aproximado)",
+     "yerr": null
+    }
+   ],
+   "kind": "line",
+   "logx": false,
+   "logy": false,
+   "bins": 20,
+   "categories": null
+  }
+ ],
+ "notes": [
+  "MockLLM (toy (sin equivalente en la memoria), 24 ideas en 4 épocas): mejor acumulado por época = 0,446; 0,515; 0,779; 0,986; tasa de finalización por época = 83,33; 83,33; 100; 83,33 %.",
+  "La Fig. 4.6 representa el máximo dentro de cada época, que no es monótono (D-RES-12); el mejor acumulado va en estas notas. En nanoGPT, value = 1/pérdida (L2959–2962, D-RES-2).",
+  "Curvas de la memoria leídas de la geometría vectorial de la figura (aproximadas; ±0,002 en exactitud). El texto da 69,4 % de Claude-4.5-Sonnet en la época 2 (GRPO, L3349–3351) y 3,1407 de Claude-4.5-Opus en la época 9 (nanoGPT, L3352–3353).",
+  "El entorno `toy` no tiene equivalente en la memoria: su curva va en un panel propio; los paneles «solo memoria» muestran las búsquedas de la memoria en nanoGPT y GRPO."
+ ],
+ "data": {
+  "runs": [
+   {
+    "path": "artifacts/researcher/researcher-toy/researcher-toy-1436d285",
+    "env": "toy",
+    "ideator": "mock-ideator",
+    "per_epoch": [
+     {
+      "epoch": 0,
+      "a": null,
+      "initial": 6,
+      "exploit": 0,
+      "explore": 0,
+      "completion_rate": 0.8333333333333334,
+      "mean_value": 0.4182,
+      "max_value": 0.446,
+      "best_so_far": 0.446
+     },
+     {
+      "epoch": 1,
+      "a": 50.0,
+      "initial": 0,
+      "exploit": 3,
+      "explore": 3,
+      "completion_rate": 0.8333333333333334,
+      "mean_value": 0.4682,
+      "max_value": 0.515,
+      "best_so_far": 0.515
+     },
+     {
+      "epoch": 2,
+      "a": 60.0,
+      "initial": 0,
+      "exploit": 3,
+      "explore": 3,
+      "completion_rate": 1.0,
+      "mean_value": 0.5116666666666667,
+      "max_value": 0.779,
+      "best_so_far": 0.779
+     },
+     {
+      "epoch": 3,
+      "a": 60.0,
+      "initial": 0,
+      "exploit": 3,
+      "explore": 3,
+      "completion_rate": 0.8333333333333334,
+      "mean_value": 0.7363999999999999,
+      "max_value": 0.986,
+      "best_so_far": 0.986
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,12 @@
+# Toy environment (not in the thesis): CPU, < 30 s per run, fixed metric.
+name: toy
+description: ENV.md
+resources: {cpus: 1, gpus: 0, memory_gb: 1.0, disk_gb: 0.2, time_limit_s: 120, eval_time_limit_s: 60, network: false}
+metric: {key: val_accuracy, direction: max, value: identity}
+baseline: {metric: 0.351, source: "measured with this codebase (run.sh as shipped, seed 0)"}
+editable: ["run.sh", "train.py", "*.py"]
+protected: ["eval.sh", "evaluate.py", "data/val.npz"]
+run: bash run.sh
+eval: bash "$PROTECTED_DIR/eval.sh"
+image: python:3.11-slim   # plus numpy; see docs/SECURITY.md
+render_exclude: ["data/*"]

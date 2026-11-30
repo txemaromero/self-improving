@@ -1,0 +1,25 @@
+# Phase-1 acceptance: a tiny GPT-2-style model learns a synthetic template corpus on CPU (< 1 min).
+# Core demo only (not a thesis experiment), so it has no dev/paper variants.
+defaults: [env.yaml]
+run:
+  name: tiny_lm
+  seed: 0
+corpus:
+  n_docs: 400
+  sentences_per_doc: 8
+vocab_size: 512
+model:
+  arch: gpt2
+  d_model: 128
+  n_layers: 2
+  n_heads: 4
+  max_seq_len: 128
+train:
+  seq_len: 128
+  batch_size: 16
+  micro_batch_size: 8
+  budget: {kind: steps, value: 60}
+  optim: {lr: 3.0e-3, weight_decay: 0.0, grad_clip: 1.0}
+  schedule: {kind: cosine, warmup_ratio: 0.05, min_lr: 0.0}
+  log_every: 10
+  checkpoint_every: 30

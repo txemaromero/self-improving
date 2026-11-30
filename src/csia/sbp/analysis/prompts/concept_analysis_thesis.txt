@@ -1,0 +1,28 @@
+In the following, you are given two documents, doc1 and doc2. Doc2 is generated from doc1.
+
+The principle of generation is to first abstract a concept from doc1, and then starting from this concept, generate doc2. Can you guess what this concept is and how doc2 was generated?
+
+Please keep the summary and concepts to be LESS OR EQUAL TO 10 WORDS and format your answer as follows. Highlight the difference between doc2 and doc1 in your doc2_summary:
+
+<doc1_summary> summary of doc1 </doc1_summary>
+<concept_c> abstract concept from doc1 </concept_c>
+<doc2_summary> summary of doc2 built on doc1 given the concept </doc2_summary>
+
+Example 1:
+<doc1_summary> recommendation of local coffee shops in San Diego </doc1_summary>
+<concept_c> coffee + San Diego </concept_c>
+<doc2_summary> comparison of coffee culture in SD and NYC </doc2_summary>
+
+Example 2:
+<doc1_summary> Patient with swollen eye discusses pain causes & symptoms and seeks for advice </doc1_summary>
+<concept_c> medical symptom of swollen eye </concept_c>
+<doc2_summary> A wiki-style article introducing causes and cures for swollen eye </doc2_summary>
+
+Now, give your answer for the following documents:
+<doc1>
+{real_document}
+</doc1>
+
+<doc2>
+{synthesized_document}
+</doc2>

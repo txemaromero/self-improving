@@ -1,0 +1,290 @@
+{
+ "id": "fig4_7",
+ "scale": "smoke",
+ "ok": true,
+ "source": "Fig. 4.7 (L3398), §4.5.3 (L3373–3407)",
+ "commands": [
+  "csia researcher search --env toy -c configs/researcher/toy_smoke.yaml",
+  "csia researcher best-of-n -c configs/researcher/toy_smoke.yaml --set best_of_n.budgets=[6,12,18]"
+ ],
+ "steps_seconds": null,
+ "date": "2026-11-27 04:28 UTC",
+ "git_commit": "7e85b7031ad7+dirty",
+ "platform": "Windows-10-10.0.26200-SP0",
+ "python": "3.11.16",
+ "cpu": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel (12 logical cores)",
+ "gpu": "none",
+ "packages": "torch 2.14.0, transformers 5.22.2, numpy 2.3.5",
+ "tables": [
+  {
+   "title": "Mejor value con el mismo presupuesto de ideas (Fig. 4.7)",
+   "rows": [
+    {
+     "label": "toy (sin equivalente en la memoria) · N = 6 (época 0): best-of-N",
+     "measured": {
+      "value": 0.411,
+      "unit": "",
+      "ci": null,
+      "n": null
+     },
+     "reference": null
+    },
+    {
+     "label": "toy (sin equivalente en la memoria) · N = 6 (época 0): búsqueda, mejor acumulado",
+     "measured": {
+      "value": 0.446,
+      "unit": "",
+      "ci": null,
+      "n": null
+     },
+     "reference": null
+    },
+    {
+     "label": "toy (sin equivalente en la memoria) · N = 12 (época 1): best-of-N",
+     "measured": {
+      "value": 0.456,
+      "unit": "",
+      "ci": null,
+      "n": null
+     },
+     "reference": null
+    },
+    {
+     "label": "toy (sin equivalente en la memoria) · N = 12 (época 1): búsqueda, mejor acumulado",
+     "measured": {
+      "value": 0.515,
+      "unit": "",
+      "ci": null,
+      "n": null
+     },
+     "reference": null
+    },
+    {
+     "label": "toy (sin equivalente en la memoria) · N = 18 (época 2): best-of-N",
+     "measured": {
+      "value": 0.467,
+      "unit": "",
+      "ci": null,
+      "n": null
+     },
+     "reference": null
+    },
+    {
+     "label": "toy (sin equivalente en la memoria) · N = 18 (época 2): búsqueda, mejor acumulado",
+     "measured": {
+      "value": 0.779,
+      "unit": "",
+      "ci": null,
+      "n": null
+     },
+     "reference": null
+    },
+    {
+     "label": "nanoGPT · GPT-5 · N = 80 (época 0): best-of-N",
+     "measured": null,
+     "reference": {
+      "key": "fig4_7/best_of_n/80",
+      "value": 0.3089,
+      "source": "Fig. 4.7 (p.64; vector-extracted)",
+      "unit": "",
+      "note": "approximate"
+     }
+    },
+    {
+     "label": "nanoGPT · GPT-5 · N = 80 (época 0): búsqueda",
+     "measured": null,
+     "reference": {
+      "key": "fig4_7/search/80",
+      "value": 0.3087,
+      "source": "Fig. 4.7 (p.64; vector-extracted)",
+      "unit": "",
+      "note": "approximate"
+     }
+    },
+    {
+     "label": "nanoGPT · GPT-5 · N = 160 (época 1): best-of-N",
+     "measured": null,
+     "reference": {
+      "key": "fig4_7/best_of_n/160",
+      "value": 0.3089,
+      "source": "Fig. 4.7 (p.64; vector-extracted)",
+      "unit": "",
+      "note": "approximate"
+     }
+    },
+    {
+     "label": "nanoGPT · GPT-5 · N = 160 (época 1): búsqueda",
+     "measured": null,
+     "reference": {
+      "key": "fig4_7/search/160",
+      "value": 0.3117,
+      "source": "Fig. 4.7 (p.64; vector-extracted)",
+      "unit": "",
+      "note": "approximate"
+     }
+    },
+    {
+     "label": "nanoGPT · GPT-5 · N = 240 (época 2): best-of-N",
+     "measured": null,
+     "reference": {
+      "key": "fig4_7/best_of_n/240",
+      "value": 0.3091,
+      "source": "Fig. 4.7 (p.64; vector-extracted)",
+      "unit": "",
+      "note": "approximate"
+     }
+    },
+    {
+     "label": "nanoGPT · GPT-5 · N = 240 (época 2): búsqueda",
+     "measured": null,
+     "reference": {
+      "key": "fig4_7/search/240",
+      "value": 0.3128,
+      "source": "Fig. 4.7 (p.64; vector-extracted)",
+      "unit": "",
+      "note": "approximate"
+     }
+    }
+   ],
+   "notes": []
+  }
+ ],
+ "panels": [
+  {
+   "title": "Best-of-N frente a búsqueda (toy (sin equivalente en la memoria))",
+   "xlabel": "época t (presupuesto N = 6·(t + 1))",
+   "ylabel": "exactitud (toy)",
+   "series": [
+    {
+     "label": "best-of-N (MockLLM)",
+     "x": [
+      0.0,
+      1.0,
+      2.0
+     ],
+     "y": [
+      0.411,
+      0.456,
+      0.467
+     ],
+     "reference": false,
+     "source": "",
+     "yerr": null
+    },
+    {
+     "label": "búsqueda: mejor acumulado (MockLLM)",
+     "x": [
+      0.0,
+      1.0,
+      2.0
+     ],
+     "y": [
+      0.446,
+      0.515,
+      0.779
+     ],
+     "reference": false,
+     "source": "",
+     "yerr": null
+    },
+    {
+     "label": "búsqueda: máximo de la época (MockLLM)",
+     "x": [
+      0.0,
+      1.0,
+      2.0
+     ],
+     "y": [
+      0.446,
+      0.515,
+      0.779
+     ],
+     "reference": false,
+     "source": "",
+     "yerr": null
+    }
+   ],
+   "kind": "line",
+   "logx": false,
+   "logy": false,
+   "bins": 20,
+   "categories": null
+  },
+  {
+   "title": "Best-of-N frente a búsqueda (nanoGPT): solo memoria",
+   "xlabel": "época t (N = 80·(t + 1))",
+   "ylabel": "recompensa (1/pérdida)",
+   "series": [
+    {
+     "label": "Best-of-N, GPT-5",
+     "x": [
+      0.0,
+      1.0,
+      2.0
+     ],
+     "y": [
+      0.3089,
+      0.3089,
+      0.3091
+     ],
+     "reference": true,
+     "source": "Fig. 4.7 (p.64; vector-extracted) (aproximado)",
+     "yerr": null
+    },
+    {
+     "label": "Búsqueda, GPT-5",
+     "x": [
+      0.0,
+      1.0,
+      2.0
+     ],
+     "y": [
+      0.3087,
+      0.3117,
+      0.3128
+     ],
+     "reference": true,
+     "source": "Fig. 4.7 (p.64; vector-extracted) (aproximado)",
+     "yerr": null
+    }
+   ],
+   "kind": "line",
+   "logx": false,
+   "logy": false,
+   "bins": 20,
+   "categories": null
+  }
+ ],
+ "notes": [
+  "Mismo presupuesto de muestreo (§4.5.3, L3375–3381): la época t de la búsqueda ha muestreado 6·(t + 1) ideas, y best-of-N usa las primeras N de un único pool (DECISIONS D-RES-18).",
+  "La memoria compara las 3 primeras épocas de la búsqueda con GPT-5 (lote 80) con best-of-N para N ∈ {80, 160, 240}. Sus valores de «búsqueda» coinciden con el máximo por época de la Fig. 4.6, que en esas épocas es también el mejor acumulado; aquí se dibujan las dos curvas medidas.",
+  "Valores de la memoria leídos de la geometría vectorial de la Fig. 4.7 (aproximados).",
+  "Aquí las dos curvas medidas de la búsqueda coinciden: cada época mejora a las anteriores.",
+  "El entorno `toy` no tiene equivalente en la memoria; la curva de la memoria (nanoGPT, GPT-5) va en un panel aparte."
+ ],
+ "data": {
+  "points": [
+   {
+    "budget": 6,
+    "epoch": 0,
+    "best_of_n": 0.411,
+    "search_best_so_far": 0.446,
+    "search_epoch_max": 0.446
+   },
+   {
+    "budget": 12,
+    "epoch": 1,
+    "best_of_n": 0.456,
+    "search_best_so_far": 0.515,
+    "search_epoch_max": 0.515
+   },
+   {
+    "budget": 18,
+    "epoch": 2,
+    "best_of_n": 0.467,
+    "search_best_so_far": 0.779,
+    "search_epoch_max": 0.779
+   }
+  ]
+ }
+}

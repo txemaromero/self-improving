@@ -1,0 +1,34 @@
+# EntiGraph CPT on QuALITY, smoke scale: CPU, MockLLM, fixture corpus, tiny Llama-style model (< 10 min).
+# Acceptance test of the module: csia entigraph run --config configs/entigraph/quality_smoke.yaml
+defaults: [../core/env.yaml, ../core/llm_mock.yaml]
+run: {name: entigraph_quality, scale: smoke, seed: 0}
+data: {source: fixture, fixture_articles: 6, fixture_questions: 4, validation_fraction: 0.1}
+synth:
+  method: entigraph
+  entigraph: {max_entities: 6, tokens_per_doc: 3000, include_summary: false}
+replay: {source: synthetic, n_docs_synthetic: 300, max_tokens: 200000}
+tokenizer: {kind: bpe, vocab_size: 1024, special_tokens: ["<|user|>", "<|assistant|>"]}
+model: {arch: llama, d_model: 128, n_layers: 2, n_heads: 4, n_kv_heads: 2, max_seq_len: 4096, tie_embeddings: true}
+base_pretrain:
+  enabled: true
+  train:
+    seq_len: 128
+    batch_size: 16
+    micro_batch_size: 8
+    budget: {kind: steps, value: 40}
+    optim: {lr: 3.0e-3, weight_decay: 0.0}
+    schedule: {kind: cosine, warmup_ratio: 0.05}
+cpt:
+  seq_len: 128
+  batch_size: 16
+  micro_batch_size: 8
+  mixing: per_batch_coin                      # Ap. A.2: coin flip per batch
+  mixture: {synthetic: 0.9, replay: 0.1}      # Ap. A.2: replay rate 0.1
+  budget: {kind: epochs, value: 2, source: synthetic}   # Ap. A.2: 2 epochs over the EntiGraph corpus
+  optim: {lr: 1.0e-3, weight_decay: 0.0}
+  schedule: {kind: cosine, warmup_ratio: 0.05, min_lr: 0.0}   # Ap. A.2: 5% warmup + cosine
+  log_every: 10
+eval:
+  models: [base, cpt]
+  qa: {n_samples: 64, temperature: 0.1, max_new_tokens: 48, batch_size: 2, max_questions: 12, split: test}
+analysis: {lexical: true, lexical_articles: 100, factuality_export: true, factuality_sentences: 150}

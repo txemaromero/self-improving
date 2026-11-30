@@ -1,0 +1,8 @@
+# Raw CPT baseline (§2.4.1): continued pretraining on the source articles themselves.
+# Ap. A.2: 4 epochs and replay 0.1, chosen on a validation split.
+defaults: [quality_smoke.yaml]
+run: {name: entigraph_raw}
+synth: {method: raw}
+cpt:
+  budget: {kind: epochs, value: 4, source: synthetic}
+analysis: {lexical: false, factuality_export: false}

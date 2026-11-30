@@ -1,0 +1,19 @@
+You will judge whether two documents are near-duplicates of each other.
+
+doc1 is a real web document and doc2 is a document that was derived from it. Either document may be cut off.
+
+Definition: doc1 and doc2 are NEAR-DUPLICATES if they are almost identical, except for some extra white spaces, line breaks, or punctuation: a reader would say that doc2 is the same text as doc1. Otherwise they are NOT NEAR-DUPLICATES, for example when doc2 rewrites doc1 in other words, copies only some of doc1's sentences and adds new ones, or covers the same topic with different text.
+
+Judge copying only. Ignore the quality and factual accuracy of both documents.
+
+<doc1>
+{doc1}
+</doc1>
+
+<doc2>
+{doc2}
+</doc2>
+
+Answer with exactly two lines and nothing else:
+Reason: <one sentence describing the differences between the two texts>
+Verdict: <NEAR-DUPLICATE or NOT NEAR-DUPLICATE>

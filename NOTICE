@@ -1,0 +1,65 @@
+csia — Continually Self-Improving AI
+Copyright the csia contributors. Licensed under the Apache License 2.0.
+
+This project implements the systems described in:
+  Zitong Yang, "Continually Self-Improving AI", PhD thesis, Stanford University, 2026.
+  arXiv:2603.18073. Licensed under CC BY 3.0.
+Literal prompts, hyperparameters and reference values from the thesis are reproduced with
+attribution; each is cited by section in the source code.
+
+Third-party material adapted in this repository is listed below with its license. Entries are added
+when code or text is actually adapted (see docs/DECISIONS.md §2):
+
+  * src/csia/entigraph/prompts/quality_retrieval_icl.txt — copied verbatim from
+    github.com/ZitongYang/Synthetic_Continued_Pretraining (utils/prompts/quality_retrieval_icl.txt),
+    Copyright the original authors, Apache License 2.0.
+  * src/csia/entigraph/synth/prompts.py — prompt typography (line breaks, ASCII quotes) and the
+    QuALITY few-shot prompt as formatted in utils/prompt_utils.py of the same repository (Apache-2.0);
+    wording from the thesis (CC BY 3.0).
+  * src/csia/entigraph/data/schema.py, eval/closed_book_qa.py — question formatting, name formatting,
+    answer stop strings and sampling defaults follow tasks/quality.py, utils/prompt_utils.py,
+    evaluation.py and inference/llama.py of the same repository (Apache-2.0); re-implemented.
+  * src/csia/entigraph/eval/retrieval.py — recursive_split ports the algorithm of LangChain's
+    RecursiveCharacterTextSplitter (langchain-text-splitters 0.2.0, the version pinned by the official
+    EntiGraph code), Copyright LangChain, Inc., MIT License. Re-implemented; no LangChain code is vendored.
+
+  * src/csia/s1/data/collect.py — loaders ported from data/collect_data.py, data/add_aime.py and
+    data/fix_gpqa.py of github.com/simplescaling/s1, Copyright the original authors, Apache License 2.0.
+  * src/csia/s1/prompts.py and src/csia/s1/data/msc.json — grading prompt typography (data/grading.txt), MSC
+    classification prompt (data/featurization.py) and the MSC rubric, from github.com/simplescaling/s1
+    (Apache-2.0); budget forcing follows the README of the same repository.
+  * src/csia/s1/eval/benchmarks.py, src/csia/s1/eval/grading.py — task templates, answer-extraction rules,
+    GPQA shuffling and the answer-processor prompts of the lm-evaluation-harness fork vendored in
+    simplescaling/s1 (Copyright (c) 2020 EleutherAI, MIT License), whose answer pattern and processor derive
+    from github.com/openai/simple-evals (MIT License); LaTeX normalisation adapted from Hendrycks' MATH
+    `strip_string` (github.com/hendrycks/math, MIT) and Minerva's `normalize_final_answer` (as in the
+    harness, MIT).
+
+  * src/csia/sbp/analysis/prompts/concept_analysis_thesis.txt and factuality_thesis.txt — copied verbatim
+    from the thesis (App. B.2.1, B.2.2; CC BY 3.0); the designed prompts quote the category examples of
+    Tables B.2–B.4 of the thesis (CC BY 3.0).
+  * src/csia/sbp/eval/perplexity.py, src/csia/sbp/eval/qa_harness.py — context/continuation tokenisation,
+    the lambada_openai context/target split and per-character acc_norm re-implement the behaviour of
+    github.com/EleutherAI/lm-evaluation-harness (Copyright (c) 2020 EleutherAI, MIT License); no code copied.
+  * src/csia/sbp/eval/mmlu_ppl.py — MMLU prompt header and layout of github.com/hendrycks/test (MIT).
+  * src/csia/core/embed.py — Qwen3-Embedding usage (last-token pooling with an appended EOS, left padding,
+    L2 normalisation, vLLM `task="embed"`) follows the README of github.com/QwenLM/Qwen3-Embedding
+    (Apache-2.0) and arXiv:2506.05176; re-implemented.
+
+  * src/csia/researcher/envs/nanogpt/editable/train_gpt2.py — adapted from train_gpt2.py of
+    github.com/KellerJordan/modded-nanogpt at commit 4a452a26ff93e1a9fb53ed6096b3405c4ab2febb, MIT License,
+    Copyright (c) 2024 Keller Jordan; itself derived from github.com/karpathy/llm.c train_gpt2.py, MIT License,
+    Copyright (c) 2024 Andrej Karpathy. The full MIT text is kept in the file header.
+    src/csia/researcher/envs/nanogpt/prepare.py follows data/cached_fineweb10B.py of modded-nanogpt (MIT);
+    re-implemented.
+  * src/csia/researcher/envs/grpo/{editable/prompts,protected}/r1_zero.prompt — the R1-Zero template as in
+    apply_r1_template of github.com/sail-sg/understand-r1-zero (train_zero_math.py; repository MIT License,
+    file header Apache-2.0, Copyright 2025 Garena Online Private Limited), originating in DeepSeek-R1 (MIT).
+    All other GRPO environment code is our own; only names and layout follow the thesis' listing (CC BY 3.0).
+
+Datasets are downloaded at run time from their official sources and are not redistributed:
+QuALITY (github.com/nyu-mll/quality), sQuALITY (github.com/nyu-mll/SQuALITY; summaries CC BY 4.0, stories
+Project Gutenberg license), Coursera Exam QA from L-Eval (github.com/OpenLMLab/LEval); for SBP,
+Zyphra/dclm-dedup, OpenWebText2 (github.com/EleutherAI/openwebtext2), LAMBADA, MMLU (cais/mmlu) and the
+lm-evaluation-harness QA tasks; for the researcher, MATH (Hendrycks et al., MIT), the FineWeb GPT-2
+shards (kjj0/fineweb10B-gpt2) and Qwen/Qwen2.5-Math-1.5B (license per its model card).

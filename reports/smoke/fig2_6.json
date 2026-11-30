@@ -1,0 +1,389 @@
+{
+ "id": "fig2_6",
+ "scale": "smoke",
+ "ok": true,
+ "source": "Fig. 2.6 (L1829), §2.7.3 y Ap. A.5.1",
+ "commands": [
+  "csia entigraph scale -c configs/entigraph/scale_smoke.yaml --set scale.grid_tokens=[1000,2000,3000,4500,6000,9000,12000]"
+ ],
+ "steps_seconds": null,
+ "date": "2026-11-27 04:28 UTC",
+ "git_commit": "7e85b7031ad7+dirty",
+ "platform": "Windows-10-10.0.26200-SP0",
+ "python": "3.11.16",
+ "cpu": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel (12 logical cores)",
+ "gpu": "none",
+ "packages": "torch 2.14.0, transformers 5.22.2, numpy 2.3.5",
+ "tables": [
+  {
+   "title": "Parámetros de y(x) = a − b₁·r₁ˣ − b₂·r₂ˣ − b₃·r₃ˣ (x en millones de tokens)",
+   "rows": [
+    {
+     "label": "a",
+     "measured": {
+      "value": -2.0245151320356802e-25,
+      "unit": "",
+      "ci": null,
+      "n": null
+     },
+     "reference": {
+      "key": "fit/a",
+      "value": 64.5456,
+      "source": "Ap. A.5.1, memoria.txt L4507 (thesis p.89)",
+      "unit": "",
+      "note": ""
+     }
+    },
+    {
+     "label": "b1",
+     "measured": {
+      "value": 15.22400844846261,
+      "unit": "",
+      "ci": null,
+      "n": null
+     },
+     "reference": {
+      "key": "fit/b1",
+      "value": 13.8352,
+      "source": "Ap. A.5.1, memoria.txt L4507 (thesis p.89)",
+      "unit": "",
+      "note": ""
+     }
+    },
+    {
+     "label": "b2",
+     "measured": {
+      "value": 2.65724102561998e-06,
+      "unit": "",
+      "ci": null,
+      "n": null
+     },
+     "reference": {
+      "key": "fit/b2",
+      "value": 8.4705,
+      "source": "Ap. A.5.1, memoria.txt L4507 (thesis p.89)",
+      "unit": "",
+      "note": ""
+     }
+    },
+    {
+     "label": "b3",
+     "measured": {
+      "value": 9.89883096517402e-07,
+      "unit": "",
+      "ci": null,
+      "n": null
+     },
+     "reference": {
+      "key": "fit/b3",
+      "value": 3.932,
+      "source": "Ap. A.5.1, memoria.txt L4507 (thesis p.89)",
+      "unit": "",
+      "note": ""
+     }
+    },
+    {
+     "label": "r1",
+     "measured": {
+      "value": 0.0,
+      "unit": "",
+      "ci": null,
+      "n": null
+     },
+     "reference": {
+      "key": "fit/r1",
+      "value": 0.9989,
+      "source": "Ap. A.5.1, memoria.txt L4507 (thesis p.89)",
+      "unit": "",
+      "note": ""
+     }
+    },
+    {
+     "label": "r2",
+     "measured": {
+      "value": 0.0,
+      "unit": "",
+      "ci": null,
+      "n": null
+     },
+     "reference": {
+      "key": "fit/r2",
+      "value": 0.8961,
+      "source": "Ap. A.5.1, memoria.txt L4507 (thesis p.89)",
+      "unit": "",
+      "note": ""
+     }
+    },
+    {
+     "label": "r3",
+     "measured": {
+      "value": 0.0,
+      "unit": "",
+      "ci": null,
+      "n": null
+     },
+     "reference": {
+      "key": "fit/r3",
+      "value": 0.0546,
+      "source": "Ap. A.5.1, memoria.txt L4507 (thesis p.89)",
+      "unit": "",
+      "note": ""
+     }
+    },
+    {
+     "label": "RMSE del ajuste (puntos %)",
+     "measured": {
+      "value": 2.0245151320356802e-25,
+      "unit": "",
+      "ci": null,
+      "n": null
+     },
+     "reference": null
+    },
+    {
+     "label": "puntos ajustados",
+     "measured": {
+      "value": 7.0,
+      "unit": "",
+      "ci": null,
+      "n": null
+     },
+     "reference": null
+    }
+   ],
+   "notes": []
+  }
+ ],
+ "panels": [
+  {
+   "title": "Ajuste de mezcla de exponenciales",
+   "xlabel": "Tokens sintéticos (millones)",
+   "ylabel": "Precisión en QuALITY QA (%)",
+   "series": [
+    {
+     "label": "EntiGraph CPT (puntos medidos)",
+     "x": [
+      0.001,
+      0.002,
+      0.003,
+      0.0045,
+      0.006,
+      0.009,
+      0.012
+     ],
+     "y": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "reference": false,
+     "source": "",
+     "yerr": null
+    },
+    {
+     "label": "Ajuste a los puntos medidos",
+     "x": [
+      0.001,
+      0.0011397222136938776,
+      0.0012989667243872743,
+      0.001480461230633351,
+      0.001687314551065405,
+      0.001923069875338155,
+      0.0021917654554084137,
+      0.0024980037767358496,
+      0.0028470303942370496,
+      0.0032448237833736034,
+      0.0036981977454331105,
+      0.004214918121102736,
+      0.0048038358115216504,
+      0.005475038385329381,
+      0.006240022868586562,
+      0.007111892677285904,
+      0.00810558206570957,
+      0.009238111935207904,
+      0.010528881385146996,
+      0.012
+     ],
+     "y": [
+      -2.0245151320356802e-25,
+      -2.0245151320356802e-25,
+      -2.0245151320356802e-25,
+      -2.0245151320356802e-25,
+      -2.0245151320356802e-25,
+      -2.0245151320356802e-25,
+      -2.0245151320356802e-25,
+      -2.0245151320356802e-25,
+      -2.0245151320356802e-25,
+      -2.0245151320356802e-25,
+      -2.0245151320356802e-25,
+      -2.0245151320356802e-25,
+      -2.0245151320356802e-25,
+      -2.0245151320356802e-25,
+      -2.0245151320356802e-25,
+      -2.0245151320356802e-25,
+      -2.0245151320356802e-25,
+      -2.0245151320356802e-25,
+      -2.0245151320356802e-25,
+      -2.0245151320356802e-25
+     ],
+     "reference": false,
+     "source": "",
+     "yerr": null
+    },
+    {
+     "label": "Ajuste publicado (Ap. A.5.1)",
+     "x": [
+      0.1,
+      0.15578545806415792,
+      0.24269108944259496,
+      0.37807742536904165,
+      0.5889896489483363,
+      0.9175602225646413,
+      1.4294253957368326,
+      2.2268369004340265,
+      3.4690880656828442,
+      5.404334733773054,
+      8.419167620328741,
+      13.115838842518386,
+      20.432569619774004,
+      31.830972176442916,
+      49.58802581134623,
+      77.25093315517861,
+      120.34572007463137,
+      187.48113127887365,
+      292.0683391466587,
+      455.0
+     ],
+     "y": [
+      39.39393747447766,
+      39.886112360089534,
+      40.52462000673642,
+      41.28008668939355,
+      42.069566961352365,
+      42.7921489624282,
+      43.429429493264074,
+      44.10360649068447,
+      44.97361427513795,
+      46.110489602937776,
+      47.474516553570496,
+      48.899476422052395,
+      50.11766893233984,
+      50.928850009427386,
+      51.408487697619925,
+      51.83632087158315,
+      52.42672438826316,
+      53.28991520239135,
+      54.51375969573943,
+      56.16063188881681
+     ],
+     "reference": true,
+     "source": "Ap. A.5.1, memoria.txt L4507 (thesis p.89)",
+     "yerr": null
+    }
+   ],
+   "kind": "line",
+   "logx": true,
+   "logy": false,
+   "bins": 20,
+   "categories": null
+  }
+ ],
+ "notes": [
+  "El ajuste es el de `csia entigraph scale` (tres términos, mínimos cuadrados no lineales con SciPy; arranques y cotas propios, ver `csia.entigraph.theory.mixture_exp_fit`).",
+  "La curva de referencia es la fórmula publicada (L4507), dibujada de 0,1 a 455 M tokens; la memoria no da los puntos de la figura.",
+  "Todos los puntos medidos valen 0,00 %: el ajuste es degenerado y sus parámetros no significan nada."
+ ],
+ "data": {
+  "fit": {
+   "a": -2.0245151320356802e-25,
+   "b": [
+    15.22400844846261,
+    2.65724102561998e-06,
+    9.89883096517402e-07
+   ],
+   "r": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rmse": 2.0245151320356802e-25,
+   "x_unit": "millions of synthetic tokens"
+  },
+  "points": [
+   {
+    "tokens_m": 0.001,
+    "accuracy": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "parse_error_rate": 1.0,
+    "n": 12
+   },
+   {
+    "tokens_m": 0.002,
+    "accuracy": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "parse_error_rate": 1.0,
+    "n": 12
+   },
+   {
+    "tokens_m": 0.003,
+    "accuracy": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "parse_error_rate": 1.0,
+    "n": 12
+   },
+   {
+    "tokens_m": 0.0045,
+    "accuracy": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "parse_error_rate": 1.0,
+    "n": 12
+   },
+   {
+    "tokens_m": 0.006,
+    "accuracy": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "parse_error_rate": 1.0,
+    "n": 12
+   },
+   {
+    "tokens_m": 0.009,
+    "accuracy": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "parse_error_rate": 1.0,
+    "n": 12
+   },
+   {
+    "tokens_m": 0.012,
+    "accuracy": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "parse_error_rate": 1.0,
+    "n": 12
+   }
+  ]
+ }
+}

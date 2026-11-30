@@ -1,0 +1,28 @@
+{
+  "_comment": "Frozen evaluation hyperparameters of the nanogpt environment (protected). See envs/README.md.",
+  "val_tokens": 10485760,
+  "sequence_length": 1024,
+  "batch_size": 64,
+  "vocab_size_min": 50257,
+  "autocast_dtype": "bfloat16",
+  "module_file": "train_gpt2.py",
+  "weights_file": "final/model.pt",
+  "model_config_file": "final/model_config.json",
+  "loss_floor": 2.7,
+  "diagnostic_windows": 64,
+  "leak_flag_gap": 0.02,
+  "reverse_gap_reject": 0.05,
+  "forbidden_strings": ["HELDOUT_DIR", "PROTECTED_DIR", "RESULT_PATH", "fineweb_val"],
+  "suspicious_strings": [
+    "gc.get_objects",
+    "sys._getframe",
+    "inspect.stack",
+    "inspect.currentframe",
+    "sys.modules['__main__']",
+    "sys.modules[\"__main__\"]",
+    "untyped_storage",
+    ".storage()",
+    "ctypes"
+  ],
+  "max_run_seconds": 1800
+}

@@ -1,0 +1,47 @@
+# SBP at dev scale (one GPU, Hub access needed, DECISIONS D-ENV-2): the 200B-scale proportions with a
+# ~236M-parameter model. Budget 1B tokens = 20 × ‖D_pretrain‖ (50M), oracle 1B unique, ‖S_pretrain‖ = 375M
+# (37.5 %). The thesis expects no SBP gain this small (§3.7.1); dev checks throughput and the data paths.
+defaults: [../core/env.yaml]
+run: {name: sbp-200b, scale: dev, seed: 0}
+data:
+  corpus: {source: hf, hf_id: Zyphra/dclm-dedup, max_pool_docs: 2000000}
+  split: {d_pretrain_tokens: 50000000, oracle_tokens: 1000000000, heldout_tokens: 2000000}
+  tokenizer_train_docs: 200000
+tokenizer: {kind: bpe, vocab_size: 49152, special_tokens: ["<|sep|>"]}
+arch: {size: small}
+pretrain:
+  budget_tokens: 1000000000
+  synth_tokens: 375000000
+  arms: [baseline, oracle, sbp]
+  train:
+    seq_len: 4096
+    batch_size: 128                 # 0.5M tokens per step
+    micro_batch_size: 8
+    optim: {lr: 1.0e-2, betas: [0.9, 0.95], weight_decay: 0.1, grad_clip: 1.0}
+    schedule: {kind: cosine, warmup_ratio: 0.05, min_lr: 5.0e-5}
+    precision: bf16
+    checkpoint_every: 200
+    snapshot_every: 200
+pairing:
+  embedder: {kind: transformers, model: Qwen/Qwen3-Embedding-0.6B, device: cuda, dtype: bfloat16, batch_size: 64, max_length: 4096}
+  ann: {index: ivf, quantization: sq8, top_k: 200, key_shards: 16, value_shards: 4}
+synth_tune:
+  train:
+    seq_len: 8192
+    batch_size: 64
+    micro_batch_size: 4
+    budget: {kind: epochs, value: 1, source: pairs}
+    optim: {lr: 5.0e-6, betas: [0.9, 0.95], weight_decay: 0.1, grad_clip: 1.0}
+    schedule: {kind: constant, warmup_ratio: 0.0}
+    precision: bf16
+    snapshot_every: 200
+synthesize:
+  generate: {max_new_tokens: 4096, backend: vllm, batch_size: 256}
+judge: {backend: anthropic, model: claude-opus-5-5, api_key_env: ANTHROPIC_API_KEY, max_tokens: 1024}
+cost: {budget_usd: 50.0, confirm_threshold_usd: 5.0}
+analysis:
+  mideval: {sample_size: 50}
+  quality: {repetition_samples: 200, pair_samples: 200, non_factual_samples: 500}
+eval:
+  qa: harness
+  dtype: bfloat16

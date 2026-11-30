@@ -1,0 +1,7 @@
+# Rephrase CPT baseline (§2.4.1, Ap. A.6.2): easy/medium/hard rephrases at temperature 1.0.
+# Paper budget: 38M tokens (§2.4.1).
+defaults: [quality_smoke.yaml]
+run: {name: entigraph_rephrase}
+synth:
+  method: rephrase
+  rephrase: {total_tokens: 2000, temperature: 1.0}

@@ -1,0 +1,31 @@
+# s1 at dev scale: 1 GPU. Uses the released s1K selection (the selection pipeline needs paid judges and
+# the 59K traces) and fine-tunes a small Qwen2.5 instruct model; evaluation with vLLM in float32.
+# Needs Hub access (DECISIONS D-ENV-2).
+defaults: [../core/env.yaml]
+run: {name: s1k, scale: dev, seed: 0}
+data: {source: released, released: s1K}
+tokenizer: {kind: pretrained, path: Qwen/Qwen2.5-1.5B-Instruct}
+model: {pretrained: Qwen/Qwen2.5-1.5B-Instruct, dtype: bfloat16}
+sft:
+  train:
+    seq_len: 16384
+    batch_size: 16
+    micro_batch_size: 1
+    budget: {kind: epochs, value: 5, source: s1k}
+    optim: {lr: 1.0e-5, betas: [0.9, 0.95], weight_decay: 1.0e-4}
+    schedule: {kind: cosine, warmup_ratio: 0.05, min_lr: 0.0}
+    precision: bf16
+    grad_checkpointing: true
+  truncate: true   # dev: a 1.5B model on one GPU cannot hold 32K-token sequences
+eval:
+  benchmarks: [aime24, math500, gpqa_diamond]
+  models: [base, s1k]
+  backend: vllm
+  dtype: float32
+  forcing: {max_answer_tokens: 4096, thinking_cap_tokens: 12000}
+  settings:
+    - {name: no-forcing}
+    - {name: max-2000, max_thinking_tokens: 2000}
+    - {name: wait-2, num_ignore: 2}
+  # Fig. 4.5b (parallel scaling) at dev size: 16 temperature-1 samples of the base model on GPQA Diamond.
+  majority: {enabled: true, n_samples: 16, ks: [2, 4, 8, 16], temperature: 1.0, max_new_tokens: 8192, benchmarks: [gpqa_diamond]}

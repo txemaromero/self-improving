@@ -1,0 +1,13 @@
+# Execution-guided search on the nanoGPT (pre-training) environment with the thesis' settings (§4.5, App. C):
+# N = 80 ideas per epoch, 10 batches including D_0 (= 800 ideas), value = 1/loss (β = 1/3.255), 8 GPUs per idea,
+# 25 minutes of training; the best-of-N comparison of Fig. 4.7 uses budgets {80, 160, 240} with GPT-5 (§4.5.3).
+# Needs the prepared FineWeb shards (CSIA_ENV_DATA), the csia-env-nanogpt image and 8-GPU nodes. Never run here.
+defaults: [grpo_paper.yaml]
+run: {name: researcher-nanogpt}
+env: nanogpt
+executor:
+  scheduler: {runner: inprocess, max_parallel: 1}     # one 8-GPU node per run
+  sandbox: {kind: docker, gpus: all}
+search: {batch_size: 80}                              # L3309
+best_of_n: {n: 50, budgets: [80, 160, 240]}           # §4.3; Fig. 4.7
+rl: {group_size: 128, epochs: 68}                     # L7128–7134; Fig. C.1

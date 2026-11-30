@@ -1,0 +1,1227 @@
+{
+ "id": "tab3_2",
+ "scale": "smoke",
+ "ok": true,
+ "source": "Tabla 3.2 (L2386), §3.5.1",
+ "commands": [
+  "csia sbp eval -c configs/sbp/scale200b_smoke.yaml"
+ ],
+ "steps_seconds": null,
+ "date": "2026-11-27 04:28 UTC",
+ "git_commit": "7e85b7031ad7+dirty",
+ "platform": "Windows-10-10.0.26200-SP0",
+ "python": "3.11.16",
+ "cpu": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel (12 logical cores)",
+ "gpu": "none",
+ "packages": "torch 2.14.0, transformers 5.22.2, numpy 2.3.5",
+ "tables": [
+  {
+   "title": "Tabla 3.2, escala 200B (medido: sbp-200b, smoke)",
+   "rows": [
+    {
+     "label": "OpenWebText2 ↓: línea base",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/200b/openwebtext2/baseline",
+      "value": 5.74,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 200B-scale",
+      "unit": "",
+      "note": ""
+     }
+    },
+    {
+     "label": "OpenWebText2 ↓: Δ SBP",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/200b/openwebtext2/sbp_delta",
+      "value": -0.53,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 200B-scale",
+      "unit": "",
+      "note": ""
+     }
+    },
+    {
+     "label": "OpenWebText2 ↓: Δ oráculo",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/200b/openwebtext2/oracle_delta",
+      "value": -1.02,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 200B-scale",
+      "unit": "",
+      "note": ""
+     }
+    },
+    {
+     "label": "LAMBADA ↓: línea base",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/200b/lambada/baseline",
+      "value": 6.87,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 200B-scale",
+      "unit": "",
+      "note": ""
+     }
+    },
+    {
+     "label": "LAMBADA ↓: Δ SBP",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/200b/lambada/sbp_delta",
+      "value": -0.85,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 200B-scale",
+      "unit": "",
+      "note": ""
+     }
+    },
+    {
+     "label": "LAMBADA ↓: Δ oráculo",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/200b/lambada/oracle_delta",
+      "value": -1.86,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 200B-scale",
+      "unit": "",
+      "note": ""
+     }
+    },
+    {
+     "label": "Five-shot MMLU ↓: línea base",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/200b/mmlu_5shot/baseline",
+      "value": 3.83,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 200B-scale",
+      "unit": "",
+      "note": ""
+     }
+    },
+    {
+     "label": "Five-shot MMLU ↓: Δ SBP",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/200b/mmlu_5shot/sbp_delta",
+      "value": -0.36,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 200B-scale",
+      "unit": "",
+      "note": ""
+     }
+    },
+    {
+     "label": "Five-shot MMLU ↓: Δ oráculo",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/200b/mmlu_5shot/oracle_delta",
+      "value": -0.51,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 200B-scale",
+      "unit": "",
+      "note": ""
+     }
+    },
+    {
+     "label": "ARC-Challenge (0-shot) ↑: línea base",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/200b/arc_challenge/baseline",
+      "value": 35.32,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 200B-scale",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "ARC-Challenge (0-shot) ↑: Δ SBP",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/200b/arc_challenge/sbp_delta",
+      "value": 1.28,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 200B-scale",
+      "unit": "pp",
+      "note": ""
+     }
+    },
+    {
+     "label": "ARC-Challenge (0-shot) ↑: Δ oráculo",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/200b/arc_challenge/oracle_delta",
+      "value": 2.82,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 200B-scale",
+      "unit": "pp",
+      "note": ""
+     }
+    },
+    {
+     "label": "ARC-Easy (0-shot) ↑: línea base",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/200b/arc_easy/baseline",
+      "value": 68.94,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 200B-scale",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "ARC-Easy (0-shot) ↑: Δ SBP",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/200b/arc_easy/sbp_delta",
+      "value": 2.65,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 200B-scale",
+      "unit": "pp",
+      "note": ""
+     }
+    },
+    {
+     "label": "ARC-Easy (0-shot) ↑: Δ oráculo",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/200b/arc_easy/oracle_delta",
+      "value": 4.29,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 200B-scale",
+      "unit": "pp",
+      "note": ""
+     }
+    },
+    {
+     "label": "SciQ (0-shot) ↑: línea base",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/200b/sciq/baseline",
+      "value": 90.5,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 200B-scale",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "SciQ (0-shot) ↑: Δ SBP",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/200b/sciq/sbp_delta",
+      "value": 1.0,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 200B-scale",
+      "unit": "pp",
+      "note": ""
+     }
+    },
+    {
+     "label": "SciQ (0-shot) ↑: Δ oráculo",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/200b/sciq/oracle_delta",
+      "value": 2.4,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 200B-scale",
+      "unit": "pp",
+      "note": ""
+     }
+    },
+    {
+     "label": "Winogrande (0-shot) ↑: línea base",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/200b/winogrande/baseline",
+      "value": 60.14,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 200B-scale",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "Winogrande (0-shot) ↑: Δ SBP",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/200b/winogrande/sbp_delta",
+      "value": 1.9,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 200B-scale",
+      "unit": "pp",
+      "note": ""
+     }
+    },
+    {
+     "label": "Winogrande (0-shot) ↑: Δ oráculo",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/200b/winogrande/oracle_delta",
+      "value": 5.53,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 200B-scale",
+      "unit": "pp",
+      "note": ""
+     }
+    },
+    {
+     "label": "TriviaQA (1-shot) ↑: línea base",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/200b/triviaqa/baseline",
+      "value": 22.51,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 200B-scale",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "TriviaQA (1-shot) ↑: Δ SBP",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/200b/triviaqa/sbp_delta",
+      "value": 3.36,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 200B-scale",
+      "unit": "pp",
+      "note": ""
+     }
+    },
+    {
+     "label": "TriviaQA (1-shot) ↑: Δ oráculo",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/200b/triviaqa/oracle_delta",
+      "value": 7.37,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 200B-scale",
+      "unit": "pp",
+      "note": ""
+     }
+    },
+    {
+     "label": "WebQS (1-shot) ↑: línea base",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/200b/webqs/baseline",
+      "value": 8.56,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 200B-scale",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "WebQS (1-shot) ↑: Δ SBP",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/200b/webqs/sbp_delta",
+      "value": 3.74,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 200B-scale",
+      "unit": "pp",
+      "note": ""
+     }
+    },
+    {
+     "label": "WebQS (1-shot) ↑: Δ oráculo",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/200b/webqs/oracle_delta",
+      "value": 10.83,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 200B-scale",
+      "unit": "pp",
+      "note": ""
+     }
+    },
+    {
+     "label": "Average QA accuracy ↑: línea base",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/200b/average_qa/baseline",
+      "value": 47.66,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 200B-scale",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "Average QA accuracy ↑: Δ SBP",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/200b/average_qa/sbp_delta",
+      "value": 2.32,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 200B-scale",
+      "unit": "pp",
+      "note": ""
+     }
+    },
+    {
+     "label": "Average QA accuracy ↑: Δ oráculo",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/200b/average_qa/oracle_delta",
+      "value": 5.54,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 200B-scale",
+      "unit": "pp",
+      "note": ""
+     }
+    },
+    {
+     "label": "Media QA: % del Δ del oráculo que capta SBP",
+     "measured": null,
+     "reference": {
+      "key": "captured/200b",
+      "value": 42.0,
+      "source": "§3.5.1 text: 'SBP captures 2.32/5.54 =42%' (L2412)",
+      "unit": "%",
+      "note": ""
+     }
+    }
+   ],
+   "notes": []
+  },
+  {
+   "title": "Tabla 3.2, escala 1T (3B)",
+   "rows": [
+    {
+     "label": "OpenWebText2 ↓: línea base",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/1t_3b/openwebtext2/baseline",
+      "value": 4.51,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 1T-scale (3B)",
+      "unit": "",
+      "note": ""
+     }
+    },
+    {
+     "label": "OpenWebText2 ↓: Δ SBP",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/1t_3b/openwebtext2/sbp_delta",
+      "value": -0.02,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 1T-scale (3B)",
+      "unit": "",
+      "note": ""
+     }
+    },
+    {
+     "label": "OpenWebText2 ↓: Δ oráculo",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/1t_3b/openwebtext2/oracle_delta",
+      "value": -0.12,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 1T-scale (3B)",
+      "unit": "",
+      "note": ""
+     }
+    },
+    {
+     "label": "LAMBADA ↓: línea base",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/1t_3b/lambada/baseline",
+      "value": 4.33,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 1T-scale (3B)",
+      "unit": "",
+      "note": ""
+     }
+    },
+    {
+     "label": "LAMBADA ↓: Δ SBP",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/1t_3b/lambada/sbp_delta",
+      "value": -0.03,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 1T-scale (3B)",
+      "unit": "",
+      "note": ""
+     }
+    },
+    {
+     "label": "LAMBADA ↓: Δ oráculo",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/1t_3b/lambada/oracle_delta",
+      "value": -0.22,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 1T-scale (3B)",
+      "unit": "",
+      "note": ""
+     }
+    },
+    {
+     "label": "Five-shot MMLU ↓: línea base",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/1t_3b/mmlu_5shot/baseline",
+      "value": 3.17,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 1T-scale (3B)",
+      "unit": "",
+      "note": ""
+     }
+    },
+    {
+     "label": "Five-shot MMLU ↓: Δ SBP",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/1t_3b/mmlu_5shot/sbp_delta",
+      "value": -0.06,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 1T-scale (3B)",
+      "unit": "",
+      "note": ""
+     }
+    },
+    {
+     "label": "Five-shot MMLU ↓: Δ oráculo",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/1t_3b/mmlu_5shot/oracle_delta",
+      "value": -0.05,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 1T-scale (3B)",
+      "unit": "",
+      "note": ""
+     }
+    },
+    {
+     "label": "ARC-Challenge (0-shot) ↑: línea base",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/1t_3b/arc_challenge/baseline",
+      "value": 42.66,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 1T-scale (3B)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "ARC-Challenge (0-shot) ↑: Δ SBP",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/1t_3b/arc_challenge/sbp_delta",
+      "value": 1.62,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 1T-scale (3B)",
+      "unit": "pp",
+      "note": ""
+     }
+    },
+    {
+     "label": "ARC-Challenge (0-shot) ↑: Δ oráculo",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/1t_3b/arc_challenge/oracle_delta",
+      "value": 3.84,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 1T-scale (3B)",
+      "unit": "pp",
+      "note": ""
+     }
+    },
+    {
+     "label": "ARC-Easy (0-shot) ↑: línea base",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/1t_3b/arc_easy/baseline",
+      "value": 75.63,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 1T-scale (3B)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "ARC-Easy (0-shot) ↑: Δ SBP",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/1t_3b/arc_easy/sbp_delta",
+      "value": 0.42,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 1T-scale (3B)",
+      "unit": "pp",
+      "note": ""
+     }
+    },
+    {
+     "label": "ARC-Easy (0-shot) ↑: Δ oráculo",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/1t_3b/arc_easy/oracle_delta",
+      "value": 2.11,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 1T-scale (3B)",
+      "unit": "pp",
+      "note": ""
+     }
+    },
+    {
+     "label": "SciQ (0-shot) ↑: línea base",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/1t_3b/sciq/baseline",
+      "value": 93.2,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 1T-scale (3B)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "SciQ (0-shot) ↑: Δ SBP",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/1t_3b/sciq/sbp_delta",
+      "value": 0.8,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 1T-scale (3B)",
+      "unit": "pp",
+      "note": ""
+     }
+    },
+    {
+     "label": "SciQ (0-shot) ↑: Δ oráculo",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/1t_3b/sciq/oracle_delta",
+      "value": 0.5,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 1T-scale (3B)",
+      "unit": "pp",
+      "note": ""
+     }
+    },
+    {
+     "label": "Winogrande (0-shot) ↑: línea base",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/1t_3b/winogrande/baseline",
+      "value": 65.19,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 1T-scale (3B)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "Winogrande (0-shot) ↑: Δ SBP",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/1t_3b/winogrande/sbp_delta",
+      "value": 1.42,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 1T-scale (3B)",
+      "unit": "pp",
+      "note": ""
+     }
+    },
+    {
+     "label": "Winogrande (0-shot) ↑: Δ oráculo",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/1t_3b/winogrande/oracle_delta",
+      "value": 2.92,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 1T-scale (3B)",
+      "unit": "pp",
+      "note": ""
+     }
+    },
+    {
+     "label": "TriviaQA (1-shot) ↑: línea base",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/1t_3b/triviaqa/baseline",
+      "value": 36.07,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 1T-scale (3B)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "TriviaQA (1-shot) ↑: Δ SBP",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/1t_3b/triviaqa/sbp_delta",
+      "value": 0.25,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 1T-scale (3B)",
+      "unit": "pp",
+      "note": ""
+     }
+    },
+    {
+     "label": "TriviaQA (1-shot) ↑: Δ oráculo",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/1t_3b/triviaqa/oracle_delta",
+      "value": 0.59,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 1T-scale (3B)",
+      "unit": "pp",
+      "note": ""
+     }
+    },
+    {
+     "label": "WebQS (1-shot) ↑: línea base",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/1t_3b/webqs/baseline",
+      "value": 19.34,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 1T-scale (3B)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "WebQS (1-shot) ↑: Δ SBP",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/1t_3b/webqs/sbp_delta",
+      "value": 0.54,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 1T-scale (3B)",
+      "unit": "pp",
+      "note": ""
+     }
+    },
+    {
+     "label": "WebQS (1-shot) ↑: Δ oráculo",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/1t_3b/webqs/oracle_delta",
+      "value": 0.44,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 1T-scale (3B)",
+      "unit": "pp",
+      "note": ""
+     }
+    },
+    {
+     "label": "Average QA accuracy ↑: línea base",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/1t_3b/average_qa/baseline",
+      "value": 55.35,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 1T-scale (3B)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "Average QA accuracy ↑: Δ SBP",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/1t_3b/average_qa/sbp_delta",
+      "value": 0.84,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 1T-scale (3B)",
+      "unit": "pp",
+      "note": ""
+     }
+    },
+    {
+     "label": "Average QA accuracy ↑: Δ oráculo",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/1t_3b/average_qa/oracle_delta",
+      "value": 1.73,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 1T-scale (3B)",
+      "unit": "pp",
+      "note": ""
+     }
+    },
+    {
+     "label": "Media QA: % del Δ del oráculo que capta SBP",
+     "measured": null,
+     "reference": {
+      "key": "captured/1t_3b",
+      "value": 48.0,
+      "source": "§3.5.1 text: '0.84/1.73 =48%' (L2452)",
+      "unit": "%",
+      "note": ""
+     }
+    }
+   ],
+   "notes": []
+  },
+  {
+   "title": "Tabla 3.2, escala 1T (6B)",
+   "rows": [
+    {
+     "label": "OpenWebText2 ↓: línea base",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/1t_6b/openwebtext2/baseline",
+      "value": 4.25,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 1T-scale (6B)",
+      "unit": "",
+      "note": ""
+     }
+    },
+    {
+     "label": "OpenWebText2 ↓: Δ SBP",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/1t_6b/openwebtext2/sbp_delta",
+      "value": -0.06,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 1T-scale (6B)",
+      "unit": "",
+      "note": ""
+     }
+    },
+    {
+     "label": "OpenWebText2 ↓: Δ oráculo",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/1t_6b/openwebtext2/oracle_delta",
+      "value": -0.21,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 1T-scale (6B)",
+      "unit": "",
+      "note": ""
+     }
+    },
+    {
+     "label": "LAMBADA ↓: línea base",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/1t_6b/lambada/baseline",
+      "value": 3.63,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 1T-scale (6B)",
+      "unit": "",
+      "note": ""
+     }
+    },
+    {
+     "label": "LAMBADA ↓: Δ SBP",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/1t_6b/lambada/sbp_delta",
+      "value": -0.06,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 1T-scale (6B)",
+      "unit": "",
+      "note": ""
+     }
+    },
+    {
+     "label": "LAMBADA ↓: Δ oráculo",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/1t_6b/lambada/oracle_delta",
+      "value": -0.25,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 1T-scale (6B)",
+      "unit": "",
+      "note": ""
+     }
+    },
+    {
+     "label": "Five-shot MMLU ↓: línea base",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/1t_6b/mmlu_5shot/baseline",
+      "value": 3.08,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 1T-scale (6B)",
+      "unit": "",
+      "note": ""
+     }
+    },
+    {
+     "label": "Five-shot MMLU ↓: Δ SBP",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/1t_6b/mmlu_5shot/sbp_delta",
+      "value": -0.08,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 1T-scale (6B)",
+      "unit": "",
+      "note": ""
+     }
+    },
+    {
+     "label": "Five-shot MMLU ↓: Δ oráculo",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/1t_6b/mmlu_5shot/oracle_delta",
+      "value": -0.13,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 1T-scale (6B)",
+      "unit": "",
+      "note": ""
+     }
+    },
+    {
+     "label": "ARC-Challenge (0-shot) ↑: línea base",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/1t_6b/arc_challenge/baseline",
+      "value": 47.44,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 1T-scale (6B)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "ARC-Challenge (0-shot) ↑: Δ SBP",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/1t_6b/arc_challenge/sbp_delta",
+      "value": 0.77,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 1T-scale (6B)",
+      "unit": "pp",
+      "note": ""
+     }
+    },
+    {
+     "label": "ARC-Challenge (0-shot) ↑: Δ oráculo",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/1t_6b/arc_challenge/oracle_delta",
+      "value": 0.17,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 1T-scale (6B)",
+      "unit": "pp",
+      "note": ""
+     }
+    },
+    {
+     "label": "ARC-Easy (0-shot) ↑: línea base",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/1t_6b/arc_easy/baseline",
+      "value": 78.7,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 1T-scale (6B)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "ARC-Easy (0-shot) ↑: Δ SBP",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/1t_6b/arc_easy/sbp_delta",
+      "value": 0.51,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 1T-scale (6B)",
+      "unit": "pp",
+      "note": ""
+     }
+    },
+    {
+     "label": "ARC-Easy (0-shot) ↑: Δ oráculo",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/1t_6b/arc_easy/oracle_delta",
+      "value": 0.85,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 1T-scale (6B)",
+      "unit": "pp",
+      "note": ""
+     }
+    },
+    {
+     "label": "SciQ (0-shot) ↑: línea base",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/1t_6b/sciq/baseline",
+      "value": 92.9,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 1T-scale (6B)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "SciQ (0-shot) ↑: Δ SBP",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/1t_6b/sciq/sbp_delta",
+      "value": 1.9,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 1T-scale (6B)",
+      "unit": "pp",
+      "note": ""
+     }
+    },
+    {
+     "label": "SciQ (0-shot) ↑: Δ oráculo",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/1t_6b/sciq/oracle_delta",
+      "value": 1.8,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 1T-scale (6B)",
+      "unit": "pp",
+      "note": ""
+     }
+    },
+    {
+     "label": "Winogrande (0-shot) ↑: línea base",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/1t_6b/winogrande/baseline",
+      "value": 70.17,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 1T-scale (6B)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "Winogrande (0-shot) ↑: Δ SBP",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/1t_6b/winogrande/sbp_delta",
+      "value": 0.47,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 1T-scale (6B)",
+      "unit": "pp",
+      "note": ""
+     }
+    },
+    {
+     "label": "Winogrande (0-shot) ↑: Δ oráculo",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/1t_6b/winogrande/oracle_delta",
+      "value": 2.36,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 1T-scale (6B)",
+      "unit": "pp",
+      "note": ""
+     }
+    },
+    {
+     "label": "TriviaQA (1-shot) ↑: línea base",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/1t_6b/triviaqa/baseline",
+      "value": 40.64,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 1T-scale (6B)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "TriviaQA (1-shot) ↑: Δ SBP",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/1t_6b/triviaqa/sbp_delta",
+      "value": 0.49,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 1T-scale (6B)",
+      "unit": "pp",
+      "note": ""
+     }
+    },
+    {
+     "label": "TriviaQA (1-shot) ↑: Δ oráculo",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/1t_6b/triviaqa/oracle_delta",
+      "value": 3.19,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 1T-scale (6B)",
+      "unit": "pp",
+      "note": ""
+     }
+    },
+    {
+     "label": "WebQS (1-shot) ↑: línea base",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/1t_6b/webqs/baseline",
+      "value": 19.88,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 1T-scale (6B)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "WebQS (1-shot) ↑: Δ SBP",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/1t_6b/webqs/sbp_delta",
+      "value": 3.79,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 1T-scale (6B)",
+      "unit": "pp",
+      "note": ""
+     }
+    },
+    {
+     "label": "WebQS (1-shot) ↑: Δ oráculo",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/1t_6b/webqs/oracle_delta",
+      "value": 5.22,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 1T-scale (6B)",
+      "unit": "pp",
+      "note": ""
+     }
+    },
+    {
+     "label": "Average QA accuracy ↑: línea base",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/1t_6b/average_qa/baseline",
+      "value": 58.29,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 1T-scale (6B)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "Average QA accuracy ↑: Δ SBP",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/1t_6b/average_qa/sbp_delta",
+      "value": 1.32,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 1T-scale (6B)",
+      "unit": "pp",
+      "note": ""
+     }
+    },
+    {
+     "label": "Average QA accuracy ↑: Δ oráculo",
+     "measured": null,
+     "reference": {
+      "key": "table3_2/1t_6b/average_qa/oracle_delta",
+      "value": 2.26,
+      "source": "Table 3.2 (L2386-2406; rendered PDF p.42, idx 58), 1T-scale (6B)",
+      "unit": "pp",
+      "note": ""
+     }
+    },
+    {
+     "label": "Media QA: % del Δ del oráculo que capta SBP",
+     "measured": null,
+     "reference": {
+      "key": "captured/1t_6b",
+      "value": 58.0,
+      "source": "§3.5.1 text: '1.32/2.26 = 58%' (L2454)",
+      "unit": "%",
+      "note": ""
+     }
+    }
+   ],
+   "notes": []
+  },
+  {
+   "title": "Sustitutos medidos en sbp-200b (smoke); sin referencia",
+   "rows": [
+    {
+     "label": "heldout del pool (perplejidad por token) ↓: línea base",
+     "measured": {
+      "value": 68.17836401084816,
+      "unit": "",
+      "ci": null,
+      "n": null
+     },
+     "reference": null
+    },
+    {
+     "label": "heldout del pool (perplejidad por token) ↓: Δ SBP",
+     "measured": {
+      "value": -2.169201996226377,
+      "unit": "",
+      "ci": null,
+      "n": null
+     },
+     "reference": null
+    },
+    {
+     "label": "heldout del pool (perplejidad por token) ↓: Δ oráculo",
+     "measured": {
+      "value": -1.1366225459691464,
+      "unit": "",
+      "ci": null,
+      "n": null
+     },
+     "reference": null
+    },
+    {
+     "label": "heldout del pool (perplejidad por token) ↓: % del Δ del oráculo que capta SBP",
+     "measured": {
+      "value": 190.84629316206264,
+      "unit": "%",
+      "ci": null,
+      "n": null
+     },
+     "reference": null
+    },
+    {
+     "label": "MMLU sintético 5-shot (perplejidad) ↓: línea base",
+     "measured": {
+      "value": 4537.485781309578,
+      "unit": "",
+      "ci": null,
+      "n": null
+     },
+     "reference": null
+    },
+    {
+     "label": "MMLU sintético 5-shot (perplejidad) ↓: Δ SBP",
+     "measured": {
+      "value": 5350.084307201846,
+      "unit": "",
+      "ci": null,
+      "n": null
+     },
+     "reference": null
+    },
+    {
+     "label": "MMLU sintético 5-shot (perplejidad) ↓: Δ oráculo",
+     "measured": {
+      "value": 5417.946148718774,
+      "unit": "",
+      "ci": null,
+      "n": null
+     },
+     "reference": null
+    },
+    {
+     "label": "MMLU sintético 5-shot (perplejidad) ↓: % del Δ del oráculo que capta SBP",
+     "measured": {
+      "value": 98.74746186739091,
+      "unit": "%",
+      "ci": null,
+      "n": null
+     },
+     "reference": null
+    },
+    {
+     "label": "opción múltiple sintética (exactitud, %) ↑: línea base",
+     "measured": {
+      "value": 25.0,
+      "unit": "%",
+      "ci": null,
+      "n": null
+     },
+     "reference": null
+    },
+    {
+     "label": "opción múltiple sintética (exactitud, %) ↑: Δ SBP",
+     "measured": {
+      "value": 6.25,
+      "unit": "pp",
+      "ci": null,
+      "n": null
+     },
+     "reference": null
+    },
+    {
+     "label": "opción múltiple sintética (exactitud, %) ↑: Δ oráculo",
+     "measured": {
+      "value": 6.25,
+      "unit": "pp",
+      "ci": null,
+      "n": null
+     },
+     "reference": null
+    },
+    {
+     "label": "opción múltiple sintética (exactitud, %) ↑: % del Δ del oráculo que capta SBP",
+     "measured": {
+      "value": 100.0,
+      "unit": "%",
+      "ci": null,
+      "n": null
+     },
+     "reference": null
+    }
+   ],
+   "notes": []
+  }
+ ],
+ "panels": [],
+ "notes": [
+  "La normalización de las perplejidades de la memoria es desconocida (DECISIONS D-SBP-7): compara los Δ y el % captado, no los valores absolutos.",
+  "El % captado de la memoria es el del texto (2,32/5,54 = 42 %, L2412; 0,84/1,73 = 48 %, L2452; 1,32/2,26 = 58 %, L2454); el pie de la tabla dice «roughly 43 %» (D-SBP-11).",
+  "Sin ejecución en este plan para: escala 1T (3B), escala 1T (6B); se muestran solo los valores de la memoria.",
+  "Fuera de `paper` no hay OpenWebText2, LAMBADA ni MMLU locales y la QA es sintética (smoke) o lm-eval sobre un modelo pequeño (dev); la memoria advierte que SBP «cannot be scaled down» (§3.7.1)."
+ ],
+ "data": {
+  "200b": {
+   "run_dir": "artifacts/sbp/sbp-200b/sbp-200b-3a2af6f8",
+   "rows": {
+    "heldout": {
+     "metric": "heldout",
+     "label": "heldout",
+     "baseline": 68.17836401084816,
+     "delta_sbp": -2.169201996226377,
+     "delta_oracle": -1.1366225459691464,
+     "captured_pct": 190.84629316206264,
+     "lower_is_better": true
+    },
+    "mmlu_5shot_synthetic": {
+     "metric": "mmlu_5shot_synthetic",
+     "label": "mmlu_5shot_synthetic",
+     "baseline": 4537.485781309578,
+     "delta_sbp": 5350.084307201846,
+     "delta_oracle": 5417.946148718774,
+     "captured_pct": 98.74746186739091,
+     "lower_is_better": true
+    },
+    "synthetic_mc": {
+     "metric": "synthetic_mc",
+     "label": "synthetic_mc",
+     "baseline": 25.0,
+     "delta_sbp": 6.25,
+     "delta_oracle": 6.25,
+     "captured_pct": 100.0,
+     "lower_is_better": false
+    }
+   }
+  }
+ }
+}

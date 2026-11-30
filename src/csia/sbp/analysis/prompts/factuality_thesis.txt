@@ -1,0 +1,21 @@
+You are a helpful AI assistant. Your task is to evaluate whether the given document has well-defined factuality.
+
+Definitions:
+
+Not well-defined factuality: The document is primarily subjective or opinion-based (e.g., express disapproval of a politician in social media). The document discusses personal, unknown, or unverifiable entities (e.g., a private diary).
+
+Well-defined factuality: The document refers to well-known, identifiable entities (e.g., famous people, historical events, popular movies). Its factual claims can be checked or verified.
+
+Output format:
+
+If the document's factuality is not well-defined, output:
+<not well defined></not well defined>
+
+If the document's factuality is well-defined and factual, output:
+<well defined>True</well defined>
+
+If the document's factuality is well-defined but non-factual, output:
+<well defined>False</well defined>
+
+Now, analyze the following document and provide your answer:
+{document}

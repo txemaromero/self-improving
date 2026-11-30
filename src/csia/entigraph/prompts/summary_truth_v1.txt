@@ -1,0 +1,17 @@
+You will check claims against a source text.
+
+Below is the full text of "{title}" by {author}, followed by a numbered list of claims taken from a summary of it. For each claim, decide whether it is true or false based only on the source text.
+- "true": the source text states the claim or clearly implies it. Paraphrases, fair generalisations of what happens, and accurate descriptions of the text's themes or genre are true.
+- "false": the source text contradicts the claim, or the claim asserts something the source text does not support, such as invented characters, events, places, names or details. A claim that is only partly correct is false.
+Do not use knowledge from outside the source text.
+
+<article>
+{article}
+</article>
+
+<claims>
+{claims}
+</claims>
+
+Answer with a JSON array that has one object per claim, in the same order and with the same ids, and nothing else. Each object has an "id" (the claim number), a "reason" (one short sentence) and a "verdict" ("true" or "false"). For example:
+[{"id": 1, "reason": "The text says Ahab commands the Pequod.", "verdict": "true"}, {"id": 2, "reason": "The text never mentions a second ship.", "verdict": "false"}]

@@ -1,0 +1,12 @@
+# Real Anthropic backend for dev/paper. The key is read from the env var named here (secrets only from environment variables).
+# Note (DECISIONS D-LLM-1): API version 2026-10-21 rejects temperature/top_p; they are not sent.
+llm:
+  backend: anthropic
+  model: claude-opus-5-5
+  api_key_env: ANTHROPIC_API_KEY
+  max_concurrency: 16
+  max_tokens: 16000
+  fallbacks: true
+cost:
+  budget_usd: 20.0
+  confirm_threshold_usd: 5.0

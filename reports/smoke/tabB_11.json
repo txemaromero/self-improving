@@ -1,0 +1,703 @@
+{
+ "id": "tabB_11",
+ "scale": "smoke",
+ "ok": true,
+ "source": "Tabla B.11 (L5745), Ap. B.4.3",
+ "commands": [
+  "csia s1 run -c configs/s1/ablations_smoke.yaml --set \"select.ablations=[s1k, random, diverse, longest, full]\" --set \"eval.models=[s1k, random, diverse, longest, full]\""
+ ],
+ "steps_seconds": 330.3,
+ "date": "2026-11-27 07:36 UTC",
+ "git_commit": "119edcf6c7db+dirty",
+ "platform": "Windows-10-10.0.26200-SP0",
+ "python": "3.11.16",
+ "cpu": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel (12 logical cores)",
+ "gpu": "none",
+ "packages": "torch 2.14.0, transformers 5.22.2, numpy 2.3.5",
+ "tables": [
+  {
+   "title": "Tabla B.11: AIME 2024 (exactitud, %; IC 95 % pareado de la diferencia con s1K)",
+   "rows": [
+    {
+     "label": "1K-random: exactitud",
+     "measured": {
+      "value": 0.0,
+      "unit": "%",
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 4
+     },
+     "reference": {
+      "key": "aime24/1k_random",
+      "value": 36.7,
+      "source": "Table B.11",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "1K-random − s1K: extremo inferior del IC",
+     "measured": {
+      "value": 0.0,
+      "unit": "%",
+      "ci": null,
+      "n": null
+     },
+     "reference": {
+      "key": "aime24/1k_random_ci_low",
+      "value": -26.7,
+      "source": "Table B.11 (L5756, 1K-random − s1K)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "1K-random − s1K: extremo superior del IC",
+     "measured": {
+      "value": 0.0,
+      "unit": "%",
+      "ci": null,
+      "n": null
+     },
+     "reference": {
+      "key": "aime24/1k_random_ci_high",
+      "value": -3.3,
+      "source": "Table B.11 (L5756, 1K-random − s1K)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "1K-diverse: exactitud",
+     "measured": {
+      "value": 0.0,
+      "unit": "%",
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 4
+     },
+     "reference": {
+      "key": "aime24/1k_diverse",
+      "value": 26.7,
+      "source": "Table B.11",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "1K-diverse − s1K: extremo inferior del IC",
+     "measured": {
+      "value": 0.0,
+      "unit": "%",
+      "ci": null,
+      "n": null
+     },
+     "reference": {
+      "key": "aime24/1k_diverse_ci_low",
+      "value": -40.0,
+      "source": "Table B.11 (L5760, 1K-diverse − s1K)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "1K-diverse − s1K: extremo superior del IC",
+     "measured": {
+      "value": 0.0,
+      "unit": "%",
+      "ci": null,
+      "n": null
+     },
+     "reference": {
+      "key": "aime24/1k_diverse_ci_high",
+      "value": -10.0,
+      "source": "Table B.11 (L5760, 1K-diverse − s1K)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "1K-longest: exactitud",
+     "measured": {
+      "value": 0.0,
+      "unit": "%",
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 4
+     },
+     "reference": {
+      "key": "aime24/1k_longest",
+      "value": 33.3,
+      "source": "Table B.11",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "1K-longest − s1K: extremo inferior del IC",
+     "measured": {
+      "value": 0.0,
+      "unit": "%",
+      "ci": null,
+      "n": null
+     },
+     "reference": {
+      "key": "aime24/1k_longest_ci_low",
+      "value": -36.7,
+      "source": "Table B.11 (L5764, 1K-longest − s1K)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "1K-longest − s1K: extremo superior del IC",
+     "measured": {
+      "value": 0.0,
+      "unit": "%",
+      "ci": null,
+      "n": null
+     },
+     "reference": {
+      "key": "aime24/1k_longest_ci_high",
+      "value": 0.0,
+      "source": "Table B.11 (L5764, 1K-longest − s1K)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "59K-full: exactitud",
+     "measured": {
+      "value": 0.0,
+      "unit": "%",
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 4
+     },
+     "reference": {
+      "key": "aime24/59k_full",
+      "value": 53.3,
+      "source": "Table B.11",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "59K-full − s1K: extremo inferior del IC",
+     "measured": {
+      "value": 0.0,
+      "unit": "%",
+      "ci": null,
+      "n": null
+     },
+     "reference": {
+      "key": "aime24/59k_full_ci_low",
+      "value": -13.3,
+      "source": "Table B.11 (L5768, 59K-full − s1K)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "59K-full − s1K: extremo superior del IC",
+     "measured": {
+      "value": 0.0,
+      "unit": "%",
+      "ci": null,
+      "n": null
+     },
+     "reference": {
+      "key": "aime24/59k_full_ci_high",
+      "value": 20.0,
+      "source": "Table B.11 (L5768, 59K-full − s1K)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "s1K: exactitud",
+     "measured": {
+      "value": 0.0,
+      "unit": "%",
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 4
+     },
+     "reference": {
+      "key": "aime24/s1k_table_b11",
+      "value": 50.0,
+      "source": "Table B.11 (s1K row, rendered page)",
+      "unit": "%",
+      "note": ""
+     }
+    }
+   ],
+   "notes": []
+  },
+  {
+   "title": "Tabla B.11: MATH 500 (exactitud, %; IC 95 % pareado de la diferencia con s1K)",
+   "rows": [
+    {
+     "label": "1K-random: exactitud",
+     "measured": null,
+     "reference": {
+      "key": "math500/1k_random",
+      "value": 90.6,
+      "source": "Table B.11",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "1K-random − s1K: extremo inferior del IC",
+     "measured": null,
+     "reference": {
+      "key": "math500/1k_random_ci_low",
+      "value": -4.8,
+      "source": "Table B.11 (L5756, 1K-random − s1K)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "1K-random − s1K: extremo superior del IC",
+     "measured": null,
+     "reference": {
+      "key": "math500/1k_random_ci_high",
+      "value": 0.0,
+      "source": "Table B.11 (L5756, 1K-random − s1K)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "1K-diverse: exactitud",
+     "measured": null,
+     "reference": {
+      "key": "math500/1k_diverse",
+      "value": 91.2,
+      "source": "Table B.11",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "1K-diverse − s1K: extremo inferior del IC",
+     "measured": null,
+     "reference": {
+      "key": "math500/1k_diverse_ci_low",
+      "value": -4.0,
+      "source": "Table B.11 (L5760, 1K-diverse − s1K)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "1K-diverse − s1K: extremo superior del IC",
+     "measured": null,
+     "reference": {
+      "key": "math500/1k_diverse_ci_high",
+      "value": 0.2,
+      "source": "Table B.11 (L5760, 1K-diverse − s1K)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "1K-longest: exactitud",
+     "measured": null,
+     "reference": {
+      "key": "math500/1k_longest",
+      "value": 90.4,
+      "source": "Table B.11",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "1K-longest − s1K: extremo inferior del IC",
+     "measured": null,
+     "reference": {
+      "key": "math500/1k_longest_ci_low",
+      "value": -5.0,
+      "source": "Table B.11 (L5764, 1K-longest − s1K)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "1K-longest − s1K: extremo superior del IC",
+     "measured": null,
+     "reference": {
+      "key": "math500/1k_longest_ci_high",
+      "value": -0.2,
+      "source": "Table B.11 (L5764, 1K-longest − s1K)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "59K-full: exactitud",
+     "measured": null,
+     "reference": {
+      "key": "math500/59k_full",
+      "value": 92.8,
+      "source": "Table B.11",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "59K-full − s1K: extremo inferior del IC",
+     "measured": null,
+     "reference": {
+      "key": "math500/59k_full_ci_low",
+      "value": -2.6,
+      "source": "Table B.11 (L5768, 59K-full − s1K)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "59K-full − s1K: extremo superior del IC",
+     "measured": null,
+     "reference": {
+      "key": "math500/59k_full_ci_high",
+      "value": 2.2,
+      "source": "Table B.11 (L5768, 59K-full − s1K)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "s1K: exactitud",
+     "measured": null,
+     "reference": {
+      "key": "math500/s1k_table_b11",
+      "value": 93.0,
+      "source": "Table B.11 (s1K row, rendered page)",
+      "unit": "%",
+      "note": ""
+     }
+    }
+   ],
+   "notes": []
+  },
+  {
+   "title": "Tabla B.11: GPQA Diamond (exactitud, %; IC 95 % pareado de la diferencia con s1K)",
+   "rows": [
+    {
+     "label": "1K-random: exactitud",
+     "measured": {
+      "value": 0.0,
+      "unit": "%",
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 4
+     },
+     "reference": {
+      "key": "gpqa_diamond/1k_random",
+      "value": 52.0,
+      "source": "Table B.11",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "1K-random − s1K: extremo inferior del IC",
+     "measured": {
+      "value": 0.0,
+      "unit": "%",
+      "ci": null,
+      "n": null
+     },
+     "reference": {
+      "key": "gpqa_diamond/1k_random_ci_low",
+      "value": -12.6,
+      "source": "Table B.11 (L5756, 1K-random − s1K)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "1K-random − s1K: extremo superior del IC",
+     "measured": {
+      "value": 0.0,
+      "unit": "%",
+      "ci": null,
+      "n": null
+     },
+     "reference": {
+      "key": "gpqa_diamond/1k_random_ci_high",
+      "value": 2.5,
+      "source": "Table B.11 (L5756, 1K-random − s1K)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "1K-diverse: exactitud",
+     "measured": {
+      "value": 0.0,
+      "unit": "%",
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 4
+     },
+     "reference": {
+      "key": "gpqa_diamond/1k_diverse",
+      "value": 54.6,
+      "source": "Table B.11",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "1K-diverse − s1K: extremo inferior del IC",
+     "measured": {
+      "value": 0.0,
+      "unit": "%",
+      "ci": null,
+      "n": null
+     },
+     "reference": {
+      "key": "gpqa_diamond/1k_diverse_ci_low",
+      "value": -10.1,
+      "source": "Table B.11 (L5760, 1K-diverse − s1K)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "1K-diverse − s1K: extremo superior del IC",
+     "measured": {
+      "value": 0.0,
+      "unit": "%",
+      "ci": null,
+      "n": null
+     },
+     "reference": {
+      "key": "gpqa_diamond/1k_diverse_ci_high",
+      "value": 5.1,
+      "source": "Table B.11 (L5760, 1K-diverse − s1K)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "1K-longest: exactitud",
+     "measured": {
+      "value": 0.0,
+      "unit": "%",
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 4
+     },
+     "reference": {
+      "key": "gpqa_diamond/1k_longest",
+      "value": 59.6,
+      "source": "Table B.11",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "1K-longest − s1K: extremo inferior del IC",
+     "measured": {
+      "value": 0.0,
+      "unit": "%",
+      "ci": null,
+      "n": null
+     },
+     "reference": {
+      "key": "gpqa_diamond/1k_longest_ci_low",
+      "value": -5.1,
+      "source": "Table B.11 (L5764, 1K-longest − s1K)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "1K-longest − s1K: extremo superior del IC",
+     "measured": {
+      "value": 0.0,
+      "unit": "%",
+      "ci": null,
+      "n": null
+     },
+     "reference": {
+      "key": "gpqa_diamond/1k_longest_ci_high",
+      "value": 10.1,
+      "source": "Table B.11 (L5764, 1K-longest − s1K)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "59K-full: exactitud",
+     "measured": {
+      "value": 0.0,
+      "unit": "%",
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 4
+     },
+     "reference": {
+      "key": "gpqa_diamond/59k_full",
+      "value": 58.1,
+      "source": "Table B.11",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "59K-full − s1K: extremo inferior del IC",
+     "measured": {
+      "value": 0.0,
+      "unit": "%",
+      "ci": null,
+      "n": null
+     },
+     "reference": {
+      "key": "gpqa_diamond/59k_full_ci_low",
+      "value": -6.6,
+      "source": "Table B.11 (L5768, 59K-full − s1K)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "59K-full − s1K: extremo superior del IC",
+     "measured": {
+      "value": 0.0,
+      "unit": "%",
+      "ci": null,
+      "n": null
+     },
+     "reference": {
+      "key": "gpqa_diamond/59k_full_ci_high",
+      "value": 8.6,
+      "source": "Table B.11 (L5768, 59K-full − s1K)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "s1K: exactitud",
+     "measured": {
+      "value": 0.0,
+      "unit": "%",
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 4
+     },
+     "reference": {
+      "key": "gpqa_diamond/s1k_table_b11",
+      "value": 57.6,
+      "source": "Table B.11 (s1K row, rendered page)",
+      "unit": "%",
+      "note": ""
+     }
+    }
+   ],
+   "notes": []
+  }
+ ],
+ "panels": [],
+ "notes": [
+  "Exactitud en el ajuste no-forcing (sin forzar). Los IC son de la diferencia con s1K sobre las mismas preguntas: bootstrap pareado al 95 % con 10.000 remuestreos, como en el pie de la tabla (L5745–L5746).",
+  "Diferencias medidas (estimación puntual): 1K-random − s1K en AIME 2024: +0,0 pp; 1K-diverse − s1K en AIME 2024: +0,0 pp; 1K-longest − s1K en AIME 2024: +0,0 pp; 59K-full − s1K en AIME 2024: +0,0 pp; 1K-random − s1K en GPQA Diamond: +0,0 pp; 1K-diverse − s1K en GPQA Diamond: +0,0 pp; 1K-longest − s1K en GPQA Diamond: +0,0 pp; 59K-full − s1K en GPQA Diamond: +0,0 pp.",
+  "Tamaño de cada selección en esta ejecución: s1K 40, 1K-random 40, 1K-diverse 40, 1K-longest 40, 59K-full 191. En la memoria, 1.000 ejemplos por selección y 59K-full entrena con todo el pool (L5779–L5781); aquí, con el pool filtrado por calidad.",
+  "En smoke el modelo es un Llama diminuto ajustado en CPU y el benchmark es sintético (ítems con el formato de AIME24 y GPQA Diamond, sin MATH500); los números solo validan la cadena."
+ ],
+ "data": {
+  "run_dir": "artifacts/s1/s1_ablations/s1_ablations-73b74e1e",
+  "setting": "no-forcing",
+  "paired_vs_s1k": {
+   "random": {
+    "aime24": {
+     "diff": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "gpqa_diamond": {
+     "diff": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "diverse": {
+    "aime24": {
+     "diff": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "gpqa_diamond": {
+     "diff": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "longest": {
+    "aime24": {
+     "diff": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "gpqa_diamond": {
+     "diff": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "full": {
+    "aime24": {
+     "diff": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "gpqa_diamond": {
+     "diff": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    }
+   }
+  }
+ }
+}

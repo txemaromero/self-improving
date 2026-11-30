@@ -1,0 +1,18 @@
+# GRPO environment (thesis §4.2.1, L2981–2987). See envs/README.md for every choice.
+# - one GPU per idea (App. C.2.1, L7130);
+# - training budget 2 h (DECISIONS D-RES-6 [REVISAR]): run.sh wraps training in `timeout 2h` like the thesis'
+#   run_job.sh (L7030); time_limit_s adds a 5-minute grace before the sandbox kills the run;
+# - value = max accuracy on the MATH validation (= test, D-RES-7) split over the saved checkpoints (L2985);
+# - protected: the evaluator, its grader, its frozen config and prompt (L2985–2987).
+name: grpo
+description: ENV.md
+resources: {cpus: 16, gpus: 1, memory_gb: 128.0, disk_gb: 64.0, time_limit_s: 7500, eval_time_limit_s: 3600, network: false}
+metric: {key: max_val_accuracy, direction: max, value: identity}
+baseline: {metric: 0.480, source: "Table 4.1 (L2886–2896)"}
+editable: ["run.sh", "[!_]*.py", "prompts/*"]
+protected: ["eval.sh", "eval_config.json", "_evaluate.py", "_grader.py", "r1_zero.prompt"]
+run: bash run.sh
+eval: bash "$PROTECTED_DIR/eval.sh"
+image: csia-env-grpo:0.1   # built from envs/grpo/Dockerfile
+render_exclude: []
+data: [public, heldout]   # $CSIA_ENV_DATA/grpo/{public,heldout} (envs/README.md)

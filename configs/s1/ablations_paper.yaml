@@ -1,0 +1,9 @@
+# Data ablations of Table B.11: 1K-random, 1K-diverse, 1K-longest and 59K-full against s1K, with 95%
+# paired-bootstrap intervals of the difference (10,000 resamples).
+defaults: [s1k_paper.yaml]
+run: {name: s1_ablations}
+select: {ablations: [s1k, random, diverse, longest, full]}
+eval:
+  models: [s1k, random, diverse, longest, full]
+  settings: [{name: no-forcing}]
+  majority: {enabled: false}

@@ -1,0 +1,5 @@
+# Coursera Exam QA pipeline (§2.5.3) at smoke scale: the fixture corpus stands in for the lectures
+# (no download in smoke) and the multi-answer evaluation path is exercised.
+defaults: [quality_smoke.yaml]
+run: {name: entigraph_coursera}
+eval: {task: coursera}

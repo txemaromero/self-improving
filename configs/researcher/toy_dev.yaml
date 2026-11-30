@@ -1,0 +1,16 @@
+# Automated researcher at dev scale: the toy environment with a real LLM (paid; --dry-run first, --yes above
+# the threshold). Code written by a real LLM never runs in the subprocess sandbox (docs/SECURITY.md): use
+# Docker (Linux/CI) or, knowingly and only on a disposable machine, sandbox.allow_weak_isolation=true.
+defaults: [../core/env.yaml, ../core/llm_anthropic.yaml]
+run: {name: researcher-toy, scale: dev, seed: 0}
+env: toy
+ideator:
+  llm: {backend: anthropic, model: claude-opus-5-5, api_key_env: ANTHROPIC_API_KEY, max_tokens: 8000}
+  ideas_per_call: 10
+executor:
+  implementer: {n_samples: 4, max_revisions: 2}
+  sandbox: {kind: docker, image: python:3.11-slim}   # the image needs numpy: docker build from envs/README.md
+search: {batch_size: 10, num_batches: 3}
+best_of_n: {n: 10}
+analysis: {classify: true}
+cost: {budget_usd: 20.0, confirm_threshold_usd: 2.0}

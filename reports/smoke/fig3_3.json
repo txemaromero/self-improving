@@ -1,0 +1,256 @@
+{
+ "id": "fig3_3",
+ "scale": "smoke",
+ "ok": true,
+ "source": "Fig. 3.3 (L2450), §3.5.1",
+ "commands": [
+  "csia sbp eval -c configs/sbp/scale200b_smoke.yaml"
+ ],
+ "steps_seconds": null,
+ "date": "2026-11-27 04:28 UTC",
+ "git_commit": "7e85b7031ad7+dirty",
+ "platform": "Windows-10-10.0.26200-SP0",
+ "python": "3.11.16",
+ "cpu": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel (12 logical cores)",
+ "gpu": "none",
+ "packages": "torch 2.14.0, transformers 5.22.2, numpy 2.3.5",
+ "tables": [],
+ "panels": [
+  {
+   "title": "(a) Pérdida de test",
+   "xlabel": "Cómputo (% del presupuesto de tokens)",
+   "ylabel": "Pérdida de test (nats/token)",
+   "series": [
+    {
+     "label": "línea base (heldout del pool)",
+     "x": [
+      33.333333333333336,
+      66.66666666666667,
+      100.0
+     ],
+     "y": [
+      4.699683848210579,
+      4.222821011750594,
+      4.222127271274438
+     ],
+     "reference": false,
+     "source": "",
+     "yerr": null
+    },
+    {
+     "label": "SBP (heldout del pool)",
+     "x": [
+      33.333333333333336,
+      66.66666666666667,
+      100.0
+     ],
+     "y": [
+      4.746847442037241,
+      4.266291012971298,
+      4.189793550795403
+     ],
+     "reference": false,
+     "source": "",
+     "yerr": null
+    },
+    {
+     "label": "oráculo (heldout del pool)",
+     "x": [
+      33.333333333333336,
+      66.66666666666667,
+      100.0
+     ],
+     "y": [
+      4.87552095864706,
+      4.342641589031127,
+      4.2053154323412025
+     ],
+     "reference": false,
+     "source": "",
+     "yerr": null
+    },
+    {
+     "label": "línea base (OpenWebText2)",
+     "x": [
+      8.388608,
+      12.582912,
+      16.777216,
+      20.97152,
+      37.748736,
+      88.080384
+     ],
+     "y": [
+      2.695,
+      2.603,
+      2.555,
+      2.529,
+      2.472,
+      2.448
+     ],
+     "reference": true,
+     "source": "Fig. 3.3 (L2450), centros de los marcadores en la geometría vectorial del PDF (±0,001; aproximada)",
+     "yerr": null
+    },
+    {
+     "label": "SBP (OpenWebText2)",
+     "x": [
+      8.388608,
+      12.582912,
+      16.777216,
+      20.97152,
+      37.748736,
+      88.080384
+     ],
+     "y": [
+      2.749,
+      2.641,
+      2.592,
+      2.558,
+      2.489,
+      2.371
+     ],
+     "reference": true,
+     "source": "Fig. 3.3 (L2450), centros de los marcadores en la geometría vectorial del PDF (±0,001; aproximada)",
+     "yerr": null
+    },
+    {
+     "label": "oráculo (OpenWebText2)",
+     "x": [
+      8.388608,
+      12.582912,
+      16.777216,
+      20.97152,
+      37.748736,
+      88.080384
+     ],
+     "y": [
+      2.686,
+      2.584,
+      2.532,
+      2.5,
+      2.425,
+      2.258
+     ],
+     "reference": true,
+     "source": "Fig. 3.3 (L2450), centros de los marcadores en la geometría vectorial del PDF (±0,001; aproximada)",
+     "yerr": null
+    }
+   ],
+   "kind": "line",
+   "logx": true,
+   "logy": false,
+   "bins": 20,
+   "categories": null
+  },
+  {
+   "title": "(b) SBP − línea base",
+   "xlabel": "Cómputo (% del presupuesto de tokens)",
+   "ylabel": "Δ pérdida (nats/token)",
+   "series": [
+    {
+     "label": "SBP − línea base (heldout del pool)",
+     "x": [
+      33.333333333333336,
+      66.66666666666667,
+      100.0
+     ],
+     "y": [
+      0.04716359382666191,
+      0.04347000122070366,
+      -0.032333720479035044
+     ],
+     "reference": false,
+     "source": "",
+     "yerr": null
+    },
+    {
+     "label": "SBP − línea base",
+     "x": [
+      8.388608,
+      12.582912,
+      16.777216,
+      20.97152,
+      37.748736,
+      88.080384
+     ],
+     "y": [
+      0.05400000000000027,
+      0.03799999999999981,
+      0.03699999999999992,
+      0.028999999999999915,
+      0.016999999999999904,
+      -0.07699999999999996
+     ],
+     "reference": true,
+     "source": "Fig. 3.3 (L2450): diferencia de dos marcadores leídos de la geometría vectorial (aproximada)",
+     "yerr": null
+    }
+   ],
+   "kind": "line",
+   "logx": true,
+   "logy": false,
+   "bins": 20,
+   "categories": null
+  },
+  {
+   "title": "(c) oráculo − línea base",
+   "xlabel": "Cómputo (% del presupuesto de tokens)",
+   "ylabel": "Δ pérdida (nats/token)",
+   "series": [
+    {
+     "label": "oráculo − línea base (heldout del pool)",
+     "x": [
+      33.333333333333336,
+      66.66666666666667,
+      100.0
+     ],
+     "y": [
+      0.17583711043648087,
+      0.11982057728053341,
+      -0.016811838933235457
+     ],
+     "reference": false,
+     "source": "",
+     "yerr": null
+    },
+    {
+     "label": "oráculo − línea base",
+     "x": [
+      8.388608,
+      12.582912,
+      16.777216,
+      20.97152,
+      37.748736,
+      88.080384
+     ],
+     "y": [
+      -0.008999999999999897,
+      -0.019000000000000128,
+      -0.02300000000000013,
+      -0.028999999999999915,
+      -0.04700000000000015,
+      -0.18999999999999995
+     ],
+     "reference": true,
+     "source": "Fig. 3.3 (L2450): diferencia de dos marcadores leídos de la geometría vectorial (aproximada)",
+     "yerr": null
+    }
+   ],
+   "kind": "line",
+   "logx": true,
+   "logy": false,
+   "bins": 20,
+   "categories": null
+  }
+ ],
+ "notes": [
+  "Medido: heldout del pool, una instantánea cada 20 pasos y el modelo final; presupuesto de 122.880 tokens por brazo. Memoria: OpenWebText2, 200B tokens; sus marcadores caen en los pasos 2.000, 3.000, 4.000, 5.000, 9.000 y 21.000 de 8.388.608 tokens (8,4–88 % del presupuesto).",
+  "En la memoria SBP empieza por encima de la línea base y acaba por debajo mientras la línea base se estanca (§3.5.1, L2415-2424): sus curvas ajustadas se cruzan hacia 67B tokens (34 % del presupuesto); en los marcadores, SBP sigue por encima a 75,5B y queda por debajo a 176,2B.",
+  "Los paneles (b) y (c) restan la línea base, que es la comparación que la normalización desconocida de la memoria permite (D-SBP-7); por debajo de 0, el brazo tiene menos pérdida que la línea base.",
+  "Medido al final: SBP 4,1898 frente a línea base 4,2221 (por debajo); oráculo 4,2053."
+ ],
+ "data": {
+  "run_dir": "artifacts/sbp/sbp-200b/sbp-200b-3a2af6f8",
+  "curves": "curve"
+ }
+}

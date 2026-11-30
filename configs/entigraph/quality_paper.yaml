@@ -1,0 +1,50 @@
+# EntiGraph CPT on QuALITY with the thesis' exact settings (Ch. 2, Ap. A.2). Expensive: 455M synthetic
+# tokens with gpt-4-turbo (a cost estimate is shown and --yes is required) and ~41 h on 8xH100.
+defaults: [../core/env.yaml]
+run: {name: entigraph_quality, scale: paper, seed: 0}
+llm:
+  backend: openai
+  model: gpt-4-turbo                        # §2.4.1: EntiGraph generated with GPT-4-Turbo
+  api_key_env: OPENAI_API_KEY
+  max_concurrency: 64
+  max_tokens: 4096
+  temperature: 1.0
+cost: {budget_usd: 20000.0, confirm_threshold_usd: 5.0}
+data: {source: quality, download: true}     # §2.3: 265 articles, 4,609 questions
+synth:
+  method: entigraph
+  entigraph: {total_tokens: 455000000, include_summary: false, max_tokens_entities: 4096, max_tokens_relations: 4096}
+replay: {source: hf, max_tokens: 1000000000}   # Ap. A.2: 1B RedPajama tokens
+tokenizer: {kind: pretrained, path: meta-llama/Meta-Llama-3-8B}
+model: {pretrained: meta-llama/Meta-Llama-3-8B, dtype: bfloat16}   # Ap. A.2: Llama 3 8B Base
+cpt:
+  seq_len: 2048                              # Ap. A.2
+  batch_size: 16                             # Ap. A.2
+  micro_batch_size: 1                        # official scripts/train.sh: 1 per device, grad_acc = bs/8
+  mixing: per_batch_coin                     # Ap. A.2
+  mixture: {synthetic: 0.9, replay: 0.1}     # Ap. A.2: replay 0.1
+  budget: {kind: epochs, value: 2, source: synthetic}   # Ap. A.2: 2 epochs
+  optim: {lr: 5.0e-6, weight_decay: 0.01, betas: [0.9, 0.999], eps: 1.0e-8}   # lr Ap. A.2; wd/betas official code
+  schedule: {kind: cosine, warmup_ratio: 0.05, min_lr: 0.0}   # Ap. A.2: 5% linear warmup + cosine
+  precision: bf16
+  grad_checkpointing: true
+  checkpoint_every: 1000
+instruct:
+  enabled: true                              # EntiGraph Instruct (§2.4.3)
+  data: {source: hf}
+  train:
+    seq_len: 2048                            # Ap. A.2
+    batch_size: 512                          # Ap. A.2
+    micro_batch_size: 1
+    budget: {kind: epochs, value: 1, source: instruct}   # Ap. A.2: 1 epoch
+    optim: {lr: 5.0e-6, weight_decay: 0.0}  # Ap. A.2: peak lr 5e-6
+    schedule: {kind: cosine, warmup_ratio: 0.05, min_lr: 0.0}   # Ap. A.2: warmup + cosine to 0
+    precision: bf16
+    grad_checkpointing: true
+eval:
+  backend: vllm
+  dtype: bfloat16
+  tensor_parallel_size: 8
+  models: [base, cpt]
+  qa: {n_samples: 64, temperature: 0.1, max_new_tokens: 300, batch_size: 256, split: all}   # §2.4.2: all 4,609
+judge_llm: {backend: openai, model: gpt-4-turbo, api_key_env: OPENAI_API_KEY}   # Ap. A.7.2: GPT-4 judge

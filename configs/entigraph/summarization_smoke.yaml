@@ -1,0 +1,23 @@
+# Closed-book summarization (§2.4.3, Ap. A.7.2) at smoke scale: instruct-tuned tiny model, MockLLM
+# judge and a placeholder "human" summary (first paragraph) -- plumbing only, the ratios mean nothing.
+defaults: [quality_smoke.yaml]
+run: {name: entigraph_summarization}
+instruct:
+  enabled: true
+  data: {source: synthetic, n_synthetic: 32}
+  train:
+    seq_len: 64
+    batch_size: 8
+    micro_batch_size: 8
+    budget: {kind: epochs, value: 1, source: instruct}
+    optim: {lr: 1.0e-3}
+judge_llm: {backend: mock, model: mock-judge, retry_initial_s: 0.0, retry_max_s: 0.0}
+eval:
+  models: [instruct]
+  qa: {n_samples: 4, max_new_tokens: 8, max_questions: 4}
+  summarization:
+    enabled: true
+    human: fixture
+    lengths: [short, long]
+    max_new_tokens: 24
+    max_articles: 3

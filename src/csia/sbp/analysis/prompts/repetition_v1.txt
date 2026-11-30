@@ -1,0 +1,15 @@
+You will judge whether a document suffers from repetition.
+
+The document is web text, and it may be cut off.
+
+Definition: a document is REPETITIVE if it contains too many repeated sentences or patterns: the same sentence, phrase, list item or sentence template recurs again and again, in a way that a careful human writer would not produce (for example, a text that loops over the same few sentences, or a list that keeps repeating one item with small variations). A document is NOT REPETITIVE if it has no such repetition, or if its repetition is natural: a refrain in song lyrics, a heading or menu text that appears twice, the name of the topic used throughout, or list items that share a format but say different things.
+
+Judge repetition only. Ignore the topic, quality, factual accuracy and length of the document.
+
+<document>
+{document}
+</document>
+
+Answer with exactly two lines and nothing else:
+Reason: <one sentence quoting the repeated pattern, or saying that there is none>
+Verdict: <REPETITIVE or NOT REPETITIVE>

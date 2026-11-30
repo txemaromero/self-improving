@@ -1,0 +1,382 @@
+# Results of Chapter 2 and App. A (EntiGraph). Schema: csia/reproduce/registry.py; conventions:
+# docs/REPRODUCTION.md and DECISIONS D-REP-*. `time` and `cost` cite the thesis or state their basis.
+#
+# Shared steps are YAML anchors (&name / *name): results that use the same run point at the same step, so the
+# pipeline resumes instead of recomputing. Paper times come from `csia entigraph scale --dry-run` (CPT tokens of
+# each grid point) at the thesis throughput, 6090 tok/s on one 8×H100 node (Ap. A.2, L4003–4007). Paper costs
+# use claude-sonnet-5-5 in place of gpt-4-turbo, which has no verified price (D-LLM-4): the module's estimators
+# on a stand-in corpus of 265 articles × 5,000 tokens (§2.3, L1316–1317), outputs at `max_tokens`.
+
+fig2_2:
+  title: "Precisión en QuALITY frente al número de tokens sintéticos (EntiGraph CPT hasta 455M)"
+  source: "Fig. 2.2 (L1396), §2.4.2"
+  module: entigraph
+  notes: >-
+    Curvas medidas: EntiGraph CPT y Rephrase CPT (`entigraph scale`: un CPT por tamaño de submuestra) y las
+    rectas de Raw CPT y del modelo base (`raw_*`). Referencias de la memoria: Llama 3 8B Base (39,49 %), Raw
+    CPT (38,15 %), GPT-3.5 y GPT-4 de libro cerrado (44,81 % y 51,30 %) y EntiGraph CPT con 455M tokens
+    (56,22 %). La curva de Rephrase CPT de la memoria no tiene valores en el texto y no se dibuja; GPT-3.5 y
+    GPT-4 no se evalúan (el módulo solo evalúa modelos locales).
+  scales:
+    smoke:
+      hardware: "CPU"
+      time: "medido: ~43 min en CPU (12 núcleos lógicos, compartida con otros trabajos): rejilla de EntiGraph de 7 puntos ~27 min, de Rephrase ~9 min y Raw CPT ~7 min"
+      cost: "$0 (MockLLM)"
+      steps:
+        - &s_scale {argv: [entigraph, scale, -c, configs/entigraph/scale_smoke.yaml, --set, "scale.grid_tokens=[1000,2000,3000,4500,6000,9000,12000]"]}
+        - &s_rephrase_scale {argv: [entigraph, scale, -c, configs/entigraph/rephrase_smoke.yaml, --set, "scale.grid_tokens=[500,1000,2000]", --set, "eval.models=[cpt]"]}
+        - {argv: [entigraph, run, -c, configs/entigraph/raw_smoke.yaml]}
+    dev:
+      hardware: "1 GPU; Llama 3.1 8B Instruct servido con vLLM como generador (quality_dev.yaml)"
+      time: >-
+        estimación: < 15 min de CPT en 1 H100 (6·N·D al 40 % de MFU; N = 0,5B de Qwen2.5-0.5B; D ≈ 34M tokens
+        de las dos rejillas y Raw CPT, según `entigraph scale --dry-run`); la síntesis con vLLM y la
+        evaluación no se estiman
+      cost: "$0 (generador local, sin API)"
+      steps:
+        - &d_scale {argv: [entigraph, scale, -c, configs/entigraph/scale_dev.yaml, --set, "scale.grid_tokens=[100000,200000,300000,1000000,2000000,3000000,5000000]"]}
+        - &d_rephrase_scale {argv: [entigraph, scale, -c, configs/entigraph/rephrase_dev.yaml, --set, "scale.grid_tokens=[100000,300000,1000000,2000000]", --set, "eval.models=[cpt]"]}
+        - {argv: [entigraph, run, -c, configs/entigraph/raw_dev.yaml]}
+    paper:
+      hardware: "8×H100 por punto de la rejilla (Ap. A.2, L4003); scale_paper.yaml reparte la rejilla con Slurm"
+      time: >-
+        estimación a 6090 tok/s (Ap. A.2, L4003–4007): rejilla de EntiGraph ~91 h (1,99B tokens de CPT; el
+        punto de 455M ~46 h con el 10 % de replay, 41 h según la memoria sin contarlo), rejilla de Rephrase
+        ~5,3 h y Raw CPT 0,3 h; sin la evaluación
+      cost: >-
+        la rejilla de EntiGraph usa el corpus publicado de 455M (D-EG-26): sin coste de síntesis (generarlo de
+        nuevo con quality_paper.yaml: ~$5.750 con claude-sonnet-5-5 en lugar de gpt-4-turbo, D-LLM-4); ~$590
+        por los 38M de Rephrase con claude-sonnet-5-5; Raw CPT no usa LLM
+      notes: >-
+        La rejilla de Rephrase ([0,3; 1; 3; 10; 38] M) es nuestra: la memoria solo dice que se paró en 38M
+        tokens (L1367).
+      steps:
+        - &p_scale {argv: [entigraph, scale, -c, configs/entigraph/scale_paper.yaml]}
+        - &p_rephrase_scale {argv: [entigraph, scale, -c, configs/entigraph/rephrase_paper.yaml, --set, "scale.grid_tokens=[300000,1000000,3000000,10000000,38000000]", --set, "eval.models=[cpt]", --set, instruct.enabled=false]}
+        - {argv: [entigraph, run, -c, configs/entigraph/raw_paper.yaml]}
+
+fig2_3:
+  title: "Resúmenes de libro cerrado: afirmaciones falsas frente a afirmaciones salientes, relativas al resumen humano"
+  source: "Fig. 2.3 (L1473), §2.4.3 y Ap. A.7.2"
+  module: entigraph
+  notes: >-
+    Resumidores medidos: EntiGraph Instruct (`summarization_*`) y Raw Instruct (la misma config con
+    `synth.method=raw` y 4 épocas, Ap. A.2, L3992). Referencias: los puntos de EntiGraph corto y largo, leídos de
+    la figura (aproximados), y el resumen humano (1, 1) por definición. Los puntos de GPT-3.5, GPT-4 y Raw
+    Instruct de la figura no están transcritos, y el módulo no resume con modelos de API.
+  scales:
+    smoke:
+      hardware: "CPU"
+      time: "medido: ~1,6 min en CPU (12 núcleos lógicos, compartida con otros trabajos): ~46 s EntiGraph Instruct y ~52 s Raw Instruct"
+      cost: "$0 (MockLLM, también el juez)"
+      notes: >-
+        El resumen «humano» es el primer párrafo de cada artículo (`human: fixture`): los cocientes solo
+        prueban la cadena.
+      steps:
+        - {argv: [entigraph, run, -c, configs/entigraph/summarization_smoke.yaml]}
+        - {argv: [entigraph, run, -c, configs/entigraph/summarization_smoke.yaml, --set, synth.method=raw, --set, cpt.budget.value=4, --set, analysis.lexical=false, --set, analysis.factuality_export=false, --set, run.name=entigraph_summarization_raw]}
+    dev:
+      hardware: "1 GPU; generador Llama 3.1 8B Instruct con vLLM; juez por la API de Anthropic"
+      time: "estimación: < 1 h de CPT e instruct en 1 H100 (6·N·D al 40 % de MFU, N = 0,5B); el juez y la síntesis no se estiman"
+      cost: >-
+        estimación del juez claude-opus-5-5 (summarization_dev.yaml): ≤ ~$33 por resumidor si los 75 artículos
+        con resumen de sQuALITY entran (675 peticiones, ~3,2M + ~1,0M tokens; con `max_articles: 50` serán
+        menos); tope de $50 por ejecución (`cost.budget_usd`)
+      steps:
+        - {argv: [entigraph, run, -c, configs/entigraph/summarization_dev.yaml]}
+        - {argv: [entigraph, run, -c, configs/entigraph/summarization_dev.yaml, --set, synth.method=raw, --set, cpt.budget.value=4, --set, analysis.lexical=false, --set, analysis.factuality_export=false, --set, run.name=entigraph_summarization_raw]}
+    paper:
+      hardware: "8×H100 (Ap. A.2, L4003)"
+      time: >-
+        estimación a 6090 tok/s (Ap. A.2, L4003–4007): EntiGraph CPT ~46 h (41 h según la memoria) + 11 h de
+        instruct (250M tokens, L3996) y Raw CPT 0,3 h + 11 h de instruct; sin la evaluación
+      cost: >-
+        sin coste de síntesis (corpus publicado de EntiGraph, D-EG-26); ~$16 por resumidor para el juez GPT-4
+        (Ap. A.7.2; 675 peticiones con 75 artículos), estimado con claude-sonnet-5-5 en lugar de gpt-4-turbo
+        (D-LLM-4)
+      notes: >-
+        summarization_paper.yaml entrena sobre el corpus publicado de EntiGraph (D-EG-26). Su CPT se repite
+        aunque quality_paper.yaml ya lo haya entrenado: el pipeline no comparte modelos entre configs.
+      steps:
+        - {argv: [entigraph, run, -c, configs/entigraph/summarization_paper.yaml]}
+        - {argv: [entigraph, run, -c, configs/entigraph/summarization_paper.yaml, --set, synth.method=raw, --set, cpt.budget.value=4, --set, analysis.lexical=false, --set, analysis.factuality_export=false, --set, run.name=entigraph_summarization_raw]}
+
+fig2_4:
+  title: "Escalado del CPT sintético con EntiGraph y Rephrase: generador GPT-4-Turbo frente a Llama 3.1 8B Instruct"
+  source: "Fig. 2.4 (L1555), §2.5.1"
+  module: entigraph
+  notes: >-
+    El generador se elige con `llm.*` en la config: GPT-4-Turbo en `*_paper` y Llama 3.1 8B Instruct servido
+    con vLLM en `*_dev` (o con `--set llm.…` sobre `*_paper`). Cada brazo es un `entigraph scale` con su
+    propio `run.name`, porque los puntos de la rejilla se guardan en `<run.name>/scale-<n>` y dos brazos con el
+    mismo nombre se pisarían. Referencias: Llama 3 8B Base (39,49 %), GPT-4 de libro cerrado (51,30 %) y
+    EntiGraph con GPT-4-Turbo y 455M tokens (56,22 %); la memoria no da cifras de las curvas con Llama 3.1.
+  scales:
+    smoke:
+      hardware: "CPU"
+      time: "medido: ~37 min en CPU (12 núcleos lógicos, compartida con otros trabajos): las rejillas de EntiGraph (~27 min) y Rephrase (~9 min) de la Fig. 2.2, que se reutilizan"
+      cost: "$0 (MockLLM)"
+      notes: >-
+        En smoke los dos brazos usan MockLLM, que no depende del modelo: la comparación entre generadores no
+        tiene sentido a esta escala y solo se comprueba la cadena EntiGraph frente a Rephrase.
+      steps:
+        - *s_scale
+        - *s_rephrase_scale
+    dev:
+      hardware: "1 GPU; Llama 3.1 8B Instruct servido con vLLM (el generador débil de §2.5.1)"
+      time: "estimación: < 15 min de CPT en 1 H100 (6·N·D al 40 % de MFU, N = 0,5B, D ≈ 33M tokens); la síntesis con vLLM no se estima"
+      cost: "$0 (generador local, sin API)"
+      notes: >-
+        Solo los brazos con Llama 3.1 8B Instruct: el de GPT-4-Turbo es de pago y sin precio verificado, y la
+        escala dev no lo incluye.
+      steps:
+        - *d_scale
+        - *d_rephrase_scale
+    paper:
+      hardware: "8×H100 por punto de la rejilla (Ap. A.2); vLLM con Llama 3.1 8B Instruct para los brazos débiles"
+      time: >-
+        estimación a 6090 tok/s (Ap. A.2, L4003–4007): ~91 h (EntiGraph con GPT-4-Turbo) + ~79 h (EntiGraph
+        con Llama 3.1, 334M tokens, L1526) + ~5,3 h (Rephrase con Llama 3.1) de CPT; la generación con vLLM
+        y la evaluación no se estiman
+      cost: >-
+        el brazo de GPT-4-Turbo usa el corpus publicado, generado con GPT-4-Turbo (D-EG-26): sin coste de
+        síntesis; los brazos con Llama 3.1 8B Instruct no usan API (exigen `--yes`: un modelo local no tiene
+        precio)
+      notes: >-
+        La rejilla y el presupuesto de Rephrase con Llama 3.1 (38M) son nuestros: la memoria no los da.
+      steps:
+        - *p_scale
+        - {argv: [entigraph, scale, -c, configs/entigraph/scale_paper.yaml, --set, llm.backend=openai_compatible, --set, "llm.base_url=http://localhost:8000/v1", --set, llm.model=meta-llama/Llama-3.1-8B-Instruct, --set, llm.api_key_env=null, --set, cost.budget_usd=null, --set, cost.budget_tokens=1000000000, --set, synth.method=entigraph, --set, synth.entigraph.total_tokens=334000000, --set, "scale.grid_tokens=[100000,300000,1000000,3000000,10000000,30000000,100000000,300000000,334000000]", --set, run.name=entigraph_scale_llama31]}
+        - {argv: [entigraph, scale, -c, configs/entigraph/rephrase_paper.yaml, --set, llm.backend=openai_compatible, --set, "llm.base_url=http://localhost:8000/v1", --set, llm.model=meta-llama/Llama-3.1-8B-Instruct, --set, llm.api_key_env=null, --set, cost.budget_usd=null, --set, cost.budget_tokens=1000000000, --set, "scale.grid_tokens=[300000,1000000,3000000,10000000,38000000]", --set, "eval.models=[cpt]", --set, instruct.enabled=false, --set, run.name=entigraph_rephrase_llama31]}
+
+fig2_5:
+  title: "Escalado de EntiGraph CPT en Coursera Exam QA"
+  source: "Fig. 2.5 (L1667), §2.5.3"
+  module: entigraph
+  notes: >-
+    Curva de EntiGraph CPT (`entigraph scale` sobre `coursera_*`) y un punto de Rephrase. La memoria solo
+    dibuja los puntos con menos del 5 % de errores de formato (L1644–1650): el extractor los separa de los
+    demás. Referencias: Llama 3 8B Base (48,26 %) y EntiGraph CPT con 32M tokens (53,87 %).
+  scales:
+    smoke:
+      hardware: "CPU"
+      time: "medido: ~11 min en CPU (12 núcleos lógicos, compartida con otros trabajos): rejilla de EntiGraph ~7,4 min y Rephrase ~3,9 min"
+      cost: "$0 (MockLLM)"
+      notes: >-
+        El corpus de prueba sustituye a las transcripciones (smoke no descarga nada); se ejercita la
+        evaluación con varias respuestas correctas.
+      steps:
+        - {argv: [entigraph, scale, -c, configs/entigraph/coursera_smoke.yaml, --set, "scale.grid_tokens=[2000,6000,12000]", --set, "eval.models=[cpt]"]}
+        - {argv: [entigraph, run, -c, configs/entigraph/coursera_smoke.yaml, --set, synth.method=rephrase, --set, synth.rephrase.total_tokens=2000, --set, "eval.models=[cpt]", --set, run.name=entigraph_coursera_rephrase]}
+    dev:
+      hardware: "1 GPU; Llama 3.1 8B Instruct servido con vLLM; descarga Coursera de GitHub (D-EG-11)"
+      time: "estimación: < 15 min de CPT en 1 H100 (6·N·D al 40 % de MFU, N = 0,5B, D ≈ 25M tokens); la síntesis con vLLM no se estima"
+      cost: "$0 (generador local, sin API)"
+      steps:
+        - {argv: [entigraph, scale, -c, configs/entigraph/coursera_dev.yaml, --set, "scale.grid_tokens=[300000,1000000,3000000,5000000]", --set, "eval.models=[cpt]"]}
+        - {argv: [entigraph, run, -c, configs/entigraph/coursera_dev.yaml, --set, synth.method=rephrase, --set, synth.rephrase.total_tokens=2000000, --set, "eval.models=[cpt]", --set, run.name=entigraph_coursera_rephrase]}
+    paper:
+      hardware: "8×H100 (Ap. A.2, L4003)"
+      time: "estimación a 6090 tok/s (Ap. A.2, L4003–4007): ~6,4 h de CPT para la rejilla de EntiGraph y ~2,2 h para Rephrase; sin la evaluación"
+      cost: >-
+        estimación con claude-sonnet-5-5 en lugar de gpt-4-turbo (D-LLM-4), con 15 transcripciones de 124K
+        tokens en total (L1638): ~$455 por los 32M tokens de EntiGraph y ~$400 por los 22M de Rephrase (L1648)
+      notes: >-
+        La rejilla ([1; 2; 4; 8; 16; 32] M) es nuestra; la memoria empieza la curva donde el error de formato
+        baja del 5 % y llega a 32M (L1672).
+      steps:
+        - {argv: [entigraph, scale, -c, configs/entigraph/coursera_paper.yaml, --set, "scale.grid_tokens=[1000000,2000000,4000000,8000000,16000000,32000000]", --set, "eval.models=[cpt]", --set, instruct.enabled=false]}
+        - {argv: [entigraph, run, -c, configs/entigraph/coursera_paper.yaml, --set, synth.method=rephrase, --set, synth.rephrase.total_tokens=22000000, --set, "eval.models=[cpt]", --set, instruct.enabled=false, --set, run.name=entigraph_coursera_rephrase]}
+
+fig2_6:
+  title: "Ajuste de mezcla de exponenciales (Ec. 2.2) a la tendencia de escalado de EntiGraph CPT"
+  source: "Fig. 2.6 (L1829), §2.7.3 y Ap. A.5.1"
+  module: entigraph
+  notes: >-
+    `entigraph scale` ajusta y = a − Σ b_i·r_i^x con tres términos (Ap. A.5.1, L4499–4504) cuando hay al
+    menos 7 puntos completos; x son millones de tokens sintéticos (el tamaño de la rejilla). La curva de
+    referencia es el ajuste publicado (L4507), no datos de la figura.
+  scales:
+    smoke:
+      hardware: "CPU"
+      time: "medido: ~27 min en CPU (12 núcleos lógicos, compartida con otros trabajos): la rejilla de 7 puntos de la Fig. 2.2, que se reutiliza"
+      cost: "$0 (MockLLM)"
+      steps:
+        - *s_scale
+    dev:
+      hardware: "1 GPU; Llama 3.1 8B Instruct servido con vLLM (quality_dev.yaml)"
+      time: "estimación: < 10 min de CPT en 1 H100 (6·N·D al 40 % de MFU, N = 0,5B, D ≈ 26M tokens); la síntesis con vLLM no se estima"
+      cost: "$0 (generador local, sin API)"
+      steps:
+        - *d_scale
+    paper:
+      hardware: "8×H100 por punto de la rejilla (Ap. A.2); Slurm (scale_paper.yaml)"
+      time: "estimación a 6090 tok/s (Ap. A.2, L4003–4007): ~91 h de CPT para los 9 puntos (1,99B tokens); sin la evaluación"
+      cost: "sin coste de síntesis: la rejilla usa el corpus publicado de 455M (D-EG-26)"
+      steps:
+        - *p_scale
+
+tab2_3:
+  title: "Porcentaje de n-gramas de los documentos sintéticos que coinciden con los del documento fuente"
+  source: "Tabla 2.3 (L1613), §2.5.2"
+  module: entigraph
+  notes: >-
+    Etapa `analysis` de `entigraph run` (`analysis.lexical`), sobre 100 artículos como en L1600. La memoria
+    tokeniza con Llama 3.1 (L1600–1601); cada escala usa el tokenizador de su config (BPE propio en smoke,
+    Qwen2.5 en dev, Llama 3 8B en paper).
+  scales:
+    smoke:
+      hardware: "CPU"
+      time: "medido: ~11 min en CPU (12 núcleos lógicos, compartida con otros trabajos): ~4,3 min EntiGraph y ~6,4 min Rephrase"
+      cost: "$0 (MockLLM)"
+      notes: >-
+        MockLLM compone su texto con frases del artículo, así que el solapamiento es mucho mayor que en la
+        memoria: no es comparable.
+      steps:
+        - {argv: [entigraph, run, -c, configs/entigraph/quality_smoke.yaml]}
+        - {argv: [entigraph, run, -c, configs/entigraph/rephrase_smoke.yaml]}
+    dev:
+      hardware: "1 GPU; Llama 3.1 8B Instruct servido con vLLM"
+      time: "estimación: < 15 min de CPT en 1 H100 (6·N·D al 40 % de MFU, N = 0,5B); la síntesis con vLLM y la evaluación no se estiman"
+      cost: "$0 (generador local, sin API)"
+      steps:
+        - {argv: [entigraph, run, -c, configs/entigraph/quality_dev.yaml]}
+        - {argv: [entigraph, run, -c, configs/entigraph/rephrase_dev.yaml]}
+    paper:
+      hardware: "8×H100 (Ap. A.2, L4003)"
+      time: >-
+        estimación a 6090 tok/s (Ap. A.2, L4003–4007): EntiGraph CPT ~46 h (41 h según la memoria) + 11 h de
+        instruct (quality_paper entrena EntiGraph Instruct, §2.4.3) y Rephrase CPT ~3,9 h; la tabla solo
+        necesita la síntesis y el análisis, pero `entigraph run` entrena antes
+      cost: "estimación con claude-sonnet-5-5 en lugar de gpt-4-turbo (D-LLM-4): ~$5.750 (EntiGraph, 455M) + ~$590 (Rephrase, 38M)"
+      steps:
+        - {argv: [entigraph, run, -c, configs/entigraph/quality_paper.yaml]}
+        - {argv: [entigraph, run, -c, configs/entigraph/rephrase_paper.yaml]}
+
+tab2_4:
+  title: "QA en QuALITY con RAG de libro abierto: precisión y Recall@8"
+  source: "Tabla 2.4 (L1682), §2.6 y Ap. A.4"
+  module: entigraph
+  notes: >-
+    Etapa `eval_rag` (`rag_*`): rejilla de chunk_size × top-k × orden × temperatura elegida en validación
+    y precisión en test. Las filas de GPT-4 y GPT-3.5 con *oracle RAG* son solo referencia: el módulo no evalúa
+    modelos de API; su *oracle* con los modelos locales se da aparte.
+  scales:
+    smoke:
+      hardware: "CPU"
+      time: "medido: ~5,5 min en CPU (12 núcleos lógicos, compartida con otros trabajos)"
+      cost: "$0 (embedder de hashing y reranker léxico)"
+      steps:
+        - {argv: [entigraph, run, -c, configs/entigraph/rag_smoke.yaml]}
+    dev:
+      hardware: "1 GPU; embedder y reranker locales (extra [rag]); Llama 3.1 8B Instruct con vLLM"
+      time: "estimación: < 15 min de CPT en 1 H100 (6·N·D al 40 % de MFU, N = 0,5B); la síntesis y la evaluación no se estiman"
+      cost: "$0 (modelos locales)"
+      steps:
+        - {argv: [entigraph, run, -c, configs/entigraph/rag_dev.yaml]}
+    paper:
+      hardware: "8×H100 (Ap. A.2, L4003); API de OpenAI (embeddings) y Cohere (rerank)"
+      time: >-
+        estimación a 6090 tok/s (Ap. A.2, L4003–4007): EntiGraph CPT ~46 h (41 h según la memoria); la
+        evaluación RAG no se estima
+      cost: >-
+        sin coste de síntesis (corpus publicado de EntiGraph, D-EG-26); ~4,5M tokens de text-embedding-3-large y ~13.500 búsquedas de rerank-english-v3.0 (K = 128, 3
+        tamaños de chunk), sin precio en pricing.yaml
+      steps:
+        - {argv: [entigraph, run, -c, configs/entigraph/rag_paper.yaml]}
+
+figA_1:
+  title: "Histogramas de los 265 artículos de QuALITY: tokens del artículo, entidades extraídas y tokens de EntiGraph"
+  source: "Fig. A.1 (L3969), Ap. A.1"
+  module: entigraph
+  notes: >-
+    Estadísticas por artículo de la etapa `synth` (`stages/synth/doc_stats.jsonl`). Los tokens son
+    estimaciones de ~4 caracteres por token (`csia.core.llm.estimate_tokens`), no del tokenizador de Llama. La
+    figura no tiene valores en el texto; las referencias son los totales del texto (265 artículos de ~5.000
+    tokens, 1,3M de corpus y 455M sintéticos).
+  scales:
+    smoke:
+      hardware: "CPU"
+      time: "medido: ~25 s en CPU (12 núcleos lógicos, compartida con otros trabajos): solo data + synth; reutiliza la síntesis de la Tabla 2.3 si ya corrió"
+      cost: "$0 (MockLLM)"
+      notes: "6 artículos de prueba con `max_entities: 6`: los histogramas son triviales."
+      steps:
+        - {argv: [entigraph, synth, -c, configs/entigraph/quality_smoke.yaml]}
+    dev:
+      hardware: "1 GPU; Llama 3.1 8B Instruct servido con vLLM"
+      time: "la síntesis con vLLM no se estima (la memoria no da su duración)"
+      cost: "$0 (generador local, sin API)"
+      notes: "quality_dev.yaml usa 50 artículos (`data.max_articles`), no 265."
+      steps:
+        - {argv: [entigraph, synth, -c, configs/entigraph/quality_dev.yaml]}
+    paper:
+      hardware: "solo API (sin GPU)"
+      time: "la memoria no da la duración de la síntesis; no se estima"
+      cost: >-
+        estimación con claude-sonnet-5-5 en lugar de gpt-4-turbo (D-LLM-4): ~$5.750 por los 455M tokens (la
+        misma síntesis que la Tabla 2.3)
+      steps:
+        - {argv: [entigraph, synth, -c, configs/entigraph/quality_paper.yaml]}
+
+figA_2:
+  title: "Precisión en QuALITY frente a tokens sintéticos: EntiGraph CPT, Rephrase CPT y QA SFT"
+  source: "Fig. A.2 (L4060), Ap. A.3"
+  module: entigraph
+  notes: >-
+    Tres rejillas de `entigraph scale` con el mismo CPT (`scale_*`, `rephrase_*`, `qa_sft_*`). La memoria no da
+    cifras de estas curvas; la única referencia es EntiGraph CPT con 455M tokens (56,22 %). El eje x son
+    tokens de entrenamiento, no dólares: generar los 28M de QA SFT costó más de $5K (L4070–4073).
+  scales:
+    smoke:
+      hardware: "CPU"
+      time: "medido: ~46 min en CPU (12 núcleos lógicos, compartida con otros trabajos): las rejillas de la Fig. 2.2 (~27 + 9 min) y la de QA SFT (~9,5 min)"
+      cost: "$0 (MockLLM)"
+      steps:
+        - *s_scale
+        - *s_rephrase_scale
+        - {argv: [entigraph, scale, -c, configs/entigraph/qa_sft_smoke.yaml, --set, "scale.grid_tokens=[500,1000,1500]", --set, "eval.models=[cpt]"]}
+    dev:
+      hardware: "1 GPU; Llama 3.1 8B Instruct servido con vLLM"
+      time: "estimación: < 15 min de CPT en 1 H100 (6·N·D al 40 % de MFU, N = 0,5B, D ≈ 40M tokens); la síntesis con vLLM no se estima"
+      cost: "$0 (generador local, sin API)"
+      steps:
+        - *d_scale
+        - *d_rephrase_scale
+        - {argv: [entigraph, scale, -c, configs/entigraph/qa_sft_dev.yaml, --set, "scale.grid_tokens=[100000,300000,1000000,1500000]", --set, "eval.models=[cpt]"]}
+    paper:
+      hardware: "8×H100 por punto de la rejilla (Ap. A.2); Slurm para la rejilla de EntiGraph"
+      time: "estimación a 6090 tok/s (Ap. A.2, L4003–4007): ~91 h (EntiGraph) + ~5,3 h (Rephrase) + ~4,3 h (QA SFT) de CPT; sin la evaluación"
+      cost: >-
+        memoria: más de $5K por los 28M tokens de QA SFT con GPT-4-Turbo (Ap. A.3, L4073). Estimación con
+        claude-sonnet-5-5 (D-LLM-4): $0 de síntesis de EntiGraph (corpus publicado, D-EG-26) + ~$590
+        (Rephrase) + ~$420 (QA SFT; el estimador supone salidas de `max_tokens` y las respuestas de QA son
+        cortas, así que lo subestima)
+      notes: "Las rejillas de Rephrase y QA SFT son nuestras; la memoria solo da sus máximos (38M y 28M)."
+      steps:
+        - *p_scale
+        - *p_rephrase_scale
+        - {argv: [entigraph, scale, -c, configs/entigraph/qa_sft_paper.yaml, --set, "scale.grid_tokens=[300000,1000000,3000000,10000000,28000000]", --set, "eval.models=[cpt]", --set, instruct.enabled=false]}
+
+figA_3:
+  title: "Modelo de juguete: Acc(M_t) frente a t (V = 100, p = 0,03)"
+  source: "Fig. A.3 (L4461), §2.7.1 y Ap. A.5"
+  module: entigraph
+  notes: >-
+    El texto (L1763) hace el BFS sobre M₀, pero la figura publicada solo se reproduce con el BFS sobre el
+    grafo actual M_{t−1} (DECISIONS D-EG-12): se ejecutan las dos variantes y la figura muestra ambas junto
+    a los puntos digitalizados de la figura vectorial.
+  scales:
+    smoke:
+      hardware: "CPU"
+      time: "medido: ~3 s en CPU (12 núcleos lógicos; 2.000 pasos, las dos variantes)"
+      cost: "$0 (sin LLM)"
+      steps:
+        - {argv: [entigraph, theory, toy, --steps, "2000", --bfs-graph, M0, --out, "{work}/toy_M0.json"], dry_run: false, confirm: false, produces_run_dir: false}
+        - {argv: [entigraph, theory, toy, --steps, "2000", --bfs-graph, current, --out, "{work}/toy_current.json"], dry_run: false, confirm: false, produces_run_dir: false}
+    paper:
+      hardware: "CPU (los parámetros de la figura: V = 100, p = 0,03, 100.000 pasos)"
+      time: "medido: ~8 s en CPU (12 núcleos lógicos; las dos variantes)"
+      cost: "$0 (sin LLM)"
+      steps:
+        - {argv: [entigraph, theory, toy, --steps, "100000", --bfs-graph, M0, --out, "{work}/toy_M0.json"], dry_run: false, confirm: false, produces_run_dir: false}
+        - {argv: [entigraph, theory, toy, --steps, "100000", --bfs-graph, current, --out, "{work}/toy_current.json"], dry_run: false, confirm: false, produces_run_dir: false}

@@ -1,0 +1,19 @@
+# Automated researcher at smoke scale: toy environment on CPU, MockLLM ideator and executor
+# (self-execution), subprocess sandbox (weak isolation, allowed only because the code comes from the mock;
+# docs/SECURITY.md). Small batches keep the whole search within a minute or two.
+defaults: [../core/env.yaml, ../core/llm_mock.yaml]
+run: {name: researcher-toy, scale: smoke, seed: 0}
+env: toy
+ideator:
+  llm: {backend: mock, model: mock-ideator, retry_initial_s: 0.0, retry_max_s: 0.0}
+  ideas_per_call: 5
+executor:
+  implementer: {n_samples: 3, max_revisions: 2}   # thesis: 10 samples, ≤ 2 self-revisions (L3005–3008)
+  sandbox: {kind: subprocess}
+search:
+  batch_size: 6          # thesis: 50 (GRPO) / 80 (nanoGPT)
+  num_batches: 4         # thesis: 10 including D_0 (D-RES-4)
+  schedule: {kind: stepped, a1: 50, a_max: 80}
+best_of_n: {n: 6, budgets: [2, 4, 6]}
+rl: {backend: mock, group_size: 8, epochs: 3}
+analysis: {classify: true}

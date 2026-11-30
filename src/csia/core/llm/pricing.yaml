@@ -1,0 +1,13 @@
+# USD per million tokens. Used for --dry-run estimates and the budget cap; edit when prices change.
+# Anthropic prices: first-party API list prices as cached in the Claude API reference on 2026-11-03.
+# Models without an entry are reported as "unpriced"; a USD budget refuses to call them.
+as_of: "2026-11-03"
+models:
+  mock: {input_per_mtok: 0.0, output_per_mtok: 0.0}
+  claude-fable-5-2: {input_per_mtok: 8.0, output_per_mtok: 40.0}
+  claude-opus-5-5: {input_per_mtok: 4.0, output_per_mtok: 20.0}
+  claude-opus-5: {input_per_mtok: 5.0, output_per_mtok: 25.0}
+  claude-sonnet-5-5: {input_per_mtok: 2.0, output_per_mtok: 10.0}
+  claude-sonnet-5: {input_per_mtok: 2.0, output_per_mtok: 10.0}
+  claude-haiku-5-5: {input_per_mtok: 0.10, output_per_mtok: 0.50}
+  # OpenAI / local models: add your own prices here (local vLLM can be priced at 0).

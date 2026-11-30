@@ -1,0 +1,19 @@
+You will judge whether a document pair is relevant or irrelevant.
+
+doc1 is a real web document and doc2 is a document that was derived from it. Either document may be noisy web text, and either may be cut off.
+
+Definition: doc2 is RELEVANT to doc1 if they pertain to the same topic, event, entity, person, place, or object. doc2 does not have to agree with doc1, repeat its facts or cover all of it: a different angle, genre, format or level of detail on the same topic, event, entity, person, place or object is still relevant. Sharing only a genre, a writing style or generic vocabulary is not enough. Otherwise doc2 is IRRELEVANT to doc1.
+
+Judge relevance only. Ignore the quality, fluency, factual accuracy and length of both documents.
+
+<doc1>
+{doc1}
+</doc1>
+
+<doc2>
+{doc2}
+</doc2>
+
+Answer with exactly two lines and nothing else:
+Reason: <one sentence naming the shared topic, event, entity, person, place or object, or saying that there is none>
+Verdict: <RELEVANT or IRRELEVANT>

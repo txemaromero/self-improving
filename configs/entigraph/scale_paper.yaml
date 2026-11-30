@@ -1,0 +1,16 @@
+# Fig. 2.2: subsample the 455M-token EntiGraph corpus on a log grid and train one model per size.
+defaults: [quality_paper.yaml]
+run: {name: entigraph_scale}
+# DECISIONS D-EG-26: the published EntiGraph corpus (455M tokens, generated with GPT-4-Turbo: the thesis'
+# own data) instead of a fresh 455M synthesis; quality_paper.yaml is the config that reproduces the
+# synthesis. To use that corpus instead: --set synth.method=existing --set synth.corpus_dir=<its corpus dir>.
+synth: {method: released}
+scale:
+  grid_tokens: [100000, 300000, 1000000, 3000000, 10000000, 30000000, 100000000, 300000000, 455000000]
+  runner: slurm
+  gpus: 8
+  cpus: 64
+  memory_gb: 1000
+  time_limit_s: 172800
+eval: {models: [cpt]}
+instruct: {enabled: false}

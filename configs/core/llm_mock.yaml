@@ -1,0 +1,12 @@
+# Deterministic simulated LLM used by every smoke config and by the test suite.
+llm:
+  backend: mock
+  model: mock-1
+  max_concurrency: 16
+  max_retries: 3
+  retry_initial_s: 0.0
+  retry_max_s: 0.0
+  cache_dir: ./cache/llm
+cost:
+  budget_usd: 0.0          # a mock run can never spend money
+  confirm_threshold_usd: 0.0

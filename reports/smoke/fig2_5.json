@@ -1,0 +1,210 @@
+{
+ "id": "fig2_5",
+ "scale": "smoke",
+ "ok": true,
+ "source": "Fig. 2.5 (L1667), §2.5.3",
+ "commands": [
+  "csia entigraph scale -c configs/entigraph/coursera_smoke.yaml --set scale.grid_tokens=[2000,6000,12000] --set eval.models=[cpt]",
+  "csia entigraph run -c configs/entigraph/coursera_smoke.yaml --set synth.method=rephrase --set synth.rephrase.total_tokens=2000 --set eval.models=[cpt] --set run.name=entigraph_coursera_rephrase"
+ ],
+ "steps_seconds": null,
+ "date": "2026-11-27 04:28 UTC",
+ "git_commit": "7e85b7031ad7+dirty",
+ "platform": "Windows-10-10.0.26200-SP0",
+ "python": "3.11.16",
+ "cpu": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel (12 logical cores)",
+ "gpu": "none",
+ "packages": "torch 2.14.0, transformers 5.22.2, numpy 2.3.5",
+ "tables": [
+  {
+   "title": "Coursera Exam QA (libro cerrado)",
+   "rows": [
+    {
+     "label": "Llama 3 8B Base",
+     "measured": null,
+     "reference": {
+      "key": "coursera/llama3_8b_base",
+      "value": 48.26,
+      "source": "Fig. 2.5, §2.5.3 (L1655)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "EntiGraph CPT, mayor punto de la rejilla (0,012 M tokens)",
+     "measured": {
+      "value": 0.0,
+      "unit": "%",
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 12
+     },
+     "reference": {
+      "key": "coursera/entigraph_cpt_32m",
+      "value": 53.87,
+      "source": "§2.5.3 (L1671–1672)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "Rephrase con MockLLM (0,00215 M tokens)",
+     "measured": {
+      "value": 0.0,
+      "unit": "%",
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 12
+     },
+     "reference": null
+    }
+   ],
+   "notes": [
+    "La referencia de EntiGraph CPT es la de 32M tokens (L1671–1672)."
+   ]
+  }
+ ],
+ "panels": [
+  {
+   "title": "Coursera Exam QA",
+   "xlabel": "Tokens sintéticos (millones)",
+   "ylabel": "Precisión en Coursera Exam QA (%)",
+   "series": [
+    {
+     "label": "EntiGraph CPT (≥ 5 % sin respuesta válida; la memoria no los dibuja)",
+     "x": [
+      0.002,
+      0.006,
+      0.012
+     ],
+     "y": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "reference": false,
+     "source": "",
+     "yerr": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ]
+    },
+    {
+     "label": "Rephrase con MockLLM",
+     "x": [
+      0.002155
+     ],
+     "y": [
+      0.0
+     ],
+     "reference": false,
+     "source": "",
+     "yerr": [
+      [
+       0.0,
+       0.0
+      ]
+     ]
+    },
+    {
+     "label": "Llama 3 8B Base (48,26 %)",
+     "x": [
+      0.002,
+      32.0
+     ],
+     "y": [
+      48.26,
+      48.26
+     ],
+     "reference": true,
+     "source": "Fig. 2.5, §2.5.3 (L1655)",
+     "yerr": null
+    },
+    {
+     "label": "EntiGraph CPT, 32M (53,87 %)",
+     "x": [
+      32.0
+     ],
+     "y": [
+      53.87
+     ],
+     "reference": true,
+     "source": "§2.5.3 (L1671–1672)",
+     "yerr": null
+    }
+   ],
+   "kind": "line",
+   "logx": true,
+   "logy": false,
+   "bins": 20,
+   "categories": null
+  }
+ ],
+ "notes": [
+  "Criterio de la memoria (L1644–1650): solo se dibujan los modelos con menos del 5 % de muestras sin respuesta válida; aquí cumplen 0 de 3 puntos de EntiGraph.",
+  "EntiGraph CPT: tasa de muestras sin respuesta válida 1 (3 modelos).",
+  "Rephrase con MockLLM: tasa de muestras sin respuesta válida 1.",
+  "Eje x: tamaño de la submuestra en tokens estimados (~4 caracteres por token, `csia.core.llm.estimate_tokens`), en millones.",
+  "Plan smoke: El corpus de prueba sustituye a las transcripciones (smoke no descarga nada); se ejercita la evaluación con varias respuestas correctas."
+ ],
+ "data": {
+  "entigraph": [
+   {
+    "tokens_m": 0.002,
+    "accuracy": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "parse_error_rate": 1.0,
+    "n": 12
+   },
+   {
+    "tokens_m": 0.006,
+    "accuracy": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "parse_error_rate": 1.0,
+    "n": 12
+   },
+   {
+    "tokens_m": 0.012,
+    "accuracy": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "parse_error_rate": 1.0,
+    "n": 12
+   }
+  ],
+  "rephrase": {
+   "Rephrase con MockLLM": {
+    "tokens_m": 0.002155,
+    "accuracy": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "parse_error_rate": 1.0,
+    "n": 12
+   }
+  }
+ }
+}

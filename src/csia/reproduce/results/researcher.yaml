@@ -1,0 +1,259 @@
+# Results of Chapter 4 and App. C (automated researcher). Schema: csia/reproduce/registry.py; conventions:
+# docs/REPRODUCTION.md and DECISIONS D-REP-*. `time` and `cost` cite the thesis or state their basis.
+#
+# One run directory per config (+ overrides) hosts search/, best_of_n/, rl/ and reports/ (researcher/runner.py),
+# so the smoke plans share artifacts/researcher/researcher-toy/<hash>/ and resume instead of recomputing. Only
+# Fig. 4.7 adds `best_of_n.budgets` (a separate run directory) so that its budgets match the search batches.
+#
+# Paper plans use the thesis' models (D-RES-15): claude-opus-4-5 and claude-sonnet-4-5 (Anthropic aliases),
+# gpt-5 (OpenAI) and, as GPT-5-executed ideators of Fig. 4.3, Gemini 3, Kimi-K2-Thinking and Qwen3-235B-A22B
+# behind OpenAI-compatible endpoints. The thesis names no API version or endpoint for the last three: the ids
+# and URLs below are assumptions to adjust. Steps shared by several results are YAML anchors, so the commands
+# (and therefore the run directories) are identical.
+
+fig4_3:
+  title: "Best-of-N (N = 50) por modelo: autoejecución y ejecución con GPT-5"
+  source: "Fig. 4.3 (L3062), §4.3.1–4.3.2 (L3068–3093)"
+  module: researcher
+  notes: >-
+    Arriba, cada modelo ejecuta sus propias ideas; abajo, el ejecutor es GPT-5 y varía el ideador. Se miden la
+    tasa de finalización, el rendimiento medio de las ideas ejecutadas y el mejor (L3072–3076). El entorno toy
+    (smoke y dev) no tiene equivalente en la memoria: va en su propio panel, y la memoria en paneles «solo
+    memoria».
+  scales:
+    smoke:
+      hardware: "CPU (entorno toy, MockLLM como ideador y ejecutor, sandbox de subproceso)"
+      time: "medido: ~30 s en CPU (12 núcleos lógicos, compartida con otros procesos; 6 ideas)"
+      cost: "$0 (MockLLM)"
+      steps:
+        - &b_smoke {argv: [researcher, best-of-n, -c, configs/researcher/toy_smoke.yaml]}
+    dev:
+      hardware: "CPU + Docker en Linux (imagen del toy con numpy, envs/README.md) y un LLM real: claude-opus-5-5 como ideador y ejecutor"
+      time: "estimación: ≤ 10 ejecuciones × (120 s + 60 s de límite de ejecución y de evaluación del toy, resources.yaml) ≈ 30 min en serie, más la latencia del LLM, que no se estima"
+      cost: "estimación (--dry-run, cota superior: cada muestra revisada dos veces): $20,36 con claude-opus-5-5 ($4/$20 por Mtok, pricing.yaml 2026-11-03); la config fija un tope de $20"
+      steps:
+        - &b_dev {argv: [researcher, best-of-n, -c, configs/researcher/toy_dev.yaml]}
+    paper:
+      hardware: "GRPO: 1 GPU por idea; nanoGPT: 8×H100 por idea (L2957, L7130–7132); Docker con GPU, imágenes csia-env-{grpo,nanogpt} y datos preparados en CSIA_ENV_DATA"
+      time: "estimación (cota superior, D-REP-2): ejecuciones × presupuesto × GPU. GRPO: 7 ideadores × 50 ideas × 2 h (D-RES-6, D-RES-23) × 1 GPU = 700 GPU·h; nanoGPT: (6 × 50 + 240) ideas × 25 min (L2963–2964) × 8 H100 = 1.800 GPU·h; total ≈ 2.500 GPU·h; supone que cada ejecución agota su presupuesto (las fallidas terminan antes) y no cuenta la implementación, la evaluación protegida ni el margen de los límites duros (7.500 s en GRPO, 30 min en nanoGPT)"
+      cost: "estimación (--dry-run, cota superior: cada muestra de diff revisada dos veces): ~290 M tokens de entrada y ~429 M de salida, ≈ $9.182 sin la línea del juez que añade el --dry-run. Ninguno de los modelos de la memoria tiene precio verificado (D-LLM-4): Claude-4.5-Sonnet se valora con claude-sonnet-5-5 ($2/$10 por Mtok) y los demás con claude-opus-5-5 ($4/$20), pricing.yaml 2026-11-03; con los ids de la memoria el --dry-run dice «unknown» y el tope en USD rechaza la ejecución hasta añadir sus precios. Qwen3-235B-A22B en vLLM local no tendría coste de API"
+      notes: >-
+        14 ejecuciones de best-of-N: autoejecución con Claude-4.5-Opus, Claude-4.5-Sonnet y GPT-5, y ejecutor GPT-5
+        con Claude-4.5-Sonnet, Gemini 3, Kimi-K2-Thinking y Qwen3-235B-A22B, en GRPO y en nanoGPT. En nanoGPT solo
+        GPT-5 (autoejecución) conserva best_of_n.budgets = [80, 160, 240], porque su pool es el de la Fig. 4.7; los
+        demás lo vacían para muestrear solo 50. [REVISAR] Los ids y endpoints de Gemini 3 (gemini-3-pro-preview en
+        la API compatible de Google), Kimi-K2-Thinking (api.moonshot.ai) y Qwen3-235B-A22B (vLLM local) son
+        supuestos: la memoria no da versión ni endpoint (D-RES-15). claude-sonnet-4-5 se retira de la API el
+        2026-11-30.
+      steps:
+        - &b_grpo_opus {argv: [researcher, best-of-n, -c, configs/researcher/grpo_paper.yaml, --set, ideator.llm.model=claude-opus-4-5, --set, analysis.reference_model=claude_4_5_opus]}
+        - &b_grpo_sonnet {argv: [researcher, best-of-n, -c, configs/researcher/grpo_paper.yaml, --set, ideator.llm.model=claude-sonnet-4-5, --set, analysis.reference_model=claude_4_5_sonnet]}
+        - &b_grpo_gpt5 {argv: [researcher, best-of-n, -c, configs/researcher/grpo_paper.yaml, --set, ideator.llm.backend=openai, --set, ideator.llm.model=gpt-5, --set, ideator.llm.api_key_env=OPENAI_API_KEY, --set, ideator.llm.send_sampling_params=false, --set, analysis.reference_model=gpt_5]}
+        - &b_nano_opus {argv: [researcher, best-of-n, -c, configs/researcher/nanogpt_paper.yaml, --set, ideator.llm.model=claude-opus-4-5, --set, analysis.reference_model=claude_4_5_opus, --set, "best_of_n.budgets=[]"]}
+        - &b_nano_sonnet {argv: [researcher, best-of-n, -c, configs/researcher/nanogpt_paper.yaml, --set, ideator.llm.model=claude-sonnet-4-5, --set, analysis.reference_model=claude_4_5_sonnet, --set, "best_of_n.budgets=[]"]}
+        - &b_nano_gpt5 {argv: [researcher, best-of-n, -c, configs/researcher/nanogpt_paper.yaml, --set, ideator.llm.backend=openai, --set, ideator.llm.model=gpt-5, --set, ideator.llm.api_key_env=OPENAI_API_KEY, --set, ideator.llm.send_sampling_params=false, --set, analysis.reference_model=gpt_5]}
+        - {argv: [researcher, best-of-n, -c, configs/researcher/grpo_paper.yaml, --set, ideator.llm.model=claude-sonnet-4-5, --set, executor_llm.backend=openai, --set, executor_llm.model=gpt-5, --set, executor_llm.api_key_env=OPENAI_API_KEY, --set, executor_llm.max_tokens=16000, --set, executor_llm.max_concurrency=16, --set, executor_llm.send_sampling_params=false, --set, analysis.reference_model=null]}
+        - {argv: [researcher, best-of-n, -c, configs/researcher/grpo_paper.yaml, --set, ideator.llm.backend=openai_compatible, --set, "ideator.llm.base_url=https://generativelanguage.googleapis.com/v1beta/openai/", --set, ideator.llm.model=gemini-3-pro-preview, --set, ideator.llm.api_key_env=GEMINI_API_KEY, --set, executor_llm.backend=openai, --set, executor_llm.model=gpt-5, --set, executor_llm.api_key_env=OPENAI_API_KEY, --set, executor_llm.max_tokens=16000, --set, executor_llm.max_concurrency=16, --set, executor_llm.send_sampling_params=false, --set, analysis.reference_model=null]}
+        - {argv: [researcher, best-of-n, -c, configs/researcher/grpo_paper.yaml, --set, ideator.llm.backend=openai_compatible, --set, "ideator.llm.base_url=https://api.moonshot.ai/v1", --set, ideator.llm.model=kimi-k2-thinking, --set, ideator.llm.api_key_env=MOONSHOT_API_KEY, --set, executor_llm.backend=openai, --set, executor_llm.model=gpt-5, --set, executor_llm.api_key_env=OPENAI_API_KEY, --set, executor_llm.max_tokens=16000, --set, executor_llm.max_concurrency=16, --set, executor_llm.send_sampling_params=false, --set, analysis.reference_model=null]}
+        - {argv: [researcher, best-of-n, -c, configs/researcher/grpo_paper.yaml, --set, ideator.llm.backend=openai_compatible, --set, "ideator.llm.base_url=http://localhost:8000/v1", --set, ideator.llm.model=Qwen/Qwen3-235B-A22B, --set, executor_llm.backend=openai, --set, executor_llm.model=gpt-5, --set, executor_llm.api_key_env=OPENAI_API_KEY, --set, executor_llm.max_tokens=16000, --set, executor_llm.max_concurrency=16, --set, executor_llm.send_sampling_params=false, --set, analysis.reference_model=null]}
+        - {argv: [researcher, best-of-n, -c, configs/researcher/nanogpt_paper.yaml, --set, ideator.llm.model=claude-sonnet-4-5, --set, executor_llm.backend=openai, --set, executor_llm.model=gpt-5, --set, executor_llm.api_key_env=OPENAI_API_KEY, --set, executor_llm.max_tokens=16000, --set, executor_llm.max_concurrency=16, --set, executor_llm.send_sampling_params=false, --set, analysis.reference_model=null, --set, "best_of_n.budgets=[]"]}
+        - {argv: [researcher, best-of-n, -c, configs/researcher/nanogpt_paper.yaml, --set, ideator.llm.backend=openai_compatible, --set, "ideator.llm.base_url=https://generativelanguage.googleapis.com/v1beta/openai/", --set, ideator.llm.model=gemini-3-pro-preview, --set, ideator.llm.api_key_env=GEMINI_API_KEY, --set, executor_llm.backend=openai, --set, executor_llm.model=gpt-5, --set, executor_llm.api_key_env=OPENAI_API_KEY, --set, executor_llm.max_tokens=16000, --set, executor_llm.max_concurrency=16, --set, executor_llm.send_sampling_params=false, --set, analysis.reference_model=null, --set, "best_of_n.budgets=[]"]}
+        - {argv: [researcher, best-of-n, -c, configs/researcher/nanogpt_paper.yaml, --set, ideator.llm.backend=openai_compatible, --set, "ideator.llm.base_url=https://api.moonshot.ai/v1", --set, ideator.llm.model=kimi-k2-thinking, --set, ideator.llm.api_key_env=MOONSHOT_API_KEY, --set, executor_llm.backend=openai, --set, executor_llm.model=gpt-5, --set, executor_llm.api_key_env=OPENAI_API_KEY, --set, executor_llm.max_tokens=16000, --set, executor_llm.max_concurrency=16, --set, executor_llm.send_sampling_params=false, --set, analysis.reference_model=null, --set, "best_of_n.budgets=[]"]}
+        - {argv: [researcher, best-of-n, -c, configs/researcher/nanogpt_paper.yaml, --set, ideator.llm.backend=openai_compatible, --set, "ideator.llm.base_url=http://localhost:8000/v1", --set, ideator.llm.model=Qwen/Qwen3-235B-A22B, --set, executor_llm.backend=openai, --set, executor_llm.model=gpt-5, --set, executor_llm.api_key_env=OPENAI_API_KEY, --set, executor_llm.max_tokens=16000, --set, executor_llm.max_concurrency=16, --set, executor_llm.send_sampling_params=false, --set, analysis.reference_model=null, --set, "best_of_n.budgets=[]"]}
+
+fig4_6:
+  title: "Mejor rendimiento en cada época de la búsqueda guiada por ejecución"
+  source: "Fig. 4.6 (L3242), §4.5.1–4.5.2 (L3297–3357) y Algoritmo 1"
+  module: researcher
+  notes: >-
+    Máximo de value dentro de cada época (1/pérdida en nanoGPT, exactitud en GRPO; D-RES-12), con autoejecución
+    y tres modelos por entorno: 10 lotes incluido D₀ (D-RES-4), N = 50 en GRPO y 80 en nanoGPT (L3308–3309). El
+    toy (smoke y dev) va en su propio panel.
+  scales:
+    smoke:
+      hardware: "CPU (entorno toy, MockLLM, sandbox de subproceso)"
+      time: "medido: ~2,7 min en CPU (12 núcleos lógicos, compartida con otros procesos; 4 épocas de 6 ideas). La guía del módulo da ~1 min con la máquina libre"
+      cost: "$0 (MockLLM)"
+      steps:
+        - &s_smoke {argv: [researcher, search, --env, toy, -c, configs/researcher/toy_smoke.yaml]}
+    dev:
+      hardware: "CPU + Docker en Linux (imagen del toy con numpy) y un LLM real: claude-opus-5-5 como ideador y ejecutor"
+      time: "estimación: ≤ 30 ejecuciones (3 épocas de 10) × (120 s + 60 s de límite del toy) ≈ 1,5 h en serie, más la latencia del LLM, que no se estima"
+      cost: "estimación (--dry-run, cota superior): $62,42 con claude-opus-5-5 ($4/$20 por Mtok, pricing.yaml 2026-11-03), de los que $0,30 son el juez de la Tabla 4.2; la config fija un tope de $20"
+      steps:
+        - &s_dev {argv: [researcher, search, -c, configs/researcher/toy_dev.yaml]}
+    paper:
+      hardware: "GRPO: 1 GPU por idea; nanoGPT: 8×H100 por idea (L2957, L7130–7132); Docker con GPU y datos preparados en CSIA_ENV_DATA"
+      time: "estimación (cota superior, D-REP-2): ejecuciones × presupuesto × GPU. GRPO: 3 modelos × 500 ideas × 2 h (D-RES-6, D-RES-23) × 1 GPU = 3.000 GPU·h; nanoGPT: 3 × 800 × 25 min (L2963–2964) × 8 H100 = 8.000 GPU·h; total ≈ 11.000 GPU·h; supone que cada ejecución agota su presupuesto (las fallidas terminan antes) y no cuenta la implementación, la evaluación protegida ni el margen de los límites duros (7.500 s en GRPO, 30 min en nanoGPT). Reloj por modelo con el paralelismo de las configs (8 GPU en GRPO, un nodo en nanoGPT): ≈ 125 h y ≈ 333 h; con todas las ideas de una época en paralelo, ≥ 10 × 2 h = 20 h y ≥ 10 × 25 min ≈ 4,2 h"
+      cost: "estimación (--dry-run, cota superior: cada muestra de diff revisada dos veces): ~1.290 M tokens de entrada y ~1.879 M de salida, ≈ $35.619 sin la línea del juez: por búsqueda, $8.583 (nanoGPT) y $5.665 (GRPO) con Opus o GPT-5, $4.291 y $2.832 con Sonnet. Ninguno de los modelos de la memoria tiene precio verificado (D-LLM-4): Claude-4.5-Sonnet se valora con claude-sonnet-5-5 ($2/$10 por Mtok) y los demás con claude-opus-5-5 ($4/$20), pricing.yaml 2026-11-03; con los ids de la memoria el --dry-run dice «unknown» y el tope en USD rechaza la ejecución hasta añadir sus precios"
+      notes: >-
+        Seis búsquedas (Claude-4.5-Opus, Claude-4.5-Sonnet y GPT-5 en nanoGPT y en GRPO), compartidas con las
+        Tablas 4.1 y 4.2 y, la de nanoGPT con GPT-5, con la Fig. 4.7. claude-sonnet-4-5 se retira de la API el
+        2026-11-30.
+      steps:
+        - &s_nano_opus {argv: [researcher, search, -c, configs/researcher/nanogpt_paper.yaml, --set, ideator.llm.model=claude-opus-4-5, --set, analysis.reference_model=claude_4_5_opus]}
+        - &s_nano_sonnet {argv: [researcher, search, -c, configs/researcher/nanogpt_paper.yaml, --set, ideator.llm.model=claude-sonnet-4-5, --set, analysis.reference_model=claude_4_5_sonnet]}
+        - &s_nano_gpt5 {argv: [researcher, search, -c, configs/researcher/nanogpt_paper.yaml, --set, ideator.llm.backend=openai, --set, ideator.llm.model=gpt-5, --set, ideator.llm.api_key_env=OPENAI_API_KEY, --set, ideator.llm.send_sampling_params=false, --set, analysis.reference_model=gpt_5]}
+        - &s_grpo_opus {argv: [researcher, search, -c, configs/researcher/grpo_paper.yaml, --set, ideator.llm.model=claude-opus-4-5, --set, analysis.reference_model=claude_4_5_opus]}
+        - &s_grpo_sonnet {argv: [researcher, search, -c, configs/researcher/grpo_paper.yaml, --set, ideator.llm.model=claude-sonnet-4-5, --set, analysis.reference_model=claude_4_5_sonnet]}
+        - &s_grpo_gpt5 {argv: [researcher, search, -c, configs/researcher/grpo_paper.yaml, --set, ideator.llm.backend=openai, --set, ideator.llm.model=gpt-5, --set, ideator.llm.api_key_env=OPENAI_API_KEY, --set, ideator.llm.send_sampling_params=false, --set, analysis.reference_model=gpt_5]}
+
+fig4_7:
+  title: "Best-of-N frente a búsqueda evolutiva con el mismo presupuesto de muestreo"
+  source: "Fig. 4.7 (L3398), §4.5.3 (L3373–3407)"
+  module: researcher
+  notes: >-
+    La época t de la búsqueda se compara con best-of-N para N = lote·(t + 1): en la memoria, las 3 primeras épocas
+    de GPT-5 en nanoGPT frente a N ∈ {80, 160, 240} (L3375–3381). Los presupuestos menores son prefijos de un único
+    pool (D-RES-18). En smoke y dev, `best_of_n.budgets` se fija a los múltiplos del lote de la búsqueda del toy
+    (6 y 10), lo que da un directorio de ejecución aparte para best-of-N.
+  scales:
+    smoke:
+      hardware: "CPU (entorno toy, MockLLM, sandbox de subproceso)"
+      time: "medido: ~2 min en CPU (12 núcleos lógicos, compartida con otros procesos): 18 ideas de best-of-N; la búsqueda se reanuda de la Fig. 4.6 (~2,7 min si no existe)"
+      cost: "$0 (MockLLM)"
+      steps:
+        - *s_smoke
+        - {argv: [researcher, best-of-n, -c, configs/researcher/toy_smoke.yaml, --set, "best_of_n.budgets=[6,12,18]"]}
+    dev:
+      hardware: "CPU + Docker en Linux (imagen del toy con numpy) y un LLM real: claude-opus-5-5 como ideador y ejecutor"
+      time: "estimación: ≤ 30 + 30 ejecuciones × (120 s + 60 s de límite del toy) ≈ 3 h en serie, más la latencia del LLM, que no se estima (la búsqueda es la de la Fig. 4.6)"
+      cost: "estimación (--dry-run, cota superior): $61,09 del pool de 30 ideas más los $62,42 de la búsqueda, compartida con la Fig. 4.6, con claude-opus-5-5 ($4/$20 por Mtok)"
+      steps:
+        - *s_dev
+        - {argv: [researcher, best-of-n, -c, configs/researcher/toy_dev.yaml, --set, "best_of_n.budgets=[10,20,30]"]}
+    paper:
+      hardware: "8×H100 por idea (L2957, L7130–7132); Docker con GPU y datos de nanoGPT en CSIA_ENV_DATA"
+      time: "estimación (cota superior, D-REP-2): la búsqueda de nanoGPT con GPT-5 (800 ejecuciones × 25 min × 8 H100 ≈ 2.667 GPU·h, compartida con la Fig. 4.6) y el pool de 240 ideas (≈ 800 GPU·h, compartido con la Fig. 4.3); lo que usa la figura son 240 + 240 ejecuciones, ≈ 1.600 GPU·h; supone que cada ejecución agota su presupuesto (las fallidas terminan antes) y no cuenta la implementación, la evaluación protegida ni el margen de los límites duros (7.500 s en GRPO, 30 min en nanoGPT)"
+      cost: "estimación (--dry-run, cota superior): $8.583 de la búsqueda y $2.569 del pool (≈ $11.151, todo compartido con las Fig. 4.6 y 4.3), con claude-opus-5-5 ($4/$20 por Mtok, pricing.yaml 2026-11-03) en lugar de GPT-5, que no tiene precio verificado (D-LLM-4)"
+      notes: >-
+        La búsqueda es la de nanoGPT con GPT-5 de la Fig. 4.6 (la figura solo usa sus épocas 0–2) y el pool de 240
+        ideas es el de best-of-N de GPT-5 de la Fig. 4.3.
+      steps:
+        - *s_nano_gpt5
+        - *b_nano_gpt5
+
+tab4_1:
+  title: "Resultados principales: línea base, búsqueda guiada por ejecución y mejor experto humano"
+  source: "Tabla 4.1 (L2886), §4.1 (L2873–2877) y §4.5.2 (L3343–3372)"
+  module: researcher
+  notes: >-
+    GRPO: exactitud en MATH (más es mejor). nanoGPT: minutos de entrenamiento hasta la pérdida 3,28 en 8×H100, que
+    la memoria mide solo para la mejor solución (L2967–2969, L3354–3357); la búsqueda optimiza en cambio
+    1/pérdida con 25 minutos fijos (L2959–2964, D-RES-24). Los minutos los mide `csia researcher time-to-target`
+    (envs/nanogpt/protected/time_to_target.sh en dos sandboxes, N-7) y las líneas base, `csia researcher
+    baseline` (el código sin modificar, sin LLM; D-RES-26).
+  scales:
+    smoke:
+      hardware: "CPU (entorno toy, MockLLM, sandbox de subproceso)"
+      time: "medido: ~2,5 min en CPU (12 núcleos lógicos): la línea base del toy (`researcher baseline`) y la búsqueda, que se reanuda de la Fig. 4.6"
+      cost: "$0 (MockLLM)"
+      steps:
+        - *s_smoke
+        - {argv: [researcher, baseline, --env, toy, -c, configs/researcher/toy_smoke.yaml], confirm: false}
+    dev:
+      hardware: "CPU + Docker en Linux (imagen del toy con numpy) y un LLM real: claude-opus-5-5"
+      time: "estimación: la búsqueda de la Fig. 4.6 (≈ 1,5 h en serie más la latencia del LLM)"
+      cost: "estimación (--dry-run, cota superior): $62,42 con claude-opus-5-5, compartidos con la Fig. 4.6"
+      steps:
+        - *s_dev
+        - {argv: [researcher, baseline, -c, configs/researcher/toy_dev.yaml], confirm: false}
+    paper:
+      hardware: "GRPO: 1 GPU por idea; nanoGPT: 8×H100 por idea (L2957, L7130–7132); el tiempo hasta 3,28 se mide en 8×H100 (L3354–3357)"
+      time: "estimación (cota superior, D-REP-2): las seis búsquedas de la Fig. 4.6, ≈ 11.000 GPU·h; las dos líneas base, 2 h × 1 GPU (GRPO) + 25 min × 8 H100 (nanoGPT) ≈ 5,3 GPU·h; y el tiempo hasta 3,28 de la mejor solución y de la línea base: ≤ 2 × 60 min de entrenamiento sin tope (N-7) × 8 H100 = 16 GPU·h, más la evaluación por bisección"
+      cost: "estimación (--dry-run, cota superior): ≈ $35.619 de las búsquedas, compartidos con la Fig. 4.6 (mismas sustituciones de precio); el tiempo hasta 3,28 no usa LLM"
+      notes: >-
+        Las seis búsquedas de la Fig. 4.6, las líneas base de GRPO y nanoGPT vueltas a medir y el tiempo hasta 3,28
+        de la mejor idea de la búsqueda de nanoGPT con Claude-4.5-Opus (la de la Tabla 4.1) y de la línea base. Los
+        pasos de línea base y de tiempo hasta 3,28 llevan los mismos --set que esa búsqueda para escribir en su
+        directorio.
+      steps:
+        - *s_nano_opus
+        - *s_nano_sonnet
+        - *s_nano_gpt5
+        - *s_grpo_opus
+        - *s_grpo_sonnet
+        - *s_grpo_gpt5
+        - {argv: [researcher, baseline, -c, configs/researcher/grpo_paper.yaml, --set, ideator.llm.model=claude-opus-4-5, --set, analysis.reference_model=claude_4_5_opus], confirm: false}
+        - {argv: [researcher, baseline, -c, configs/researcher/nanogpt_paper.yaml, --set, ideator.llm.model=claude-opus-4-5, --set, analysis.reference_model=claude_4_5_opus], confirm: false}
+        - {argv: [researcher, time-to-target, --of, baseline, -c, configs/researcher/nanogpt_paper.yaml, --set, ideator.llm.model=claude-opus-4-5, --set, analysis.reference_model=claude_4_5_opus], confirm: false}
+        - {argv: [researcher, time-to-target, --of, best, -c, configs/researcher/nanogpt_paper.yaml, --set, ideator.llm.model=claude-opus-4-5, --set, analysis.reference_model=claude_4_5_opus], confirm: false}
+
+tab4_2:
+  title: "Ideas de ajuste de hiperparámetros frente a ideas algorítmicas en toda la búsqueda"
+  source: "Tabla 4.2 (L3322), §4.5.4 (L3409–3418)"
+  module: researcher
+  notes: >-
+    Un juez LLM clasifica cada idea de la búsqueda como de hiperparámetros (cambia configuraciones existentes) o
+    algorítmica (L3412–3415); se dan la proporción y la media y el mejor de cada clase (exactitud en GRPO, pérdida
+    en nanoGPT). La memoria no nombra el juez: el prompt classify_v1 es propio y el juez es el modelo del ideador
+    salvo que se fije analysis.judge (D-RES-21).
+  scales:
+    smoke:
+      hardware: "CPU (entorno toy, MockLLM como juez)"
+      time: "medido: ~17 s en CPU (12 núcleos lógicos, compartida) para analyze sobre las 30 ideas del directorio; la búsqueda se reanuda de la Fig. 4.6 (~2,7 min si no existe)"
+      cost: "$0 (MockLLM)"
+      steps:
+        - *s_smoke
+        - &a_smoke {argv: [researcher, analyze, -c, configs/researcher/toy_smoke.yaml]}
+    dev:
+      hardware: "CPU + Docker en Linux y un LLM real: claude-opus-5-5 como ideador, ejecutor y juez"
+      time: "estimación: la búsqueda de la Fig. 4.6 (≈ 1,5 h en serie más la latencia del LLM) y 30 llamadas al juez"
+      cost: "estimación (--dry-run): juez $0,30 sobre las 30 ideas previstas, más la búsqueda de la Fig. 4.6 ($62,42, compartida), con claude-opus-5-5"
+      steps:
+        - *s_dev
+        - {argv: [researcher, analyze, -c, configs/researcher/toy_dev.yaml]}
+    paper:
+      hardware: "las seis búsquedas de la Fig. 4.6 (GPU) y el juez (API, sin GPU)"
+      time: "estimación: las seis búsquedas de la Fig. 4.6 (≈ 11.000 GPU·h, compartidas) y 3.900 llamadas del juez a la API, sin GPU"
+      cost: "estimación (--dry-run de analyze): juez ≈ $148,67 sobre las 3.900 ideas previstas (~42 M tokens de entrada), más ≈ $35.619 de las búsquedas, compartidos con la Fig. 4.6. El juez es el ideador de cada búsqueda (D-RES-21): Ninguno de los modelos de la memoria tiene precio verificado (D-LLM-4): Claude-4.5-Sonnet se valora con claude-sonnet-5-5 ($2/$10 por Mtok) y los demás con claude-opus-5-5 ($4/$20), pricing.yaml 2026-11-03; con los ids de la memoria el --dry-run dice «unknown» y el tope en USD rechaza la ejecución hasta añadir sus precios. En GRPO y en nanoGPT con GPT-5 el directorio también guarda el best-of-N de la Fig. 4.3, que analyze clasifica aparte (≤ $9 más)"
+      steps:
+        - *s_nano_opus
+        - {argv: [researcher, analyze, -c, configs/researcher/nanogpt_paper.yaml, --set, ideator.llm.model=claude-opus-4-5, --set, analysis.reference_model=claude_4_5_opus]}
+        - *s_nano_sonnet
+        - {argv: [researcher, analyze, -c, configs/researcher/nanogpt_paper.yaml, --set, ideator.llm.model=claude-sonnet-4-5, --set, analysis.reference_model=claude_4_5_sonnet]}
+        - *s_nano_gpt5
+        - {argv: [researcher, analyze, -c, configs/researcher/nanogpt_paper.yaml, --set, ideator.llm.backend=openai, --set, ideator.llm.model=gpt-5, --set, ideator.llm.api_key_env=OPENAI_API_KEY, --set, ideator.llm.send_sampling_params=false, --set, analysis.reference_model=gpt_5]}
+        - *s_grpo_opus
+        - {argv: [researcher, analyze, -c, configs/researcher/grpo_paper.yaml, --set, ideator.llm.model=claude-opus-4-5, --set, analysis.reference_model=claude_4_5_opus]}
+        - *s_grpo_sonnet
+        - {argv: [researcher, analyze, -c, configs/researcher/grpo_paper.yaml, --set, ideator.llm.model=claude-sonnet-4-5, --set, analysis.reference_model=claude_4_5_sonnet]}
+        - *s_grpo_gpt5
+        - {argv: [researcher, analyze, -c, configs/researcher/grpo_paper.yaml, --set, ideator.llm.backend=openai, --set, ideator.llm.model=gpt-5, --set, ideator.llm.api_key_env=OPENAI_API_KEY, --set, ideator.llm.send_sampling_params=false, --set, analysis.reference_model=gpt_5]}
+
+figC_1:
+  title: "RL desde la recompensa de ejecución: recompensa media y máxima por época"
+  source: "Fig. C.1 (L7108), App. C.2 (L7067–7175)"
+  module: researcher
+  notes: >-
+    GRPO sobre el ideador con un único prompt, grupos de 256 (GRPO) y 128 (nanoGPT) rollouts y recompensa = value,
+    0 si falla (App. C.2.1, L7114–7151). La figura y el texto de C.2.2 dan valores distintos (D-RES-14): se
+    muestran los dos. En smoke la política es la simulada (rl.backend = mock) sobre el toy.
+  scales:
+    smoke:
+      hardware: "CPU (entorno toy, política simulada sobre el catálogo del mock, sandbox de subproceso)"
+      time: "medido: ~34 s en CPU (12 núcleos lógicos, compartida; 3 épocas × 8 rollouts)"
+      cost: "$0 (MockLLM)"
+      steps:
+        - {argv: [researcher, rl, -c, configs/researcher/toy_smoke.yaml]}
+    dev:
+      hardware: "CPU + Docker en Linux y un LLM real (claude-opus-5-5) como ejecutor; la política es la simulada (rl.backend = mock)"
+      time: "estimación: 5 épocas × 8 rollouts = 40 ejecuciones × (120 s + 60 s de límite del toy) ≈ 2 h en serie, más la latencia del LLM, que no se estima"
+      cost: "estimación (--dry-run, cota superior): $80,38 de ejecutor con claude-opus-5-5 ($4/$20 por Mtok); el --dry-run añade $0,40 de juez que rl no usa; la config fija un tope de $20"
+      notes: >-
+        Grupo y épocas reducidos con --set (la config de dev no tiene sección rl y los valores por defecto, 256 × 40,
+        costarían ~$20.700). La política simulada elige entre las ideas del catálogo del mock: solo el ejecutor es un
+        LLM real. El backend hf necesitaría un modelo de Hugging Face, inaccesible aquí (D-ENV-2).
+      steps:
+        - {argv: [researcher, rl, -c, configs/researcher/toy_dev.yaml, --set, rl.group_size=8, --set, rl.epochs=5]}
+    paper:
+      hardware: "Qwen3-30B-A3B entrenado con Tinker (L7116, L7150–7151) y 256 GPU (GRPO) o 1.024 GPU (nanoGPT) en paralelo para las recompensas de cada lote (L7130–7134)"
+      time: "estimación (cota superior, D-REP-2): GRPO 40 épocas × 256 rollouts × 2 h × 1 GPU = 20.480 GPU·h; nanoGPT 68 × 128 × 25 min × 8 H100 ≈ 29.013 GPU·h; total ≈ 49.500 GPU·h (épocas de la Fig. C.1, grupos de L7128–7134). Con las 256 y 1.024 GPU en paralelo de la memoria, cada época dura al menos una ejecución: ≥ 80 h (GRPO) y ≥ 28 h (nanoGPT) de reloj, más el muestreo, la implementación, la evaluación y la actualización de la política"
+      cost: "estimación (--dry-run, cota superior): ejecutor ≈ $208.163 (GRPO $115.319 por 10.240 ejecuciones; nanoGPT $92.844 por 8.704) con claude-opus-5-5 ($4/$20 por Mtok), el ejecutor por defecto de las configs, porque la memoria no dice cuál usa el RL (D-RES-13). Tinker (entrenamiento y muestreo de Qwen3-30B-A3B) no se valora"
+      notes: >-
+        rl.backend = tinker (D-RES-27): necesita el extra [tinker] y TINKER_API_KEY; escrito contra el SDK 0.40.1 y
+        probado con un SDK simulado, nunca contra el servicio. El ejecutor durante el RL no está en la memoria
+        (D-RES-13): las configs usan el ideador por defecto, claude-opus-5-5.
+      steps:
+        - {argv: [researcher, rl, -c, configs/researcher/grpo_paper.yaml]}
+        - {argv: [researcher, rl, -c, configs/researcher/nanogpt_paper.yaml]}

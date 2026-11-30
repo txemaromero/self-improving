@@ -1,0 +1,404 @@
+{
+ "id": "tab3_3",
+ "scale": "smoke",
+ "ok": true,
+ "source": "Tabla 3.3 (L2564), §3.5.2",
+ "commands": [
+  "csia sbp run -c configs/sbp/scale200b_smoke.yaml"
+ ],
+ "steps_seconds": null,
+ "date": "2026-11-27 04:28 UTC",
+ "git_commit": "7e85b7031ad7+dirty",
+ "platform": "Windows-10-10.0.26200-SP0",
+ "python": "3.11.16",
+ "cpu": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel (12 logical cores)",
+ "gpu": "none",
+ "packages": "torch 2.14.0, transformers 5.22.2, numpy 2.3.5",
+ "tables": [
+  {
+   "title": "Tabla 3.3: calidad de los documentos sintetizados (todas las métricas, menor es mejor)",
+   "rows": [
+    {
+     "label": "escala 200B / Repetition ↓",
+     "measured": {
+      "value": 0.0,
+      "unit": "%",
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 40
+     },
+     "reference": {
+      "key": "table3_3/200b/repetition",
+      "value": 4.3,
+      "source": "Table 3.3 (L2564-2572; rendered PDF p.46, idx 62), 200B-scale",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "escala 200B / Duplicate@1M ↓",
+     "measured": {
+      "value": 0.18034265103697023,
+      "unit": "%",
+      "ci": null,
+      "n": 1109
+     },
+     "reference": {
+      "key": "table3_3/200b/duplicate_1m",
+      "value": 0.8,
+      "source": "Table 3.3 (L2564-2572; rendered PDF p.46, idx 62), 200B-scale",
+      "unit": "%",
+      "note": "defined as 'fraction of unique documents' but lower-is-better (DECISIONS D-SBP-6)"
+     }
+    },
+    {
+     "label": "escala 200B / Non-factual ↓",
+     "measured": {
+      "value": 0.0,
+      "unit": "%",
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 40
+     },
+     "reference": {
+      "key": "table3_3/200b/non_factual",
+      "value": 15.1,
+      "source": "Table 3.3 (L2564-2572; rendered PDF p.46, idx 62), 200B-scale",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "escala 200B / Pair-irrelevance ↓",
+     "measured": {
+      "value": 2.5,
+      "unit": "%",
+      "ci": [
+       0.0,
+       7.5
+      ],
+      "n": 40
+     },
+     "reference": {
+      "key": "table3_3/200b/pair_irrelevance",
+      "value": 25.6,
+      "source": "Table 3.3 (L2564-2572; rendered PDF p.46, idx 62), 200B-scale",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "escala 200B / Pair-copying ↓",
+     "measured": {
+      "value": 0.0,
+      "unit": "%",
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 40
+     },
+     "reference": {
+      "key": "table3_3/200b/pair_copying",
+      "value": 0.1,
+      "source": "Table 3.3 (L2564-2572; rendered PDF p.46, idx 62), 200B-scale",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "escala 1T (3B) / Repetition ↓",
+     "measured": null,
+     "reference": {
+      "key": "table3_3/1t_3b/repetition",
+      "value": 3.9,
+      "source": "Table 3.3 (L2564-2572; rendered PDF p.46, idx 62), 1T-scale (3B)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "escala 1T (3B) / Duplicate@1M ↓",
+     "measured": null,
+     "reference": {
+      "key": "table3_3/1t_3b/duplicate_1m",
+      "value": 0.8,
+      "source": "Table 3.3 (L2564-2572; rendered PDF p.46, idx 62), 1T-scale (3B)",
+      "unit": "%",
+      "note": "defined as 'fraction of unique documents' but lower-is-better (DECISIONS D-SBP-6)"
+     }
+    },
+    {
+     "label": "escala 1T (3B) / Non-factual ↓",
+     "measured": null,
+     "reference": {
+      "key": "table3_3/1t_3b/non_factual",
+      "value": 8.7,
+      "source": "Table 3.3 (L2564-2572; rendered PDF p.46, idx 62), 1T-scale (3B)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "escala 1T (3B) / Pair-irrelevance ↓",
+     "measured": null,
+     "reference": {
+      "key": "table3_3/1t_3b/pair_irrelevance",
+      "value": 7.8,
+      "source": "Table 3.3 (L2564-2572; rendered PDF p.46, idx 62), 1T-scale (3B)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "escala 1T (3B) / Pair-copying ↓",
+     "measured": null,
+     "reference": {
+      "key": "table3_3/1t_3b/pair_copying",
+      "value": 0.9,
+      "source": "Table 3.3 (L2564-2572; rendered PDF p.46, idx 62), 1T-scale (3B)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "escala 1T (6B) / Repetition ↓",
+     "measured": null,
+     "reference": {
+      "key": "table3_3/1t_6b/repetition",
+      "value": 2.6,
+      "source": "Table 3.3 (L2564-2572; rendered PDF p.46, idx 62), 1T-scale (6B)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "escala 1T (6B) / Duplicate@1M ↓",
+     "measured": null,
+     "reference": {
+      "key": "table3_3/1t_6b/duplicate_1m",
+      "value": 0.3,
+      "source": "Table 3.3 (L2564-2572; rendered PDF p.46, idx 62), 1T-scale (6B)",
+      "unit": "%",
+      "note": "defined as 'fraction of unique documents' but lower-is-better (DECISIONS D-SBP-6)"
+     }
+    },
+    {
+     "label": "escala 1T (6B) / Non-factual ↓",
+     "measured": null,
+     "reference": {
+      "key": "table3_3/1t_6b/non_factual",
+      "value": 6.5,
+      "source": "Table 3.3 (L2564-2572; rendered PDF p.46, idx 62), 1T-scale (6B)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "escala 1T (6B) / Pair-irrelevance ↓",
+     "measured": null,
+     "reference": {
+      "key": "table3_3/1t_6b/pair_irrelevance",
+      "value": 6.0,
+      "source": "Table 3.3 (L2564-2572; rendered PDF p.46, idx 62), 1T-scale (6B)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "escala 1T (6B) / Pair-copying ↓",
+     "measured": null,
+     "reference": {
+      "key": "table3_3/1t_6b/pair_copying",
+      "value": 0.3,
+      "source": "Table 3.3 (L2564-2572; rendered PDF p.46, idx 62), 1T-scale (6B)",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "datos reales / Repetition ↓",
+     "measured": {
+      "value": 0.0,
+      "unit": "%",
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 40
+     },
+     "reference": {
+      "key": "table3_3/real/repetition",
+      "value": 1.8,
+      "source": "Table 3.3 (L2564-2572; rendered PDF p.46, idx 62), Real data",
+      "unit": "%",
+      "note": ""
+     }
+    },
+    {
+     "label": "datos reales / Duplicate@1M ↓",
+     "measured": {
+      "value": 0.0,
+      "unit": "%",
+      "ci": null,
+      "n": 81
+     },
+     "reference": {
+      "key": "table3_3/real/duplicate_1m",
+      "value": 0.7,
+      "source": "Table 3.3 (L2564-2572; rendered PDF p.46, idx 62), Real data",
+      "unit": "%",
+      "note": "defined as 'fraction of unique documents' but lower-is-better (DECISIONS D-SBP-6)"
+     }
+    },
+    {
+     "label": "datos reales / Non-factual ↓",
+     "measured": {
+      "value": 0.0,
+      "unit": "%",
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n": 40
+     },
+     "reference": {
+      "key": "table3_3/real/non_factual",
+      "value": 1.8,
+      "source": "Table 3.3 (L2564-2572; rendered PDF p.46, idx 62), Real data",
+      "unit": "%",
+      "note": ""
+     }
+    }
+   ],
+   "notes": []
+  }
+ ],
+ "panels": [],
+ "notes": [
+  "Repetition, Pair-irrelevance y Pair-copying usan prompts de juez diseñados (la memoria no los publica, D-SBP-3); Non-factual usa el prompt literal de B.2.2. Intervalos: bootstrap al 95 % sobre los ítems.",
+  "Duplicate@1M = fracción de documentos con un casi-duplicado de Jaccard ≥ 0,6 por MinHash (D-SBP-6); la memoria lo define como «fraction of unique documents» pero lo trata como menor-es-mejor.",
+  "Datos reales: muestra de D_pretrain de sbp-200b; Pair-irrelevance y Pair-copying son «n.a.» para datos reales en la memoria.",
+  "Smoke: jueces MockLLM (reglas sobre solapamiento de palabras); los valores no miden calidad."
+ ],
+ "data": {
+  "synthetic": {
+   "200b": {
+    "source": "synthetic",
+    "repetition": {
+     "name": "repetition",
+     "rate": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "ci_level": 0.95,
+     "n": 40,
+     "n_positive": 0,
+     "n_unparsed": 0
+    },
+    "duplicate_1m": {
+     "n_docs": 1109,
+     "n_with_duplicate": 2,
+     "duplicate_fraction": 0.0018034265103697023,
+     "unique_fraction": 0.9981965734896303,
+     "n_clusters": 1108,
+     "dedup_removed_fraction": 0.0009017132551848439,
+     "threshold": 0.6,
+     "num_perm": 128,
+     "shingle_size": 5
+    },
+    "non_factual": {
+     "name": "non_factual",
+     "rate": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "ci_level": 0.95,
+     "n": 40,
+     "n_positive": 0,
+     "n_unparsed": 0
+    },
+    "factuality_bins": {
+     "undefined": 0.25,
+     "factual": 0.75,
+     "non_factual": 0.0
+    },
+    "pair_irrelevance": {
+     "name": "pair_irrelevance",
+     "rate": 0.025,
+     "ci": [
+      0.0,
+      0.075
+     ],
+     "ci_level": 0.95,
+     "n": 40,
+     "n_positive": 1,
+     "n_unparsed": 0
+    },
+    "pair_copying": {
+     "name": "pair_copying",
+     "rate": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "ci_level": 0.95,
+     "n": 40,
+     "n_positive": 0,
+     "n_unparsed": 0
+    }
+   }
+  },
+  "real": {
+   "source": "real",
+   "repetition": {
+    "name": "repetition",
+    "rate": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "ci_level": 0.95,
+    "n": 40,
+    "n_positive": 0,
+    "n_unparsed": 0
+   },
+   "duplicate_1m": {
+    "n_docs": 81,
+    "n_with_duplicate": 0,
+    "duplicate_fraction": 0.0,
+    "unique_fraction": 1.0,
+    "n_clusters": 81,
+    "dedup_removed_fraction": 0.0,
+    "threshold": 0.6,
+    "num_perm": 128,
+    "shingle_size": 5
+   },
+   "non_factual": {
+    "name": "non_factual",
+    "rate": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "ci_level": 0.95,
+    "n": 40,
+    "n_positive": 0,
+    "n_unparsed": 0
+   },
+   "factuality_bins": {
+    "undefined": 1.0,
+    "factual": 0.0,
+    "non_factual": 0.0
+   },
+   "pair_irrelevance": null,
+   "pair_copying": null
+  }
+ }
+}

@@ -1,0 +1,28 @@
+# Execution-guided search on the GRPO (post-training) environment with the thesis' settings (§4.5, App. C):
+# N = 50 ideas per epoch, 10 batches including D_0 (= 500 ideas, Table 4.2; D-RES-4), a1 = 50 % exploitation,
+# self-execution, 10 diffs per idea with ≤ 2 self-revisions, one GPU per idea (App. C.2.1), Docker sandbox.
+# Needs the prepared data (CSIA_ENV_DATA, envs/README.md), the csia-env-grpo image and GPUs. Never run here.
+defaults: [../core/env.yaml, ../core/llm_anthropic.yaml]
+run: {name: researcher-grpo, scale: paper, seed: 0}
+env: grpo
+ideator:
+  # the thesis searches with Claude-4.5-Opus, Claude-4.5-Sonnet and GPT-5 (D-RES-15); the model is configuration
+  llm: {backend: anthropic, model: claude-opus-5-5, api_key_env: ANTHROPIC_API_KEY, max_tokens: 16000, max_concurrency: 16}
+  ideas_per_call: 10
+executor:
+  implementer: {n_samples: 10, max_revisions: 2}      # L3005–3008
+  scheduler: {runner: inprocess, max_parallel: 8}     # one GPU per run; raise with the available GPUs
+  sandbox: {kind: docker, gpus: "device=0"}
+search:
+  batch_size: 50                                      # L3308
+  num_batches: 10                                     # epochs 0–9 (D-RES-4)
+  schedule: {kind: stepped, a1: 50, a_max: 80}        # L3306; form D-RES-5
+best_of_n: {n: 50}                                    # §4.3
+rl:                                                   # App. C.2
+  backend: tinker                                     # not implemented (D-RES-19): plug a PolicyTrainer
+  model: Qwen/Qwen3-30B-A3B
+  group_size: 256                                     # L7128–7134
+  max_output_tokens: 8192
+  epochs: 40                                          # Fig. C.1
+analysis: {classify: true, reference_model: claude_4_5_opus}
+cost: {budget_usd: 3000.0, confirm_threshold_usd: 5.0}

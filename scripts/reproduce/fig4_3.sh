@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# Fig. 4.3: Best-of-N (N = 50) por modelo: autoejecución y ejecución con GPT-5
+# Fuente: Fig. 4.3 (L3062), §4.3.1–4.3.2 (L3068–3093).
+#
+# Escala paper: GRPO: 1 GPU por idea; nanoGPT: 8×H100 por idea (L2957, L7130–7132); Docker con GPU, imágenes csia-env-{grpo,nanogpt} y datos preparados en CSIA_ENV_DATA
+#   tiempo: estimación (cota superior, D-REP-2): ejecuciones × presupuesto × GPU. GRPO: 7 ideadores × 50 ideas × 2 h (D-RES-6, D-RES-23) × 1 GPU = 700 GPU·h; nanoGPT: (6 × 50 + 240) ideas × 25 min (L2963–2964) × 8 H100 = 1.800 GPU·h; total ≈ 2.500 GPU·h; supone que cada ejecución agota su presupuesto (las fallidas terminan antes) y no cuenta la implementación, la evaluación protegida ni el margen de los límites duros (7.500 s en GRPO, 30 min en nanoGPT)
+#   coste:  estimación (--dry-run, cota superior: cada muestra de diff revisada dos veces): ~290 M tokens de entrada y ~429 M de salida, ≈ $9.182 sin la línea del juez que añade el --dry-run. Ninguno de los modelos de la memoria tiene precio verificado (D-LLM-4): Claude-4.5-Sonnet se valora con claude-sonnet-5-5 ($2/$10 por Mtok) y los demás con claude-opus-5-5 ($4/$20), pricing.yaml 2026-11-03; con los ids de la memoria el --dry-run dice «unknown» y el tope en USD rechaza la ejecución hasta añadir sus precios. Qwen3-235B-A22B en vLLM local no tendría coste de API
+#   csia researcher best-of-n -c configs/researcher/grpo_paper.yaml --set ideator.llm.model=claude-opus-4-5 --set analysis.reference_model=claude_4_5_opus
+#   csia researcher best-of-n -c configs/researcher/grpo_paper.yaml --set ideator.llm.model=claude-sonnet-4-5 --set analysis.reference_model=claude_4_5_sonnet
+#   csia researcher best-of-n -c configs/researcher/grpo_paper.yaml --set ideator.llm.backend=openai --set ideator.llm.model=gpt-5 --set ideator.llm.api_key_env=OPENAI_API_KEY --set ideator.llm.send_sampling_params=false --set analysis.reference_model=gpt_5
+#   csia researcher best-of-n -c configs/researcher/nanogpt_paper.yaml --set ideator.llm.model=claude-opus-4-5 --set analysis.reference_model=claude_4_5_opus --set best_of_n.budgets=[]
+#   csia researcher best-of-n -c configs/researcher/nanogpt_paper.yaml --set ideator.llm.model=claude-sonnet-4-5 --set analysis.reference_model=claude_4_5_sonnet --set best_of_n.budgets=[]
+#   csia researcher best-of-n -c configs/researcher/nanogpt_paper.yaml --set ideator.llm.backend=openai --set ideator.llm.model=gpt-5 --set ideator.llm.api_key_env=OPENAI_API_KEY --set ideator.llm.send_sampling_params=false --set analysis.reference_model=gpt_5
+#   csia researcher best-of-n -c configs/researcher/grpo_paper.yaml --set ideator.llm.model=claude-sonnet-4-5 --set executor_llm.backend=openai --set executor_llm.model=gpt-5 --set executor_llm.api_key_env=OPENAI_API_KEY --set executor_llm.max_tokens=16000 --set executor_llm.max_concurrency=16 --set executor_llm.send_sampling_params=false --set analysis.reference_model=null
+#   csia researcher best-of-n -c configs/researcher/grpo_paper.yaml --set ideator.llm.backend=openai_compatible --set ideator.llm.base_url=https://generativelanguage.googleapis.com/v1beta/openai/ --set ideator.llm.model=gemini-3-pro-preview --set ideator.llm.api_key_env=GEMINI_API_KEY --set executor_llm.backend=openai --set executor_llm.model=gpt-5 --set executor_llm.api_key_env=OPENAI_API_KEY --set executor_llm.max_tokens=16000 --set executor_llm.max_concurrency=16 --set executor_llm.send_sampling_params=false --set analysis.reference_model=null
+#   csia researcher best-of-n -c configs/researcher/grpo_paper.yaml --set ideator.llm.backend=openai_compatible --set ideator.llm.base_url=https://api.moonshot.ai/v1 --set ideator.llm.model=kimi-k2-thinking --set ideator.llm.api_key_env=MOONSHOT_API_KEY --set executor_llm.backend=openai --set executor_llm.model=gpt-5 --set executor_llm.api_key_env=OPENAI_API_KEY --set executor_llm.max_tokens=16000 --set executor_llm.max_concurrency=16 --set executor_llm.send_sampling_params=false --set analysis.reference_model=null
+#   csia researcher best-of-n -c configs/researcher/grpo_paper.yaml --set ideator.llm.backend=openai_compatible --set ideator.llm.base_url=http://localhost:8000/v1 --set ideator.llm.model=Qwen/Qwen3-235B-A22B --set executor_llm.backend=openai --set executor_llm.model=gpt-5 --set executor_llm.api_key_env=OPENAI_API_KEY --set executor_llm.max_tokens=16000 --set executor_llm.max_concurrency=16 --set executor_llm.send_sampling_params=false --set analysis.reference_model=null
+#   csia researcher best-of-n -c configs/researcher/nanogpt_paper.yaml --set ideator.llm.model=claude-sonnet-4-5 --set executor_llm.backend=openai --set executor_llm.model=gpt-5 --set executor_llm.api_key_env=OPENAI_API_KEY --set executor_llm.max_tokens=16000 --set executor_llm.max_concurrency=16 --set executor_llm.send_sampling_params=false --set analysis.reference_model=null --set best_of_n.budgets=[]
+#   csia researcher best-of-n -c configs/researcher/nanogpt_paper.yaml --set ideator.llm.backend=openai_compatible --set ideator.llm.base_url=https://generativelanguage.googleapis.com/v1beta/openai/ --set ideator.llm.model=gemini-3-pro-preview --set ideator.llm.api_key_env=GEMINI_API_KEY --set executor_llm.backend=openai --set executor_llm.model=gpt-5 --set executor_llm.api_key_env=OPENAI_API_KEY --set executor_llm.max_tokens=16000 --set executor_llm.max_concurrency=16 --set executor_llm.send_sampling_params=false --set analysis.reference_model=null --set best_of_n.budgets=[]
+#   csia researcher best-of-n -c configs/researcher/nanogpt_paper.yaml --set ideator.llm.backend=openai_compatible --set ideator.llm.base_url=https://api.moonshot.ai/v1 --set ideator.llm.model=kimi-k2-thinking --set ideator.llm.api_key_env=MOONSHOT_API_KEY --set executor_llm.backend=openai --set executor_llm.model=gpt-5 --set executor_llm.api_key_env=OPENAI_API_KEY --set executor_llm.max_tokens=16000 --set executor_llm.max_concurrency=16 --set executor_llm.send_sampling_params=false --set analysis.reference_model=null --set best_of_n.budgets=[]
+#   csia researcher best-of-n -c configs/researcher/nanogpt_paper.yaml --set ideator.llm.backend=openai_compatible --set ideator.llm.base_url=http://localhost:8000/v1 --set ideator.llm.model=Qwen/Qwen3-235B-A22B --set executor_llm.backend=openai --set executor_llm.model=gpt-5 --set executor_llm.api_key_env=OPENAI_API_KEY --set executor_llm.max_tokens=16000 --set executor_llm.max_concurrency=16 --set executor_llm.send_sampling_params=false --set analysis.reference_model=null --set best_of_n.budgets=[]
+# Escala dev: CPU + Docker en Linux (imagen del toy con numpy, envs/README.md) y un LLM real: claude-opus-5-5 como ideador y ejecutor
+#   tiempo: estimación: ≤ 10 ejecuciones × (120 s + 60 s de límite de ejecución y de evaluación del toy, resources.yaml) ≈ 30 min en serie, más la latencia del LLM, que no se estima
+#   coste:  estimación (--dry-run, cota superior: cada muestra revisada dos veces): $20,36 con claude-opus-5-5 ($4/$20 por Mtok, pricing.yaml 2026-11-03); la config fija un tope de $20
+#   csia researcher best-of-n -c configs/researcher/toy_dev.yaml
+# Escala smoke: CPU (entorno toy, MockLLM como ideador y ejecutor, sandbox de subproceso)
+#   tiempo: medido: ~30 s en CPU (12 núcleos lógicos, compartida con otros procesos; 6 ideas)
+#   coste:  $0 (MockLLM)
+#   csia researcher best-of-n -c configs/researcher/toy_smoke.yaml
+#
+# Uso: bash scripts/reproduce/fig4_3.sh [--scale smoke|dev|paper] [--dry-run] [--yes]
+#   (por defecto, smoke). El resultado queda en reports/<escala>/fig4_3.{md,json,png}.
+# Generado por `csia reproduce docs` desde src/csia/reproduce/results/researcher.yaml.
+set -euo pipefail
+cd "$(dirname "$0")/../.."
+if [ -z "${CSIA:-}" ]; then
+  if command -v csia >/dev/null 2>&1; then CSIA=csia; else CSIA='uv run csia'; fi
+fi
+exec $CSIA reproduce run fig4_3 "$@"

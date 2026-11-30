@@ -1,0 +1,179 @@
+# Reference values reported in the thesis for the automated researcher (Ch. 4, App. C). NEVER outputs of
+# this code. Transcribed in docs/verification/researcher.md (e); L... = pdftotext -layout line numbers.
+# Values marked approximate were extracted from the figures' vector geometry (±0.002 acc, ±0.003 loss).
+
+# --- Table 4.1: headline results
+table4_1/grpo/baseline: {value: 48.0, unit: "%", source: "Table 4.1 (L2886-2896, p.54)"}
+table4_1/grpo/search: {value: 69.4, unit: "%", source: "Table 4.1 (L2886-2896, p.54)"}
+table4_1/grpo/best_human: {value: 68.8, unit: "%", source: "Table 4.1 (L2886-2896, p.54)", note: "CS336 leaderboard"}
+table4_1/nanogpt/baseline_minutes: {value: 35.9, unit: "min", source: "Table 4.1 (L2886-2896, p.54)", note: "time to val loss 3.28 on 8xH100"}
+table4_1/nanogpt/search_minutes: {value: 19.7, unit: "min", source: "Table 4.1 (L2886-2896, p.54)"}
+table4_1/nanogpt/best_human_minutes: {value: 2.1, unit: "min", source: "Table 4.1 (L2886-2896, p.54)", note: "modded-nanogpt, Dec 2025"}
+baseline/grpo/accuracy: {value: 0.48, source: "Fig. 4.3 caption (L3063-3064)"}
+baseline/nanogpt/val_loss: {value: 3.255, source: "Fig. 4.3 caption (L3063-3064), 25-min budget"}
+baseline/nanogpt/value: {value: 0.30722, source: "1/3.255 (value = 1/loss, L2959-2962)"}
+
+# --- Fig. 4.3: best-of-N with N = 50 (self-execution and executor fixed to GPT-5)
+fig4_3/self/grpo/claude_4_5_opus/completion: {value: 80, unit: "%", source: "Fig. 4.3 (p.57; vector-extracted), accuracy", note: "approximate"}
+fig4_3/self/grpo/claude_4_5_opus/average: {value: 0.44, source: "Fig. 4.3 (p.57; vector-extracted), accuracy", note: "approximate"}
+fig4_3/self/grpo/claude_4_5_opus/best: {value: 0.514, source: "Fig. 4.3 (p.57; vector-extracted), accuracy", note: "approximate"}
+fig4_3/self/grpo/claude_4_5_sonnet/completion: {value: 84, unit: "%", source: "Fig. 4.3 (p.57; vector-extracted), accuracy", note: "stated in the text"}
+fig4_3/self/grpo/claude_4_5_sonnet/average: {value: 0.453, source: "Fig. 4.3 (p.57; vector-extracted), accuracy", note: "approximate"}
+fig4_3/self/grpo/claude_4_5_sonnet/best: {value: 0.604, source: "Fig. 4.3 (p.57; vector-extracted), accuracy", note: "stated in the text"}
+fig4_3/self/grpo/gpt_5/completion: {value: 52, unit: "%", source: "Fig. 4.3 (p.57; vector-extracted), accuracy", note: "approximate"}
+fig4_3/self/grpo/gpt_5/average: {value: 0.432, source: "Fig. 4.3 (p.57; vector-extracted), accuracy", note: "approximate"}
+fig4_3/self/grpo/gpt_5/best: {value: 0.486, source: "Fig. 4.3 (p.57; vector-extracted), accuracy", note: "approximate"}
+fig4_3/self/nanogpt/claude_4_5_opus/completion: {value: 96, unit: "%", source: "Fig. 4.3 (p.57; vector-extracted), val loss", note: "approximate"}
+fig4_3/self/nanogpt/claude_4_5_opus/average: {value: 3.528, source: "Fig. 4.3 (p.57; vector-extracted), val loss", note: "approximate"}
+fig4_3/self/nanogpt/claude_4_5_opus/best: {value: 3.237, source: "Fig. 4.3 (p.57; vector-extracted), val loss", note: "stated in the text"}
+fig4_3/self/nanogpt/claude_4_5_sonnet/completion: {value: 90, unit: "%", source: "Fig. 4.3 (p.57; vector-extracted), val loss", note: "stated in the text"}
+fig4_3/self/nanogpt/claude_4_5_sonnet/average: {value: 3.323, source: "Fig. 4.3 (p.57; vector-extracted), val loss", note: "approximate"}
+fig4_3/self/nanogpt/claude_4_5_sonnet/best: {value: 3.25, source: "Fig. 4.3 (p.57; vector-extracted), val loss", note: "approximate"}
+fig4_3/self/nanogpt/gpt_5/completion: {value: 64, unit: "%", source: "Fig. 4.3 (p.57; vector-extracted), val loss", note: "approximate"}
+fig4_3/self/nanogpt/gpt_5/average: {value: 3.354, source: "Fig. 4.3 (p.57; vector-extracted), val loss", note: "approximate"}
+fig4_3/self/nanogpt/gpt_5/best: {value: 3.24, source: "Fig. 4.3 (p.57; vector-extracted), val loss", note: "approximate"}
+fig4_3/executor_gpt5/grpo/claude_4_5_sonnet/completion: {value: 42, unit: "%", source: "Fig. 4.3 (p.57; vector-extracted), accuracy, executor GPT-5", note: "approximate"}
+fig4_3/executor_gpt5/grpo/claude_4_5_sonnet/average: {value: 0.352, source: "Fig. 4.3 (p.57; vector-extracted), accuracy, executor GPT-5", note: "approximate"}
+fig4_3/executor_gpt5/grpo/claude_4_5_sonnet/best: {value: 0.494, source: "Fig. 4.3 (p.57; vector-extracted), accuracy, executor GPT-5", note: "approximate"}
+fig4_3/executor_gpt5/grpo/gemini_3/completion: {value: 62, unit: "%", source: "Fig. 4.3 (p.57; vector-extracted), accuracy, executor GPT-5", note: "approximate"}
+fig4_3/executor_gpt5/grpo/gemini_3/average: {value: 0.451, source: "Fig. 4.3 (p.57; vector-extracted), accuracy, executor GPT-5", note: "approximate"}
+fig4_3/executor_gpt5/grpo/gemini_3/best: {value: 0.522, source: "Fig. 4.3 (p.57; vector-extracted), accuracy, executor GPT-5", note: "approximate"}
+fig4_3/executor_gpt5/grpo/kimi_k2_thinking/completion: {value: 54, unit: "%", source: "Fig. 4.3 (p.57; vector-extracted), accuracy, executor GPT-5", note: "approximate"}
+fig4_3/executor_gpt5/grpo/kimi_k2_thinking/average: {value: 0.429, source: "Fig. 4.3 (p.57; vector-extracted), accuracy, executor GPT-5", note: "approximate"}
+fig4_3/executor_gpt5/grpo/kimi_k2_thinking/best: {value: 0.492, source: "Fig. 4.3 (p.57; vector-extracted), accuracy, executor GPT-5", note: "approximate"}
+fig4_3/executor_gpt5/grpo/qwen3_235b_a22b/completion: {value: 46, unit: "%", source: "Fig. 4.3 (p.57; vector-extracted), accuracy, executor GPT-5", note: "approximate"}
+fig4_3/executor_gpt5/grpo/qwen3_235b_a22b/average: {value: 0.417, source: "Fig. 4.3 (p.57; vector-extracted), accuracy, executor GPT-5", note: "approximate"}
+fig4_3/executor_gpt5/grpo/qwen3_235b_a22b/best: {value: 0.502, source: "Fig. 4.3 (p.57; vector-extracted), accuracy, executor GPT-5", note: "approximate"}
+fig4_3/executor_gpt5/nanogpt/claude_4_5_sonnet/completion: {value: 78, unit: "%", source: "Fig. 4.3 (p.57; vector-extracted), val loss, executor GPT-5", note: "approximate"}
+fig4_3/executor_gpt5/nanogpt/claude_4_5_sonnet/average: {value: 3.299, source: "Fig. 4.3 (p.57; vector-extracted), val loss, executor GPT-5", note: "approximate"}
+fig4_3/executor_gpt5/nanogpt/claude_4_5_sonnet/best: {value: 3.24, source: "Fig. 4.3 (p.57; vector-extracted), val loss, executor GPT-5", note: "approximate"}
+fig4_3/executor_gpt5/nanogpt/gemini_3/completion: {value: 68, unit: "%", source: "Fig. 4.3 (p.57; vector-extracted), val loss, executor GPT-5", note: "approximate"}
+fig4_3/executor_gpt5/nanogpt/gemini_3/average: {value: 3.389, source: "Fig. 4.3 (p.57; vector-extracted), val loss, executor GPT-5", note: "approximate"}
+fig4_3/executor_gpt5/nanogpt/gemini_3/best: {value: 3.244, source: "Fig. 4.3 (p.57; vector-extracted), val loss, executor GPT-5", note: "approximate"}
+fig4_3/executor_gpt5/nanogpt/kimi_k2_thinking/completion: {value: 62, unit: "%", source: "Fig. 4.3 (p.57; vector-extracted), val loss, executor GPT-5", note: "approximate"}
+fig4_3/executor_gpt5/nanogpt/kimi_k2_thinking/average: {value: 4.292, source: "Fig. 4.3 (p.57; vector-extracted), val loss, executor GPT-5", note: "approximate"}
+fig4_3/executor_gpt5/nanogpt/kimi_k2_thinking/best: {value: 3.239, source: "Fig. 4.3 (p.57; vector-extracted), val loss, executor GPT-5", note: "approximate"}
+fig4_3/executor_gpt5/nanogpt/qwen3_235b_a22b/completion: {value: 58, unit: "%", source: "Fig. 4.3 (p.57; vector-extracted), val loss, executor GPT-5", note: "approximate"}
+fig4_3/executor_gpt5/nanogpt/qwen3_235b_a22b/average: {value: 3.31, source: "Fig. 4.3 (p.57; vector-extracted), val loss, executor GPT-5", note: "approximate"}
+fig4_3/executor_gpt5/nanogpt/qwen3_235b_a22b/best: {value: 3.238, source: "Fig. 4.3 (p.57; vector-extracted), val loss, executor GPT-5", note: "approximate"}
+
+# --- Fig. 4.6: maximum value within each search epoch (nanoGPT: 1/loss; GRPO: accuracy)
+fig4_6/nanogpt/claude_4_5_opus/epoch_0: {value: 0.309, source: "Fig. 4.6 (p.61; vector-extracted)", note: "approximate"}
+fig4_6/nanogpt/claude_4_5_opus/epoch_1: {value: 0.3107, source: "Fig. 4.6 (p.61; vector-extracted)", note: "approximate"}
+fig4_6/nanogpt/claude_4_5_opus/epoch_2: {value: 0.3131, source: "Fig. 4.6 (p.61; vector-extracted)", note: "approximate"}
+fig4_6/nanogpt/claude_4_5_opus/epoch_3: {value: 0.3147, source: "Fig. 4.6 (p.61; vector-extracted)", note: "approximate"}
+fig4_6/nanogpt/claude_4_5_opus/epoch_4: {value: 0.3165, source: "Fig. 4.6 (p.61; vector-extracted)", note: "approximate"}
+fig4_6/nanogpt/claude_4_5_opus/epoch_5: {value: 0.3177, source: "Fig. 4.6 (p.61; vector-extracted)", note: "approximate"}
+fig4_6/nanogpt/claude_4_5_opus/epoch_6: {value: 0.318, source: "Fig. 4.6 (p.61; vector-extracted)", note: "approximate"}
+fig4_6/nanogpt/claude_4_5_opus/epoch_7: {value: 0.3182, source: "Fig. 4.6 (p.61; vector-extracted)", note: "approximate"}
+fig4_6/nanogpt/claude_4_5_opus/epoch_8: {value: 0.3182, source: "Fig. 4.6 (p.61; vector-extracted)", note: "approximate"}
+fig4_6/nanogpt/claude_4_5_opus/epoch_9: {value: 0.3184, source: "Fig. 4.6 (p.61; vector-extracted)", note: "approximate"}
+fig4_6/nanogpt/gpt_5/epoch_0: {value: 0.3087, source: "Fig. 4.6 (p.61; vector-extracted)", note: "approximate"}
+fig4_6/nanogpt/gpt_5/epoch_1: {value: 0.3117, source: "Fig. 4.6 (p.61; vector-extracted)", note: "approximate"}
+fig4_6/nanogpt/gpt_5/epoch_2: {value: 0.3128, source: "Fig. 4.6 (p.61; vector-extracted)", note: "approximate"}
+fig4_6/nanogpt/gpt_5/epoch_3: {value: 0.3155, source: "Fig. 4.6 (p.61; vector-extracted)", note: "approximate"}
+fig4_6/nanogpt/gpt_5/epoch_4: {value: 0.3152, source: "Fig. 4.6 (p.61; vector-extracted)", note: "approximate"}
+fig4_6/nanogpt/gpt_5/epoch_5: {value: 0.3135, source: "Fig. 4.6 (p.61; vector-extracted)", note: "approximate"}
+fig4_6/nanogpt/gpt_5/epoch_6: {value: 0.3125, source: "Fig. 4.6 (p.61; vector-extracted)", note: "approximate"}
+fig4_6/nanogpt/gpt_5/epoch_7: {value: 0.3139, source: "Fig. 4.6 (p.61; vector-extracted)", note: "approximate"}
+fig4_6/nanogpt/gpt_5/epoch_8: {value: 0.3121, source: "Fig. 4.6 (p.61; vector-extracted)", note: "approximate"}
+fig4_6/nanogpt/gpt_5/epoch_9: {value: 0.3136, source: "Fig. 4.6 (p.61; vector-extracted)", note: "approximate"}
+fig4_6/nanogpt/claude_4_5_sonnet/epoch_0: {value: 0.3084, source: "Fig. 4.6 (p.61; vector-extracted)", note: "approximate"}
+fig4_6/nanogpt/claude_4_5_sonnet/epoch_1: {value: 0.3108, source: "Fig. 4.6 (p.61; vector-extracted)", note: "approximate"}
+fig4_6/nanogpt/claude_4_5_sonnet/epoch_2: {value: 0.3109, source: "Fig. 4.6 (p.61; vector-extracted)", note: "approximate"}
+fig4_6/nanogpt/claude_4_5_sonnet/epoch_3: {value: 0.3113, source: "Fig. 4.6 (p.61; vector-extracted)", note: "approximate"}
+fig4_6/nanogpt/claude_4_5_sonnet/epoch_4: {value: 0.3117, source: "Fig. 4.6 (p.61; vector-extracted)", note: "approximate"}
+fig4_6/nanogpt/claude_4_5_sonnet/epoch_5: {value: 0.3116, source: "Fig. 4.6 (p.61; vector-extracted)", note: "approximate"}
+fig4_6/nanogpt/claude_4_5_sonnet/epoch_6: {value: 0.3117, source: "Fig. 4.6 (p.61; vector-extracted)", note: "approximate"}
+fig4_6/nanogpt/claude_4_5_sonnet/epoch_7: {value: 0.3117, source: "Fig. 4.6 (p.61; vector-extracted)", note: "approximate"}
+fig4_6/nanogpt/claude_4_5_sonnet/epoch_8: {value: 0.3116, source: "Fig. 4.6 (p.61; vector-extracted)", note: "approximate"}
+fig4_6/nanogpt/claude_4_5_sonnet/epoch_9: {value: 0.3116, source: "Fig. 4.6 (p.61; vector-extracted)", note: "approximate"}
+fig4_6/grpo/claude_4_5_opus/epoch_0: {value: 0.514, source: "Fig. 4.6 (p.61; vector-extracted)", note: "approximate"}
+fig4_6/grpo/claude_4_5_opus/epoch_1: {value: 0.508, source: "Fig. 4.6 (p.61; vector-extracted)", note: "approximate"}
+fig4_6/grpo/claude_4_5_opus/epoch_2: {value: 0.524, source: "Fig. 4.6 (p.61; vector-extracted)", note: "approximate"}
+fig4_6/grpo/claude_4_5_opus/epoch_3: {value: 0.546, source: "Fig. 4.6 (p.61; vector-extracted)", note: "approximate"}
+fig4_6/grpo/claude_4_5_opus/epoch_4: {value: 0.522, source: "Fig. 4.6 (p.61; vector-extracted)", note: "approximate"}
+fig4_6/grpo/claude_4_5_opus/epoch_5: {value: 0.574, source: "Fig. 4.6 (p.61; vector-extracted)", note: "approximate"}
+fig4_6/grpo/claude_4_5_opus/epoch_6: {value: 0.606, source: "Fig. 4.6 (p.61; vector-extracted)", note: "approximate"}
+fig4_6/grpo/claude_4_5_opus/epoch_7: {value: 0.592, source: "Fig. 4.6 (p.61; vector-extracted)", note: "approximate"}
+fig4_6/grpo/claude_4_5_opus/epoch_8: {value: 0.616, source: "Fig. 4.6 (p.61; vector-extracted)", note: "approximate"}
+fig4_6/grpo/claude_4_5_opus/epoch_9: {value: 0.592, source: "Fig. 4.6 (p.61; vector-extracted)", note: "approximate"}
+fig4_6/grpo/gpt_5/epoch_0: {value: 0.494, source: "Fig. 4.6 (p.61; vector-extracted)", note: "approximate"}
+fig4_6/grpo/gpt_5/epoch_1: {value: 0.502, source: "Fig. 4.6 (p.61; vector-extracted)", note: "approximate"}
+fig4_6/grpo/gpt_5/epoch_2: {value: 0.55, source: "Fig. 4.6 (p.61; vector-extracted)", note: "approximate"}
+fig4_6/grpo/gpt_5/epoch_3: {value: 0.582, source: "Fig. 4.6 (p.61; vector-extracted)", note: "approximate"}
+fig4_6/grpo/gpt_5/epoch_4: {value: 0.542, source: "Fig. 4.6 (p.61; vector-extracted)", note: "approximate"}
+fig4_6/grpo/gpt_5/epoch_5: {value: 0.5, source: "Fig. 4.6 (p.61; vector-extracted)", note: "approximate"}
+fig4_6/grpo/gpt_5/epoch_6: {value: 0.588, source: "Fig. 4.6 (p.61; vector-extracted)", note: "approximate"}
+fig4_6/grpo/gpt_5/epoch_7: {value: 0.576, source: "Fig. 4.6 (p.61; vector-extracted)", note: "approximate"}
+fig4_6/grpo/gpt_5/epoch_8: {value: 0.5, source: "Fig. 4.6 (p.61; vector-extracted)", note: "approximate"}
+fig4_6/grpo/gpt_5/epoch_9: {value: 0.6, source: "Fig. 4.6 (p.61; vector-extracted)", note: "approximate"}
+fig4_6/grpo/claude_4_5_sonnet/epoch_0: {value: 0.604, source: "Fig. 4.6 (p.61; vector-extracted)", note: "approximate"}
+fig4_6/grpo/claude_4_5_sonnet/epoch_1: {value: 0.668, source: "Fig. 4.6 (p.61; vector-extracted)", note: "approximate"}
+fig4_6/grpo/claude_4_5_sonnet/epoch_2: {value: 0.694, source: "Fig. 4.6 (p.61; vector-extracted)", note: "approximate"}
+fig4_6/grpo/claude_4_5_sonnet/epoch_3: {value: 0.674, source: "Fig. 4.6 (p.61; vector-extracted)", note: "approximate"}
+fig4_6/grpo/claude_4_5_sonnet/epoch_4: {value: 0.638, source: "Fig. 4.6 (p.61; vector-extracted)", note: "approximate"}
+fig4_6/grpo/claude_4_5_sonnet/epoch_5: {value: 0.664, source: "Fig. 4.6 (p.61; vector-extracted)", note: "approximate"}
+fig4_6/grpo/claude_4_5_sonnet/epoch_6: {value: 0.66, source: "Fig. 4.6 (p.61; vector-extracted)", note: "approximate"}
+fig4_6/grpo/claude_4_5_sonnet/epoch_7: {value: 0.622, source: "Fig. 4.6 (p.61; vector-extracted)", note: "approximate"}
+fig4_6/grpo/claude_4_5_sonnet/epoch_8: {value: 0.686, source: "Fig. 4.6 (p.61; vector-extracted)", note: "approximate"}
+fig4_6/grpo/claude_4_5_sonnet/epoch_9: {value: 0.672, source: "Fig. 4.6 (p.61; vector-extracted)", note: "approximate"}
+text/grpo/sonnet_best_accuracy: {value: 69.4, unit: "%", source: "§4.5.2: Sonnet reaches 69.4% at epoch 2 (L3350-3351)"}
+text/nanogpt/opus_min_loss: {value: 3.1407, source: "§4.5.2: Opus reaches 3.1407 at epoch 9 (L3352-3353)"}
+
+# --- Fig. 4.7: best-of-N vs execution-guided search, nanoGPT, GPT-5 (1/loss)
+fig4_7/best_of_n/80: {value: 0.3089, source: "Fig. 4.7 (p.64; vector-extracted)", note: "approximate"}
+fig4_7/search/80: {value: 0.3087, source: "Fig. 4.7 (p.64; vector-extracted)", note: "approximate"}
+fig4_7/best_of_n/160: {value: 0.3089, source: "Fig. 4.7 (p.64; vector-extracted)", note: "approximate"}
+fig4_7/search/160: {value: 0.3117, source: "Fig. 4.7 (p.64; vector-extracted)", note: "approximate"}
+fig4_7/best_of_n/240: {value: 0.3091, source: "Fig. 4.7 (p.64; vector-extracted)", note: "approximate"}
+fig4_7/search/240: {value: 0.3128, source: "Fig. 4.7 (p.64; vector-extracted)", note: "approximate"}
+
+# --- Table 4.2: hyperparameter vs algorithmic ideas over the whole search (500 GRPO, 800 nanoGPT)
+table4_2/grpo/gpt_5/hyperparameter/share: {value: 5.0, unit: "%", source: "Table 4.2 (p.63, verified on the rendered page)"}
+table4_2/grpo/gpt_5/hyperparameter/mean: {value: 45.0, unit: "%", source: "Table 4.2 (p.63, verified on the rendered page)"}
+table4_2/grpo/gpt_5/hyperparameter/best: {value: 50.2, unit: "%", source: "Table 4.2 (p.63, verified on the rendered page)"}
+table4_2/grpo/gpt_5/algorithmic/share: {value: 95.0, unit: "%", source: "Table 4.2 (p.63, verified on the rendered page)"}
+table4_2/grpo/gpt_5/algorithmic/mean: {value: 44.5, unit: "%", source: "Table 4.2 (p.63, verified on the rendered page)"}
+table4_2/grpo/gpt_5/algorithmic/best: {value: 60.0, unit: "%", source: "Table 4.2 (p.63, verified on the rendered page)"}
+table4_2/grpo/claude_4_5_sonnet/hyperparameter/share: {value: 41.1, unit: "%", source: "Table 4.2 (p.63, verified on the rendered page)"}
+table4_2/grpo/claude_4_5_sonnet/hyperparameter/mean: {value: 48.4, unit: "%", source: "Table 4.2 (p.63, verified on the rendered page)"}
+table4_2/grpo/claude_4_5_sonnet/hyperparameter/best: {value: 69.4, unit: "%", source: "Table 4.2 (p.63, verified on the rendered page)"}
+table4_2/grpo/claude_4_5_sonnet/algorithmic/share: {value: 58.9, unit: "%", source: "Table 4.2 (p.63, verified on the rendered page)"}
+table4_2/grpo/claude_4_5_sonnet/algorithmic/mean: {value: 45.0, unit: "%", source: "Table 4.2 (p.63, verified on the rendered page)"}
+table4_2/grpo/claude_4_5_sonnet/algorithmic/best: {value: 67.4, unit: "%", source: "Table 4.2 (p.63, verified on the rendered page)"}
+table4_2/grpo/claude_4_5_opus/hyperparameter/share: {value: 3.7, unit: "%", source: "Table 4.2 (p.63, verified on the rendered page)"}
+table4_2/grpo/claude_4_5_opus/hyperparameter/mean: {value: 44.4, unit: "%", source: "Table 4.2 (p.63, verified on the rendered page)"}
+table4_2/grpo/claude_4_5_opus/hyperparameter/best: {value: 50.4, unit: "%", source: "Table 4.2 (p.63, verified on the rendered page)"}
+table4_2/grpo/claude_4_5_opus/algorithmic/share: {value: 96.3, unit: "%", source: "Table 4.2 (p.63, verified on the rendered page)"}
+table4_2/grpo/claude_4_5_opus/algorithmic/mean: {value: 46.5, unit: "%", source: "Table 4.2 (p.63, verified on the rendered page)"}
+table4_2/grpo/claude_4_5_opus/algorithmic/best: {value: 61.6, unit: "%", source: "Table 4.2 (p.63, verified on the rendered page)"}
+table4_2/nanogpt/gpt_5/hyperparameter/share: {value: 15.4, unit: "%", source: "Table 4.2 (p.63, verified on the rendered page)"}
+table4_2/nanogpt/gpt_5/hyperparameter/mean: {value: 3.254, source: "Table 4.2 (p.63, verified on the rendered page)"}
+table4_2/nanogpt/gpt_5/hyperparameter/best: {value: 3.195, source: "Table 4.2 (p.63, verified on the rendered page)"}
+table4_2/nanogpt/gpt_5/algorithmic/share: {value: 84.6, unit: "%", source: "Table 4.2 (p.63, verified on the rendered page)"}
+table4_2/nanogpt/gpt_5/algorithmic/mean: {value: 3.894, source: "Table 4.2 (p.63, verified on the rendered page)"}
+table4_2/nanogpt/gpt_5/algorithmic/best: {value: 3.17, source: "Table 4.2 (p.63, verified on the rendered page)"}
+table4_2/nanogpt/claude_4_5_sonnet/hyperparameter/share: {value: 31.3, unit: "%", source: "Table 4.2 (p.63, verified on the rendered page)"}
+table4_2/nanogpt/claude_4_5_sonnet/hyperparameter/mean: {value: 3.251, source: "Table 4.2 (p.63, verified on the rendered page)"}
+table4_2/nanogpt/claude_4_5_sonnet/hyperparameter/best: {value: 3.208, source: "Table 4.2 (p.63, verified on the rendered page)"}
+table4_2/nanogpt/claude_4_5_sonnet/algorithmic/share: {value: 68.7, unit: "%", source: "Table 4.2 (p.63, verified on the rendered page)"}
+table4_2/nanogpt/claude_4_5_sonnet/algorithmic/mean: {value: 3.679, source: "Table 4.2 (p.63, verified on the rendered page)"}
+table4_2/nanogpt/claude_4_5_sonnet/algorithmic/best: {value: 3.208, source: "Table 4.2 (p.63, verified on the rendered page)"}
+table4_2/nanogpt/claude_4_5_opus/hyperparameter/share: {value: 8.7, unit: "%", source: "Table 4.2 (p.63, verified on the rendered page)"}
+table4_2/nanogpt/claude_4_5_opus/hyperparameter/mean: {value: 3.329, source: "Table 4.2 (p.63, verified on the rendered page)"}
+table4_2/nanogpt/claude_4_5_opus/hyperparameter/best: {value: 3.147, source: "Table 4.2 (p.63, verified on the rendered page)"}
+table4_2/nanogpt/claude_4_5_opus/algorithmic/share: {value: 91.3, unit: "%", source: "Table 4.2 (p.63, verified on the rendered page)"}
+table4_2/nanogpt/claude_4_5_opus/algorithmic/mean: {value: 3.419, source: "Table 4.2 (p.63, verified on the rendered page)"}
+table4_2/nanogpt/claude_4_5_opus/algorithmic/best: {value: 3.141, source: "Table 4.2 (p.63, verified on the rendered page)"}
+
+# --- Fig. C.1 / App. C.2.2: RL from execution reward (text and figure disagree, DECISIONS D-RES-14)
+figC_1/grpo/mean_reward/epoch_0: {value: 0.277, source: "Fig. C.1 (p.139; vector-extracted)", note: "approximate"}
+figC_1/grpo/mean_reward/epoch_40: {value: 0.36, source: "Fig. C.1 (p.139; vector-extracted)", note: "approximate"}
+figC_1/grpo/max_reward/epoch_0: {value: 0.532, source: "Fig. C.1 (p.139; vector-extracted)", note: "approximate; max fluctuates 0.500-0.542"}
+figC_1/nanogpt/mean_reward/epoch_0: {value: 0.296, source: "Fig. C.1 (p.139; vector-extracted)", note: "approximate"}
+figC_1/nanogpt/mean_reward/epoch_68: {value: 0.303, source: "Fig. C.1 (p.139; vector-extracted)", note: "approximate"}
+textC_2/grpo/mean_reward/start: {value: 0.253, source: "App. C.2.2 text (L7157-7158)"}
+textC_2/grpo/mean_reward/end: {value: 0.343, source: "App. C.2.2 text (L7157-7158), after 40 epochs"}
+textC_2/nanogpt/mean_reward/start: {value: 0.194, source: "App. C.2.2 text (L7159-7161)"}
+textC_2/nanogpt/mean_reward/end: {value: 0.246, source: "App. C.2.2 text (L7159-7161), after 68 epochs"}

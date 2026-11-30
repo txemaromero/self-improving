@@ -1,0 +1,9 @@
+# Synthetic-mixture sweep at 200B-scale (Ap. B.1.2, Fig. B.3): ‖S_pretrain‖ ∈ {0, 25, 50, 75, 100}B.
+# 0B is the baseline arm; 75B is the main SBP arm; the others are extra SBP arms trained on prefixes of the
+# same synthetic pool (each synthetic block still used at most once per arm). For 1T-scale use
+# scale1t_{3b,6b}_paper.yaml with --set pretrain.sweep_synth_tokens=[125000000000,250000000000].
+defaults: [scale200b_paper.yaml]
+run: {name: sbp-200b-mixture}
+pretrain:
+  arms: [baseline, sbp]
+  sweep_synth_tokens: [25000000000, 50000000000, 100000000000]

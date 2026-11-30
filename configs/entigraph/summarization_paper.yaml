@@ -1,0 +1,10 @@
+# Fig. 2.3: EntiGraph Instruct summaries judged by GPT-4 against sQuALITY human summaries (Ap. A.7.2).
+defaults: [quality_paper.yaml]
+run: {name: entigraph_summarization}
+# DECISIONS D-EG-26: the published EntiGraph corpus (455M tokens, generated with GPT-4-Turbo: the thesis'
+# own data) instead of a fresh 455M synthesis; quality_paper.yaml is the config that reproduces the
+# synthesis. To use that corpus instead: --set synth.method=existing --set synth.corpus_dir=<its corpus dir>.
+synth: {method: released}
+eval:
+  models: [instruct]
+  summarization: {enabled: true, human: squality, lengths: [short, long]}

@@ -1,0 +1,31 @@
+You will classify a concept by its abstract type.
+
+The concept was inferred from two related documents: a real web document (doc1) and a document generated from it (doc2). Short summaries of both documents are given for context.
+
+A concept type is the abstract role or nature of the concept itself, independent of its subject area. Choose exactly one of these types (each is followed by example concepts where available):
+- Method: a formalized procedure, technique or way of doing something. Examples: Multidimensional poverty measurement, Commercial real estate appraisal, Stop words search duplicates, DAT chemistry exam preparation.
+- Event: a historically situated occurrence, such as a crisis, incident, deal or competition. Examples: Mediterranean migrant crisis, BP oil spill nationalization, Paula Abdul stalked, Eminem-Apple music rights lawsuit, Presidents Cup U.S. golf.
+- Comparison: a juxtaposition of two or more things that frames one against the other. Examples: Hobbit film adaptation length/cost, Biking as superior transport, Cancer suffering, individual vs. family, Progress critique: 4G vs. alternatives.
+- Analysis: an examination of the effects, parts or qualities of something. Examples: Health effects of substances, Thai massage benefits, Scrabble word breakdown, Relationship roles and challenges, Manchester United player analysis.
+- Phenomenon: an observable pattern, trend, behaviour or state of affairs. Examples: Secret pain; self-destruction, Car-related online humor/pranks, Transnational corporations in globalization, Hippie identity and lifestyle.
+- Theory: an explanatory idea, model or framework.
+- Symbol: a sign, image or figure that stands for something else.
+- Other: none of the types above fits.
+
+Classify the concept itself. Use the summaries only to understand what the concept means.
+
+<concept>
+{concept}
+</concept>
+
+<doc1_summary>
+{doc1_summary}
+</doc1_summary>
+
+<doc2_summary>
+{doc2_summary}
+</doc2_summary>
+
+Answer with exactly two lines and nothing else:
+Reason: <one short sentence>
+Verdict: <one of Method, Event, Comparison, Analysis, Phenomenon, Theory, Symbol, Other>
